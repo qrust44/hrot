@@ -120,7 +120,7 @@
       X(T("Mirrors", "mirrors", "mirrors.html", "Where this site lives, and how to keep a copy in case it goes down.")),
       T("Glossary", "glossary", "glossary.html", "The words used on this site, one line each."),
       X(T("Download this site", "download", "#", "The whole site as one file. Copy it, host it, change it."), { act: "download" }),
-      X(T("Source code", "source", "https://github.com/qrust44/qrust44.github.io", "Every line of this site, public."), { ext: true }),
+      X(T("Source code", "source", "https://github.com/qrust44/hrot", "Every line of this site, public."), { ext: true }),
     ], "site"),
   ];
   /* tool groups: every tool in a group gets the group's mark, in its colour (the colours are in mono.css, next to the guide topics) */

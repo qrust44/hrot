@@ -4,7 +4,7 @@
 const SITE = {
   nick: "Hrot",                     // <- your pseudonym; replaces every <span data-nick>
   email: "qrust44@proton.me",         // <- shown on the contact page
-  source: "https://github.com/qrust44/qrust44.github.io",  // the repository with this site
+  source: "https://github.com/qrust44/hrot",  // the repository with this site
 };
 
 /* My avatar comes in six colours on black. Every page load picks one (never the same twice in a row),
