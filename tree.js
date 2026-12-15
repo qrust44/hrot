@@ -51,9 +51,9 @@
         ]),
       ]),
     ], "da"),
-    T("Development", "development/", "web-development.html", "Websites made to your brief, phone apps and browser extensions. I design and test, AI writes the code.", [
+    T("Development", "development/", "web-development.html", "What I build and how: website designs, phone apps and browser extensions. I design and test, AI writes the code.", [
       T("Approach", "approach", "web-development.html#approach", "How I work: what it's for first, then the design, the code and a lot of testing."),
-      T("Websites", "websites", "web-development.html#websites", "Sites I've made: a before / after redesign."),
+      T("Website design", "websites", "web-development.html#websites", "Before / after redesigns."),
       T("Apps", "apps", "web-development.html#apps", "Sousto, a calorie tracker with meal ideas, and Panev, recipes cooked step by step. No account."),
       T("Browser extensions", "extensions", "web-development.html#extensions", "Hraz, a dam against distracting sites, for Chrome and Firefox."),
     ], "web"),
