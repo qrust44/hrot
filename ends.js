@@ -53,6 +53,9 @@ function scene(box, dusk) {
   const g = cv.getContext("2d");
   let seed = dusk ? 7 : 0; for (const ch of V + location.pathname) seed = (seed * 31 + ch.charCodeAt(0)) | 0;
   let W = 0, H = 0, P = 4, sky, land, mask, top, stars, wins, fx, body;
+  // only on the Lab's own page, only in the night at the bottom: the balloon can be clicked all the way up the page
+  const climb = !dusk && V === "observatory" && /\/lab(\.html)?$/.test(location.pathname);
+  let flown = false;   // once it has gone up (and popped), it doesn't come back until the page is loaded again
   const dot = (c, x, y, col) => { c.fillStyle = css(col); c.fillRect(Math.round(x), Math.round(y), 1, 1); };
   const rect = (c, x, y, w, h, col) => { c.fillStyle = css(col); c.fillRect(Math.round(x), Math.round(y), w, h); };
 
@@ -192,7 +195,7 @@ function scene(box, dusk) {
       fx.slit = { x: dx + 1, y: dy - 10 };
       for (let x = 3; x < W - 3; x += 5 + Math.floor(R() * 9)) if (R() < .5 && Math.abs(x - dx) > 12) pine(x, hill[x] + 1, 4 + Math.floor(R() * 4));
       fx.flies = dusk ? [] : [...Array(20)].map(() => ({ x: R() * W, y: H * (.66 + R() * .3), p: ph(), s: .2 + R() * .5, c: R() < .4 ? [255, 150, 200] : [225, 255, 140] }));
-      fx.balloon = { x: R() * W, y: H * (dusk ? .3 : .26), s: .5 + R() * .3 };
+      fx.balloon = flown ? null : { x: R() * W, y: H * (dusk ? .3 : .26), s: .5 + R() * .3 };
     }
 
     if (V === "coast") {       // a cliff with a lighthouse, the sea, a boat, paper planes with messages
@@ -306,10 +309,16 @@ function scene(box, dusk) {
       }
     }
     if (fx.balloon) {              // a hot-air balloon, striped in the Lab's colour
-      const b = fx.balloon; if (!still) { b.x += dt * 1.6 * b.s; if (b.x > W + 8) b.x = -8; if (b.lift > 0) { b.y -= dt * 6; b.lift -= dt; } else if (b.y < b.y0) b.y += dt * 1.5; }
+      const b = fx.balloon;
+      if (b.ty != null) b.y += still ? b.ty - b.y : (b.ty - b.y) * Math.min(1, dt * 2.5);   // climbing: it keeps the height it was given
+      if (!still) { b.x += dt * 1.6 * b.s; if (b.x > W + 8) b.x = -8; if (b.ty == null) { if (b.lift > 0) { b.y -= dt * 6; b.lift -= dt; } else if (b.y < b.y0) b.y += dt * 1.5; } }
       const bx = Math.round(b.x), by = Math.round(b.y + Math.sin(t * .7) * 1.2);
-      for (let y = -4; y <= 4; y++) for (let x = -4; x <= 4; x++) if (Math.hypot(x, y * 1.1) <= 4.3) dot(g, bx + x, by + y, ((x + 8) >> 1) % 2 ? ACC : [250, 240, 230]);
-      dot(g, bx - 2, by + 5, [90, 80, 80]); dot(g, bx + 2, by + 5, [90, 80, 80]); rect(g, bx - 1, by + 6, 3, 2, [120, 84, 60]);
+      balloonAt(g, bx, by);
+      if (b.ty != null && b.y < 5) {   // its top is at the edge of the picture: from here on it flies over the page itself
+        const r = cv.getBoundingClientRect(), k = r.width / W;
+        flown = true; fx.balloon = null;
+        fly(r.left + bx * k, r.top + by * k + scrollY, k, (b.y - b.ty) * k);
+      }
     }
     g.drawImage(land, 0, 0);
     if (!dusk && fx.monolith > t) {   // a black slab, standing where it wasn't before
@@ -411,7 +420,7 @@ function scene(box, dusk) {
     }
     if (k === "smoke") for (let i = 0; i < 14; i++) fx.smoke.push({ x: fx.chimney.x + Math.random() * 2, y: fx.chimney.y - Math.random() * 3, a: Math.random() * .6 });
     if (k === "beam" || k === "boat" || k === "mine" || k === "fast") fx.fast = t + 3;
-    if (k === "balloon") { fx.balloon.y0 = fx.balloon.y0 || fx.balloon.y; fx.balloon.lift = 1.2; }
+    if (k === "balloon") { const b = fx.balloon; if (climb) b.ty = Math.min(b.ty == null ? b.y : b.ty, b.y) - 10; else { b.y0 = b.y0 || b.y; b.lift = 1.2; } }
     if (k === "window") { const w = wins.filter(w => Math.abs(w.x - x) < 2.5 && Math.abs(w.y - y) < 2.5)[0]; if (w && !w.server) { w.on = !w.on; if (!w.on) ach("lamp"); } }
     if (k === "birds") { fx.birdX += 40; ach("spider"); }
     if (still) requestAnimationFrame(frame); else go();
@@ -421,6 +430,137 @@ function scene(box, dusk) {
   addEventListener("resize", () => { if (innerWidth === rw) return; rw = innerWidth; build(); go(); if (still) requestAnimationFrame(frame); });
   if (dusk) addEventListener("qr:refit", () => { build(); go(); if (still) requestAnimationFrame(frame); });   // the intro asked for a lower picture
   document.addEventListener("visibilitychange", () => { if (!document.hidden && visible) go(); });
+}
+
+/* the balloon, 9 pixels round, striped in the section's colour, with its basket */
+function balloonAt(c, bx, by) {
+  const px = (x, y, col) => { c.fillStyle = css(col); c.fillRect(x, y, 1, 1); };
+  for (let y = -4; y <= 4; y++) for (let x = -4; x <= 4; x++) if (Math.hypot(x, y * 1.1) <= 4.3) px(bx + x, by + y, ((x + 8) >> 1) % 2 ? ACC : [250, 240, 230]);
+  px(bx - 2, by + 5, [90, 80, 80]); px(bx + 2, by + 5, [90, 80, 80]); c.fillStyle = css([120, 84, 60]); c.fillRect(bx - 1, by + 6, 3, 2);
+}
+
+/* Lab only: the balloon has left the picture at the bottom. Each click sends it a good way further up the page
+   (and the page follows it); the last click, just under the very top, is one too many and it pops. */
+function fly(vx, docY, P, rest) {
+  const U = 41, C = 20, c = canvas(U, U), g = c.getContext("2d");
+  const el = document.createElement("div"); el.className = "px-fly"; el.setAttribute("aria-hidden", "true");
+  c.style.width = c.style.height = U * P + "px"; el.appendChild(c);
+  const hit = document.createElement("i"); Object.assign(hit.style, { left: (C - 8) * P + "px", top: (C - 8) * P + "px", width: 17 * P + "px", height: 20 * P + "px" });
+  el.appendChild(hit); document.body.appendChild(el);
+  const top = Math.max(8 * P, 110);                         // where it goes up: just below the top of the page, with room left for the fire
+  if (document.fonts) document.fonts.load("16px Tiny5").catch(() => {});
+  const step = () => Math.max(240, innerHeight * .6, document.documentElement.scrollHeight / 16);   // about 15 clicks, however long the page
+  let y = docY, ty = docY - Math.max(0, rest), t = 0, last = 0, last1 = false;
+  const follow = to => { const want = Math.max(0, to - innerHeight * .45); if (want < scrollY - 4) scrollTo({ top: want, behavior: still ? "auto" : "smooth" }); };
+  hit.addEventListener("click", () => {
+    if (last1) return;
+    if (ty - step() <= top + step() * .35) { ty = top; last1 = true; follow(0); }   // not enough room for another climb: this one is the last
+    else { ty -= step(); follow(ty); }
+  });
+  function frame(now) {
+    const dt = last ? Math.min(.05, (now - last) / 1000) : 0; last = now; t += dt;
+    y += still ? ty - y : (ty - y) * Math.min(1, dt * 2.2);
+    const lo = 16 * P, hi = Math.max(lo, document.documentElement.clientWidth - 16 * P), want = Math.min(hi, Math.max(lo, vx));   // never half off the side of the screen
+    vx += still ? want - vx : (want - vx) * Math.min(1, dt * 2);
+    const sway = still ? 0 : Math.sin(t * .4) * 3 * P, bob = still ? 0 : Math.sin(t * .7) * 1.2 * P;
+    if (last1 && Math.abs(y - ty) < P * 1.5) { el.remove(); boom(vx + sway, y - scrollY + bob, P); return; }   // there: one click too many
+    el.style.transform = `translate(${Math.round(vx - C * P - P / 2 + sway)}px, ${Math.round(y - scrollY - C * P - P / 2 + bob)}px)`;
+    g.clearRect(0, 0, U, U); balloonAt(g, C, C);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+
+/* ...and it goes up in flames, far more than a balloon ever should: a white-out, a fireball where it was, shock rings
+   across the whole screen, and then a mushroom cloud that rises from the bottom of the screen and fills it, burning from
+   white through yellow, orange and red down to smoke, with a dust skirt rolling along the ground, sparks, the page shaking
+   and a huge BOOM. All in the same big pixels as everything else, gone again after a few seconds. */
+function boom(cx, cy, P) {
+  const S = innerWidth < 600 ? 3 : 4, W = Math.ceil(innerWidth / S), H = Math.ceil(innerHeight / S);
+  const c = canvas(W, H), g = c.getContext("2d");
+  c.className = "px-boom"; c.setAttribute("aria-hidden", "true"); c.style.width = W * S + "px"; c.style.height = H * S + "px";
+  const tint = document.createElement("div"); tint.className = "px-boom-tint";
+  document.body.append(tint, c);
+  const rnd = Math.random, ease = x => 1 - (1 - Math.max(0, Math.min(1, x))) ** 3;
+  const FIRE = [[255, 255, 240], [255, 244, 160], [255, 204, 70], [250, 140, 34], [226, 76, 24], [150, 36, 22], [84, 46, 44], [52, 42, 48], [34, 30, 36]];
+  const BX = cx / S, BY = cy / S, GX = W / 2, GY = H + 3;                       // where the balloon was; ground zero below the screen
+  const RX = Math.min(W * .46, H * .62), RY = RX * .5, END = 7;
+  const F = new Float32Array(W * H);
+  const sparks = [...Array(160)].map(() => ({ a: rnd() * 6.28, v: 20 + rnd() * 90, life: .7 + rnd() * 1.6, hot: rnd() < .6 }));
+  const shreds = [...Array(18)].map((_, i) => ({ a: rnd() * 6.28, v: 10 + rnd() * 25, spin: rnd() * 9, c: i % 2 ? ACC : [250, 240, 230] }));
+  const dust = [...Array(90)].map(() => ({ x: rnd(), v: .4 + rnd(), y: rnd() * 6 }));
+  const cap = [...Array(16)].map((_, i) => ({ a: i / 16 * 6.28, r: .5 + rnd() * .25, w: rnd() * 6.28 }));
+  const NS = Math.max(12, Math.ceil(H * .66 / Math.max(2, RX * .12))), stem = [...Array(NS)].map((_, i) => ({ h: i / (NS - 1), w: rnd() * 6.28, r: .9 + rnd() * .3 }));   // close enough to make one column, however tall the screen
+  const skirt = [...Array(14)].map((_, i) => ({ x: i / 13 * 2 - 1, r: .7 + rnd() * .5, w: rnd() * 6.28 }));
+  const body = document.body;
+  let t0 = 0, bx0 = W, by0 = H, bx1 = 0, by1 = 0;
+  const puff = (x, y, r) => {                                                     // one round puff into the field
+    if (r < 1) return; const xa = Math.max(0, Math.floor(x - r)), xb = Math.min(W - 1, Math.ceil(x + r)), ya = Math.max(0, Math.floor(y - r)), yb = Math.min(H - 1, Math.ceil(y + r));
+    if (xa > xb || ya > yb) return; bx0 = Math.min(bx0, xa); bx1 = Math.max(bx1, xb); by0 = Math.min(by0, ya); by1 = Math.max(by1, yb);
+    for (let yy = ya; yy <= yb; yy++) for (let xx = xa; xx <= xb; xx++) { const d = 1 - Math.hypot(xx - x, yy - y) / r; if (d > F[yy * W + xx]) F[yy * W + xx] = d; }
+  };
+  const ring = (x, y, r, a, col) => { for (let q = 0; q < 6.28; q += .7 / Math.max(6, r)) { const px = Math.round(x + Math.cos(q) * r), py = Math.round(y + Math.sin(q) * r * .55); if (px >= 0 && py >= 0 && px < W && py < H && dith(px, py, a)) { g.fillStyle = css(col); g.fillRect(px, py, 1, 1); } } };
+  function draw(k) {
+    g.clearRect(0, 0, W, H);
+    F.fill(0); bx0 = W; by0 = H; bx1 = 0; by1 = 0;
+    // 1. the balloon itself: a small fireball where it was
+    if (k < 1.6) { const r = 3 + 22 * ease(k / .4); for (let i = 0; i < 7; i++) puff(BX + Math.cos(i * .9) * r * .45, BY + Math.sin(i * .9) * r * .45 - k * 4, r * (i ? .55 : .75)); }
+    // 2. the mushroom: a stem, a rolling cap, a skirt of dust along the ground
+    const m = ease((k - .35) / 2.6), capY = GY - H * .66 * m - 4, rx = RX * (.25 + .75 * m), ry = RY * (.3 + .7 * m);
+    if (k > .35) {
+      for (const p of skirt) puff(GX + p.x * rx * 1.5 * (.5 + m * .7), GY - 2 + Math.sin(k * 2 + p.w) * 1.5, ry * .55 * p.r * (.6 + m * .6));
+      for (const p of stem) { const y = GY - (GY - capY) * p.h; puff(GX + Math.sin(k * 1.6 + p.w + p.h * 4) * rx * .05, y, rx * .17 * p.r * (1.6 - p.h * .7)); }
+      for (const p of cap) { const a = p.a + k * .55, x = GX + Math.cos(a) * rx * .62, y = capY + Math.sin(a) * ry * .45 + Math.sin(k * 1.3 + p.w) * 1.2; puff(x, y, ry * p.r * (1 + .2 * Math.sin(k + p.w))); }
+      puff(GX, capY - ry * .15, ry * .78);
+    }
+    // the fire: the field turned into colour, cooling over time, the core of the cap hottest longest
+    const cool = Math.min(1, k / 5.2), fade = k > 5.4 ? (k - 5.4) / (END - 5.4) : 0;
+    for (let y = by0; y <= by1; y++) for (let x = bx0; x <= bx1; x++) {
+      let v = F[y * W + x]; if (v <= 0) continue;
+      if (fade && dith(x, y, fade)) continue;
+      v += (Math.sin(x * 1.7 + k * 9) + Math.sin(y * 1.3 - k * 7)) * .05;
+      const core = k > .35 ? Math.max(0, 1 - Math.hypot((x - GX) / (rx * .7), (y - capY) / (ry * .9))) * (1 - cool) * 1.6 : 0;
+      const f = Math.max(0, Math.min(FIRE.length - 1.001, (1 - v) * 3.6 + cool * 6.4 - core)), i = Math.floor(f);
+      g.fillStyle = css(dith(x, y, f - i) ? FIRE[i + 1] : FIRE[i]); g.fillRect(x, y, 1, 1);
+    }
+    // 3. shock rings: one from the balloon, two from the ground, racing out past the edges
+    if (k < .9) ring(BX, BY, 4 + W * 1.1 * ease(k / .9), 1 - k / .9, FIRE[1]);
+    if (k > .3 && k < 1.6) ring(GX, GY, W * 1.2 * ease((k - .3) / 1.3), 1 - (k - .3) / 1.3, FIRE[2]);
+    if (k > .7 && k < 2.2) ring(GX, GY - 2, W * .9 * ease((k - .7) / 1.5), (1 - (k - .7) / 1.5) * .7, [255, 236, 214]);
+    // 4. sparks and the bits of the balloon, flying and falling
+    for (const s of sparks) {
+      if (k > s.life) continue; const e = ease(k / s.life * 1.3), x = Math.round(BX + Math.cos(s.a) * s.v * e), y = Math.round(BY + Math.sin(s.a) * s.v * e + 26 * k * k);
+      const h = k / s.life; g.fillStyle = css(FIRE[Math.min(5, Math.floor(h * 4) + (s.hot ? 0 : 2))]); g.fillRect(x, y, 1, 1); if (h < .4) g.fillRect(x - Math.round(Math.cos(s.a)), y - Math.round(Math.sin(s.a)), 1, 1);
+    }
+    for (const b of shreds) { const x = Math.round(BX + Math.cos(b.a) * b.v * Math.min(1, k * 2)), y = Math.round(BY + Math.sin(b.a) * b.v * Math.min(1, k * 2) + 30 * k * k);
+      if (y < H) { g.fillStyle = css(k > 1.6 ? FIRE[6] : b.c); g.fillRect(x, y, Math.sin(k * b.spin) > 0 ? 2 : 1, 1); } }
+    // 5. dust thrown sideways along the bottom
+    if (k > .5) for (const d of dust) { const side = d.x < .5 ? -1 : 1, x = Math.round(GX + side * (W * .55) * ease((k - .5) / 2.5) * d.v * (.4 + d.x)), y = Math.round(H - 1 - d.y - Math.sin(k * 3 + d.x * 20) * 1.5);
+      if (!(fade && dith(x, y, fade))) { g.fillStyle = css(FIRE[7]); g.fillRect(x, y, 2, 1); } }
+    // 6. the white-out, at the very start
+    if (k < .7) { g.fillStyle = `rgba(255,250,236,${k < .12 ? .95 : .95 * (1 - (k - .12) / .58)})`; g.fillRect(0, 0, W, H); }
+    // 7. BOOM, as big as the screen allows
+    if (k > .15 && k < 3.6) {
+      const s = Math.round(Math.min(W / 4.6, H / 2.6) * (k < .35 ? .5 + k / .35 * .65 : k < .55 ? 1.15 - (k - .35) / .2 * .15 : 1));
+      g.font = `${s}px Tiny5, "Pixelify Sans Variable", monospace`; g.textAlign = "center"; g.textBaseline = "middle";
+      const tx = W / 2, ty = H * .3, j = k < 1.2 ? Math.round((rnd() - .5) * 3) : 0;
+      if (k < 3.1 || dith(Math.round(tx), Math.round(ty), 1 - (k - 3.1) / .5)) {
+        g.fillStyle = css(FIRE[8]); for (const [dx, dy] of [[-2, 0], [2, 0], [0, -2], [0, 2], [2, 2], [3, 3], [4, 4]]) g.fillText("BOOM!", tx + dx + j, ty + dy);
+        g.fillStyle = css(FIRE[4]); g.fillText("BOOM!", tx + j, ty + 2); g.fillStyle = css(FIRE[1]); g.fillText("BOOM!", tx + j, ty);
+      }
+    }
+    // the page glows orange and shakes: hard at first, then a long rumble as the cloud goes up
+    tint.style.opacity = k < .3 ? 1 : Math.max(0, 1 - (k - .3) / 4.5);
+    if (!still) { const a = k < .8 ? 26 * (1 - k / .8) + 4 : k < 3 ? 4 * (1 - (k - .8) / 2.2) : 0;
+      body.style.translate = a > .5 ? `${Math.round((rnd() - .5) * a)}px ${Math.round((rnd() - .5) * a)}px` : ""; }
+  }
+  const done = () => { c.remove(); tint.remove(); body.style.translate = ""; };
+  if (still) { draw(2.2); setTimeout(done, 1800); return; }
+  (function frame(now) {
+    if (!t0) t0 = now; const k = (now - t0) / 1000;
+    if (k > END) return done();
+    draw(k); requestAnimationFrame(frame);
+  })(performance.now());
 }
 
 /* the backdrop: quiet contour lines behind the whole page, in the section's colour, made once and then left alone */
