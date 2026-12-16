@@ -47,29 +47,58 @@ def scene(W, H, frames, seed=11):
     def rect(x, y, w, h, c):
         for yy in range(round(y), round(y + h)):
             for xx in range(round(x), round(x + w)): put(xx, yy, c)
-    # cacti, standing on the middle dunes
-    for cx in [W * .08, W * .58, W * .9, W * .7]:
-        cx = round(cx); base = mid[min(W - 1, cx)]; h = round((12 + R.random() * 8) * k)
-        rect(cx, base - h, max(2, round(2 * k)), h, DUNE_NEAR)
-        for side, at in ((-1, .45), (1, .3)):
-            ay = base - round(h * (1 - at)); ax = cx + (-round(3 * k) if side < 0 else max(2, round(2 * k)))
-            rect(min(ax, ax + side), ay, round(3 * k) if side > 0 else round(3 * k), max(1, round(1.5 * k)), DUNE_NEAR)
-            rect(ax + (0 if side < 0 else round(2 * k)), ay - round(5 * k), max(1, round(1.5 * k)), round(5 * k), DUNE_NEAR)
+    # cacti on the middle dunes, each one different: saguaros with one, two or no arms, a barrel, a prickly pear
+    C = DUNE_NEAR; ck = k * 1.6; u = lambda v: max(1, round(v * ck))
+    def saguaro(cx, base, h, arms):
+        tw = u(3); rect(cx, base - u(h), tw, u(h), C)                                  # the trunk, rounded on top
+        rect(cx + u(1) - (u(1) - 1) // 2, base - u(h) - u(1), max(1, tw - 2 * u(1) + 1), u(1), C)
+        for side, at, up in arms:                                                     # each arm: out from the trunk, then up
+            ay = base - u(h * at); aw = u(3)
+            ax = cx - aw if side < 0 else cx + tw
+            rect(ax, ay - u(2), aw, u(2), C)                                          # the elbow, joined to the trunk
+            rect(ax if side < 0 else ax + aw - u(2), ay - u(2) - u(up), u(2), u(up), C)
+    EDGE = mix(DUNE_NEAR, RIM, .3)
+    def blob(cells, edge=True):                                                       # fill a set of pixels, moonlit along the top left
+        for (x, y) in cells:
+            put(x, y, EDGE if edge and ((x - 1, y) not in cells or (x, y - 1) not in cells) else C)
+    def oval(cx, cy, rw, rh):
+        return {(cx + dx, cy + dy) for dy in range(-u(rh) - 1, u(rh) + 2) for dx in range(-u(rw) - 1, u(rw) + 2)
+                if (dx / (rw * ck)) ** 2 + (dy / (rh * ck)) ** 2 <= 1}
+    def barrel(cx, base):                                                             # round and ribbed, a flower on top
+        b = oval(cx, base - u(4), 3.2, 4); blob(b)
+        for rx in (-u(1.5), u(1.5)):
+            for y in range(base - u(7), base - u(1)): 
+                if (cx + rx, y) in b: put(cx + rx, y, EDGE)
+        put(cx, base - u(8) - 1, (200, 90, 140)); put(cx - 1, base - u(8), (200, 90, 140)); put(cx + 1, base - u(8), (200, 90, 140))
+    def ocotillo(cx, base):                                                           # thin whips fanning out of one root
+        for a, h in ((-.55, 15), (-.3, 19), (-.1, 21), (.12, 18), (.35, 20), (.6, 14)):
+            for t_ in range(u(h)):
+                f = t_ / u(h); x = cx + round(math.sin(a) * t_ * (.55 + .4 * f) + math.sin(f * 6 + a * 9) * ck * .6)
+                put(x, base - t_, C)
+                if t_ % u(3) == 0 and f > .15: put(x + (1 if a > 0 else -1), base - t_, C)   # little leaves
+    plants = [(.07, "saguaro", 20, [(-1, .45, 5), (1, .62, 4)]), (.2, "barrel", 0, []), (.58, "saguaro", 16, [(1, .5, 5)]),
+              (.67, "ocotillo", 0, []), (.79, "saguaro", 13, []), (.92, "saguaro", 22, [(-1, .6, 4), (1, .4, 6)])]
+    for fx_, kind, h, arms in plants:
+        cx = round(W * fx_); base = mid[min(W - 1, cx)] + u(1)
+        if kind == "saguaro": saguaro(cx, base, h, arms)
+        elif kind == "barrel": barrel(cx, base)
+        else: ocotillo(cx, base)
     # the van, on the near dune, left of the middle
-    vx = round(W * .3); vy = near[vx] - round(1 * k); vw, vh = round(30 * k), round(11 * k)
-    rect(vx, vy - vh, vw, vh, VAN); rect(vx, vy - round(3 * k), vw, round(3 * k), VAN_DARK)
-    for x in range(vx + vw, vx + vw + round(3 * k)):                   # a rounded nose
-        rect(x, vy - vh + (x - vx - vw) * 2 + round(3 * k), 1, vh - (x - vx - vw) * 2 - round(3 * k), VAN)
-    rect(vx, vy - vh, vw, max(1, round(k)), mix(VAN, RIM, .45)); rect(vx, vy - vh, max(1, round(k)), vh - round(3 * k), mix(VAN, RIM, .25))   # moonlight on the roof and the back
-    rect(vx + round(3 * k), vy - vh - round(2 * k), round(14 * k), round(2 * k), PANEL)                       # the solar panel
-    for x in range(vx + round(3 * k), vx + round(17 * k), max(2, round(3 * k))): rect(x, vy - vh - round(2 * k), 1, 1, PANEL2)
-    win = (vx + round(5 * k), vy - vh + round(3 * k), round(8 * k), round(4 * k))
-    rect(*win, WARM); rect(vx + vw - round(6 * k), vy - vh + round(3 * k), round(5 * k), round(4 * k), mix(VAN, (120, 140, 180), .4))
-    for wx in (vx + round(6 * k), vx + vw - round(6 * k)):             # wheels
-        for dy in range(-round(2.5 * k), round(2.5 * k) + 1):
-            for dx in range(-round(2.5 * k), round(2.5 * k) + 1):
-                if dx * dx + dy * dy <= (2.5 * k) ** 2: put(wx + dx, vy + dy - round(.5 * k), (12, 10, 16) if dx * dx + dy * dy > (1.2 * k) ** 2 else (90, 86, 96))
-    fx = vx + vw + round(26 * k); fy = near[min(W - 1, fx)]           # the campfire
+    kv = k * 1.5
+    vx = round(W * .3); vy = near[vx] - round(1 * kv); vw, vh = round(30 * kv), round(11 * kv)
+    rect(vx, vy - vh, vw, vh, VAN); rect(vx, vy - round(3 * kv), vw, round(3 * kv), VAN_DARK)
+    for x in range(vx + vw, vx + vw + round(3 * kv)):                   # a rounded nose
+        rect(x, vy - vh + (x - vx - vw) * 2 + round(3 * kv), 1, vh - (x - vx - vw) * 2 - round(3 * kv), VAN)
+    rect(vx, vy - vh, vw, max(1, round(k)), mix(VAN, RIM, .45)); rect(vx, vy - vh, max(1, round(k)), vh - round(3 * kv), mix(VAN, RIM, .25))   # moonlight on the roof and the back
+    rect(vx + round(3 * kv), vy - vh - round(2 * kv), round(14 * kv), round(2 * kv), PANEL)                       # the solar panel
+    for x in range(vx + round(3 * kv), vx + round(17 * kv), max(2, round(3 * kv))): rect(x, vy - vh - round(2 * kv), 1, 1, PANEL2)
+    win = (vx + round(5 * kv), vy - vh + round(3 * kv), round(8 * kv), round(4 * kv))
+    rect(*win, WARM); rect(vx + vw - round(6 * kv), vy - vh + round(3 * kv), round(5 * kv), round(4 * kv), mix(VAN, (120, 140, 180), .4))
+    for wx in (vx + round(6 * kv), vx + vw - round(6 * kv)):             # wheels
+        for dy in range(-round(2.5 * kv), round(2.5 * kv) + 1):
+            for dx in range(-round(2.5 * kv), round(2.5 * kv) + 1):
+                if dx * dx + dy * dy <= (2.5 * kv) ** 2: put(wx + dx, vy + dy - round(.5 * kv), (12, 10, 16) if dx * dx + dy * dy > (1.2 * kv) ** 2 else (90, 86, 96))
+    fx = vx + vw + round(24 * k); fy = near[min(W - 1, fx)]           # the campfire
     rect(fx - round(4 * k), fy - round(1 * k), round(9 * k), max(1, round(1.5 * k)), (70, 44, 30))
     rect(fx - round(3 * k), fy - round(2 * k), round(7 * k), max(1, round(1 * k)), (90, 56, 36))
     moon = (round(W * .8), round(H * .22), max(5, round(7 * k)))
