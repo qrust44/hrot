@@ -100,7 +100,7 @@
         X(T("Terminal", "terminal", "#", "Walk the site like a file system. Type help to start."), { act: "terminal" }),
       ]),
       T("Free downloads", "downloads/", "lab.html#downloads", "My avatars, landscapes, banners and logos, free to use.", [
-        T("Avatars", "avatars", "lab.html#avatars", "45 profile pictures: the cross with the eye, and the old cat."),
+        T("Avatars", "avatars", "lab.html#avatars", "47 profile pictures: the cross with the eye, and the old cat."),
         T("Landscapes", "landscapes", "lab.html#landscapes", "The eight places at dusk and at night, still and animated."),
         T("Banners", "banners", "lab.html#banners", "31 headers for X, Nostr and YouTube."),
         T("Logos", "logos", "lab.html#logos", "Peace, love, anarchy, on black or see-through."),
