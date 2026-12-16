@@ -57,13 +57,10 @@ def scene(W, H, frames, seed=11):
             rect(ax + (0 if side < 0 else round(2 * k)), ay - round(5 * k), max(1, round(1.5 * k)), round(5 * k), DUNE_NEAR)
     # the van, on the near dune, left of the middle
     vx = round(W * .3); vy = near[vx] - round(1 * k); vw, vh = round(30 * k), round(11 * k)
-    for x in range(vx - round(2 * k), vx + vw + round(3 * k)): 
-        for y in range(vy - vh - round(4 * k), H): 
-            if y >= near[min(W - 1, x)] - round(1 * k): break
-            land.pop((x, y), None)
     rect(vx, vy - vh, vw, vh, VAN); rect(vx, vy - round(3 * k), vw, round(3 * k), VAN_DARK)
     for x in range(vx + vw, vx + vw + round(3 * k)):                   # a rounded nose
         rect(x, vy - vh + (x - vx - vw) * 2 + round(3 * k), 1, vh - (x - vx - vw) * 2 - round(3 * k), VAN)
+    rect(vx, vy - vh, vw, max(1, round(k)), mix(VAN, RIM, .45)); rect(vx, vy - vh, max(1, round(k)), vh - round(3 * k), mix(VAN, RIM, .25))   # moonlight on the roof and the back
     rect(vx + round(3 * k), vy - vh - round(2 * k), round(14 * k), round(2 * k), PANEL)                       # the solar panel
     for x in range(vx + round(3 * k), vx + round(17 * k), max(2, round(3 * k))): rect(x, vy - vh - round(2 * k), 1, 1, PANEL2)
     win = (vx + round(5 * k), vy - vh + round(3 * k), round(8 * k), round(4 * k))
