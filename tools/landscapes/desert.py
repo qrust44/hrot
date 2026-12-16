@@ -65,11 +65,20 @@ def scene(W, H, frames, seed=11):
         return {(cx + dx, cy + dy) for dy in range(-u(rh) - 1, u(rh) + 2) for dx in range(-u(rw) - 1, u(rw) + 2)
                 if (dx / (rw * ck)) ** 2 + (dy / (rh * ck)) ** 2 <= 1}
     def barrel(cx, base):                                                             # round and ribbed, a flower on top
-        b = oval(cx, base - u(4), 3.2, 4); blob(b)
-        for rx in (-u(1.5), u(1.5)):
-            for y in range(base - u(7), base - u(1)): 
-                if (cx + rx, y) in b: put(cx + rx, y, EDGE)
-        put(cx, base - u(8) - 1, (200, 90, 140)); put(cx - 1, base - u(8), (200, 90, 140)); put(cx + 1, base - u(8), (200, 90, 140))
+        b = oval(cx, base - u(4), 3.4, 3.9)                                           # dark green body, moonlit on the right
+        for (x, y) in b: put(x, y, (34, 50, 54))
+        for rx in (-u(2.2), -u(.8), u(.7), u(2.1)):                                    # ribs
+            for y in range(base - u(8), base):
+                if (cx + rx, y) in b: put(cx + rx, y, (50, 74, 74))
+        for (x, y) in b:                                                               # rim light where the moon catches it
+            if (x + 1, y) not in b or ((x + 1, y - 1) not in b and x > cx): put(x, y, (96, 124, 120))
+        for fx2, fy2 in ((0, -8.4), (-2.1, -7.4), (2.1, -7.6)):                          # a crown of bright pink flowers, scaled with the art
+            x0, y0 = cx + round(fx2 * ck), base + round(fy2 * ck); r = max(1.2, ck * .95)
+            for ddy in range(-round(r) - 1, round(r) + 2):
+                for ddx in range(-round(r) - 1, round(r) + 2):
+                    d = math.hypot(ddx, ddy * 1.15)
+                    if d <= r + .3: put(x0 + ddx, y0 + ddy, (255, 92, 168) if d > r * .45 else (255, 226, 120))
+                    elif d <= r + 1.1 and ddy > 0: put(x0 + ddx, y0 + ddy, (196, 52, 120))
     def ocotillo(cx, base):                                                           # thin whips fanning out of one root
         for a, h in ((-.55, 15), (-.3, 19), (-.1, 21), (.12, 18), (.35, 20), (.6, 14)):
             for t_ in range(u(h)):
@@ -83,22 +92,56 @@ def scene(W, H, frames, seed=11):
         if kind == "saguaro": saguaro(cx, base, h, arms)
         elif kind == "barrel": barrel(cx, base)
         else: ocotillo(cx, base)
-    # the van, on the near dune, left of the middle
-    kv = k * 1.5
-    vx = round(W * .3); vy = near[vx] - round(1 * kv); vw, vh = round(30 * kv), round(11 * kv)
-    rect(vx, vy - vh, vw, vh, VAN); rect(vx, vy - round(3 * kv), vw, round(3 * kv), VAN_DARK)
-    for x in range(vx + vw, vx + vw + round(3 * kv)):                   # a rounded nose
-        rect(x, vy - vh + (x - vx - vw) * 2 + round(3 * kv), 1, vh - (x - vx - vw) * 2 - round(3 * kv), VAN)
-    rect(vx, vy - vh, vw, max(1, round(k)), mix(VAN, RIM, .45)); rect(vx, vy - vh, max(1, round(k)), vh - round(3 * kv), mix(VAN, RIM, .25))   # moonlight on the roof and the back
-    rect(vx + round(3 * kv), vy - vh - round(2 * kv), round(14 * kv), round(2 * kv), PANEL)                       # the solar panel
-    for x in range(vx + round(3 * kv), vx + round(17 * kv), max(2, round(3 * kv))): rect(x, vy - vh - round(2 * kv), 1, 1, PANEL2)
-    win = (vx + round(5 * kv), vy - vh + round(3 * kv), round(8 * kv), round(4 * kv))
-    rect(*win, WARM); rect(vx + vw - round(6 * kv), vy - vh + round(3 * kv), round(5 * kv), round(4 * kv), mix(VAN, (120, 140, 180), .4))
-    for wx in (vx + round(6 * kv), vx + vw - round(6 * kv)):             # wheels
-        for dy in range(-round(2.5 * kv), round(2.5 * kv) + 1):
-            for dx in range(-round(2.5 * kv), round(2.5 * kv) + 1):
-                if dx * dx + dy * dy <= (2.5 * kv) ** 2: put(wx + dx, vy + dy - round(.5 * kv), (12, 10, 16) if dx * dx + dy * dy > (1.2 * kv) ** 2 else (90, 86, 96))
-    fx = vx + vw + round(24 * k); fy = near[min(W - 1, fx)]           # the campfire
+    # the van, on the near dune, left of the middle: drawn pixel by pixel at 1x and scaled up whole,
+    # an old camper with a two-tone body, a stripe, a solar panel, a ladder, a lit window and an open door
+    sc = max(1, round(k)); VW, VH = 46, 20
+    spr = {}
+    def sr(x, y, w, h, c):
+        for yy in range(y, y + h):
+            for xx in range(x, x + w): spr[(xx, yy)] = c
+    BODY, SHADE, LOW, STRIPE, STRIPE2 = (132, 120, 138), (104, 94, 112), (86, 54, 74), (204, 132, 84), (156, 92, 66)
+    DARK, GLASS, GLINT, DOOR, DOORF = (26, 20, 30), (70, 92, 134), (150, 172, 214), (255, 214, 130), (64, 46, 54)
+    sr(1, 3, 35, 13, BODY); sr(36, 6, 7, 10, BODY)                                   # the box and the cab
+    for y in range(3, 6):                                                             # the sloping front above the cab
+        sr(36, y, 1 + (y - 3) * 2, 1, BODY)
+    sr(1, 12, 42, 4, LOW); sr(1, 10, 42, 1, STRIPE); sr(1, 11, 42, 1, STRIPE2)        # lower band and the stripe
+    for y in range(4, 10):                                                            # the windscreen, with a glint
+        for x in range(37, 42):
+            if x - 36 <= (y - 3) * 2 + 1 and y >= 4: spr[(x, y)] = GLINT if x - y == 33 or x - y == 34 else GLASS
+    sr(2, 2, 34, 1, (156, 142, 166))                                                  # moonlight along the roof
+    for y in range(2, 6): spr[(36 + (y - 2) * 2, y)] = (156, 142, 166); spr[(37 + (y - 2) * 2, y)] = (156, 142, 166)
+    sr(1, 3, 1, 9, (146, 134, 154))                                                   # and down the back
+    sr(5, 0, 16, 1, (44, 44, 66)); sr(5, 1, 16, 1, PANEL)                             # the solar panel on its rails
+    for x in range(6, 21, 2): spr[(x, 1)] = PANEL2
+    spr[(6, 2)] = spr[(19, 2)] = (44, 44, 66)
+    sr(3, 4, 10, 6, SHADE); sr(4, 5, 8, 4, WARM)                                      # the back window, lit, with curtains
+    sr(4, 5, 1, 4, (196, 112, 70)); sr(11, 5, 1, 4, (196, 112, 70))
+    sr(17, 4, 6, 11, DOORF); sr(18, 5, 4, 9, DOOR); sr(18, 13, 4, 1, (230, 170, 100))  # the open door, warm inside
+    sr(16, 15, 8, 1, (60, 52, 62))                                                    # the step
+    spr[(43, 13)] = spr[(43, 14)] = spr[(43, 15)] = (62, 60, 70)                       # bumper and headlight
+    spr[(42, 11)] = spr[(42, 12)] = (240, 230, 190)
+    sr(0, 2, 1, 14, (70, 64, 80))                                                     # the ladder at the back
+    for y in range(4, 15, 3): spr[(1, y)] = (70, 64, 80)
+    sr(2, 16, 41, 1, DARK)                                                            # the chassis
+    for wx in (8, 34):                                                                # wheel arches, tyres, hubs
+        for dy in range(-4, 5):
+            for dx in range(-4, 5):
+                d = dx * dx + dy * dy
+                if d <= 16 and dy <= 0: spr[(wx + dx, 16 + dy)] = DARK
+        for dy in range(-3, 4):
+            for dx in range(-3, 4):
+                d = dx * dx + dy * dy
+                if d <= 10: spr[(wx + dx, 16 + dy)] = (14, 11, 18) if d > 2 else (120, 116, 128)
+    vx = round(W * .3) - VW * sc // 2 + round(15 * k); vy = near[min(W - 1, vx + VW * sc // 2)] + sc
+    warm_px = []
+    for (x, y), c in spr.items():
+        for yy in range(sc):
+            for xx in range(sc):
+                X, Y = vx + x * sc + xx, vy - (VH - y) * sc + yy
+                put(X, Y, c)
+                if c in (WARM, DOOR): warm_px.append((X, Y, c))
+    vw = VW * sc; door = (vx + 20 * sc, vy)                                          # where the door light falls
+    fx = vx + vw + round(20 * k); fy = near[min(W - 1, fx)]           # the campfire
     rect(fx - round(4 * k), fy - round(1 * k), round(9 * k), max(1, round(1.5 * k)), (70, 44, 30))
     rect(fx - round(3 * k), fy - round(2 * k), round(7 * k), max(1, round(1 * k)), (90, 56, 36))
     moon = (round(W * .8), round(H * .22), max(5, round(7 * k)))
@@ -137,6 +180,11 @@ def scene(W, H, frames, seed=11):
                     X, Y = round(W * .2 + s * W * .35 - i), round(H * .08 + (s * W * .35 - i) * .3)
                     if 0 <= X < W and 0 <= Y < H and Y < far[X]: px[X, Y] = STAR[0] if i < 3 * k else STAR[1] if i < 6 * k else STAR[2]
         for (x, y), c in land.items(): px[x, y] = c
+        dx0, dy0 = door                                                  # a soft patch of light on the sand below the open door
+        for y in range(dy0 - sc, min(H, dy0 + round(6 * k))):
+            for x in range(dx0 - round(12 * k), dx0 + round(12 * k)):
+                d = math.hypot((x - dx0) / (11 * k), (y - dy0 + sc) / (5 * k))
+                if d < 1 and 0 <= x < W and (x, y) in land and dith(x, y, .5 * (1 - d)): px[x, y] = mix(px[x, y], (220, 160, 90), .4)
         flick = .75 + .25 * math.sin(t * 5) * math.sin(t * 3 + 1)      # the fire lights the sand around it
         gr = 18 * k * flick
         for y in range(round(fy - gr), round(fy + gr)):
@@ -156,10 +204,9 @@ def scene(W, H, frames, seed=11):
             life = (a + t / 6.28 * v) % 1
             X, Y = round(fx + math.sin(p + life * 5) * 4 * k * life), round(fy - 6 * k - life * 34 * k)
             if life < .8 and 0 <= X < W and 0 <= Y < H: px[X, Y] = FIRE[1] if life < .4 else FIRE[2]
-        lw = .85 + .15 * math.sin(t * 2)                                # the window glows a little brighter and dimmer
-        for y in range(win[1], win[1] + win[3]):
-            for x in range(win[0], win[0] + win[2]):
-                px[x, y] = WARM if dith(x, y, lw) else mix(WARM, VAN, .4)
+        lw = .85 + .15 * math.sin(t * 2)                                # the lit window and door glow a little brighter and dimmer
+        for X, Y, c in warm_px:
+            if 0 <= X < W and 0 <= Y < H: px[X, Y] = c if dith(X, Y, lw) else mix(c, (150, 90, 60), .35)
         out.append(img)
     return out
 
