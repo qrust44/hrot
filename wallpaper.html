@@ -56,7 +56,7 @@
       <h1>Wallpaper maker<span class="dot">.</span></h1>
       <p class="lead">The same backgrounds as the banner maker, made for <b class="hl">your phone and your computer</b>. Pick a style, add your own words or nothing at all, and download it in full resolution.</p>
 
-      <h2 id="pairs">Ready-made pairs</h2>
+      <h2 id="pairs">Ready-made</h2>
       <p>Peace, love and anarchy or the Hrot star on the lock screen, the same picture without them on the home screen. <b class="hl">They line up exactly, so unlocking only makes the symbols go away.</b> 1440 × 3200, which fits most phones.</p>
       <h3 class="tgrp"><span class="tg-n">1</span>Peace, love, anarchy</h3>
       <div class="bns wps">
@@ -96,14 +96,22 @@
             <figcaption><span class="bn-n">dusk</span><a href="assets/lab/wallpapers/dusk-lock-1440x3200.png" download="hrot-wallpaper-dusk-lock.png">Lock screen</a><a href="assets/lab/wallpapers/dusk-home-1440x3200.png" download="hrot-wallpaper-dusk-home.png">Home screen</a></figcaption>
           </figure>
       </div>
+      <h3 class="tgrp"><span class="tg-n">3</span>A whole picture</h3>
+      <div class="bns wps">
+          <figure class="bn wp">
+            <div class="wp-imgs wp-one"><button type="button" class="frame-zoom bn-img" data-full="assets/lab/wallpapers/desert-iphone-1170x2532.png" data-alt="Wallpaper: the desert at night, for an iPhone" aria-label="Enlarge the desert wallpaper"><img src="assets/lab/wallpapers/desert-iphone-preview.png" alt="" width="360" height="779" loading="lazy" decoding="async"></button></div>
+            <figcaption><span class="bn-n">desert · night</span><a href="assets/lab/wallpapers/desert-iphone-1170x2532.png" download="hrot-wallpaper-desert-iphone.png">iPhone</a><button type="button" class="mk-b" data-wp='{"fmt":"iphone","bg":"desert","grain":4,"layout":"free","els":[]}'>Make it here</button></figcaption>
+          </figure>
+      </div>
+      <p>The desert from the Lab's landscapes, made tall: the van, the campfire and the cacti low down, the Milky Way above, and dark sand at the bottom where the dock goes. One picture for both screens, 1170 × 2532, made for an iPhone 13. <b class="hl">Make it here</b> sets the maker below to the same thing, so you can add your own words or the Hrot star to it, or make it for another phone or a computer.</p>
       <p class="muted mk-note">On an iPhone, turn off Perspective Zoom for both pictures, or the home screen gets bigger and stops lining up. iOS also makes the home screen a little greyer, so the lock screen is already a touch greyer to match. You can make pairs like these yourself below: pick <b>Lock screen</b> and download a <b>Lock + home pair</b>.</p>
 
       <h2 id="make">Make one</h2>
       <div class="mk mk-wide">
         <div class="mk-stage"><div class="bn-wrap"><canvas id="bn-cv" data-mode="wallpaper" aria-label="Your wallpaper"></canvas></div>
-          <div class="mk-row"><div class="seg" data-seg="fmt"><button type="button" data-v="phone">Phone 1440 × 3200</button><button type="button" data-v="desk">Computer 3840 × 2160</button></div><label class="mk-chk" hidden><input type="checkbox" id="bn-safe"></label></div></div>
+          <div class="mk-row"><div class="seg" data-seg="fmt"><button type="button" data-v="phone">Phone 1440 × 3200</button><button type="button" data-v="iphone">iPhone 1170 × 2532</button><button type="button" data-v="desk">Computer 3840 × 2160</button></div><label class="mk-chk" hidden><input type="checkbox" id="bn-safe"></label></div></div>
         <div class="mk-ctl mk-ctl-grid">
-          <fieldset><legend>Background</legend><div class="seg" data-seg="bg"><button type="button" data-v="blueprint">Blueprint</button><button type="button" data-v="pride">Pride</button><button type="button" data-v="aurora">Aurora</button><button type="button" data-v="plasma">Plasma</button><button type="button" data-v="sunset">Sunset</button><button type="button" data-v="stars">Space</button><button type="button" data-v="waves">Waves</button><button type="button" data-v="topo">Topo</button><button type="button" data-v="onebit">1-bit</button><button type="button" data-v="gradient">Gradient</button><button type="button" data-v="grid">Grid</button><button type="button" data-v="solid">Solid</button></div>
+          <fieldset><legend>Background</legend><div class="seg" data-seg="bg"><button type="button" data-v="blueprint">Blueprint</button><button type="button" data-v="pride">Pride</button><button type="button" data-v="desert">Desert</button><button type="button" data-v="aurora">Aurora</button><button type="button" data-v="plasma">Plasma</button><button type="button" data-v="sunset">Sunset</button><button type="button" data-v="stars">Space</button><button type="button" data-v="waves">Waves</button><button type="button" data-v="topo">Topo</button><button type="button" data-v="onebit">1-bit</button><button type="button" data-v="gradient">Gradient</button><button type="button" data-v="grid">Grid</button><button type="button" data-v="solid">Solid</button></div>
             <div class="mk-row"><button type="button" class="mk-b" id="bn-bgimg">Use your own picture</button></div>
             <div class="mk-row"><label class="mk-col">1 <input type="color" id="bn-c1"></label><label class="mk-col">2 <input type="color" id="bn-c2"></label><label class="mk-col">3 <input type="color" id="bn-c3"></label><button type="button" class="mk-b" id="bn-seed">🎲 Reshuffle</button></div>
             <label class="mk-range">Pixel size <input type="range" id="bn-grain" min="2" max="12" step="1"></label></fieldset>
@@ -123,7 +131,7 @@
               <label class="mk-range">Size <input type="range" id="bn-ed-s" min=".04" max="1.2" step=".01"></label>
               <div class="mk-row"><button type="button" class="mk-b" id="bn-ed-up">Bring to front</button><button type="button" class="mk-b" id="bn-ed-dup">Duplicate</button><button type="button" class="mk-b" id="bn-ed-del">Delete</button></div>
             </div></fieldset>
-          <div class="mk-go"><button type="button" class="mk-b mk-main" data-dl="pair">↓ Lock + home pair</button><button type="button" class="mk-b mk-main" data-dl="phone">↓ Phone</button><button type="button" class="mk-b mk-main" data-dl="desk">↓ Computer</button></div>
+          <div class="mk-go"><button type="button" class="mk-b mk-main" data-dl="pair">↓ Lock + home pair</button><button type="button" class="mk-b mk-main" data-dl="phone">↓ Phone</button><button type="button" class="mk-b mk-main" data-dl="iphone">↓ iPhone</button><button type="button" class="mk-b mk-main" data-dl="desk">↓ Computer</button></div>
           <label class="mk-chk"><input type="checkbox" id="bn-tint"> For an iPhone: the lock screen a touch greyer, to match the home screen</label>
         </div>
       </div>

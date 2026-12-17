@@ -1,6 +1,7 @@
 /* The ready-made lock + home screen pairs, made by the wallpaper maker itself (banner-maker.js), so anyone can make
    the same ones on wallpaper.html. Needs the site served on localhost:8044 and Playwright.
-   node premade.js            -> ../../assets/lab/wallpapers/<name>-{lock,home}-1440x3200.png + previews
+   node premade.js            -> ../../assets/lab/wallpapers/<name>-{lock,home}-1440x3200.png + previews,
+                                 and the single pictures (desert-iphone-1170x2532.png)
    node premade.js try <dir>  -> every candidate into <dir>, for choosing */
 const { chromium } = require("playwright");
 const fs = require("fs"), path = require("path");
@@ -16,6 +17,10 @@ const PAIRS = [
   { name: "waves", bg: "waves", c1: "#3cd7ff", c2: "#2a3f6b", c3: "#070b14", grain: 5, seed: 44, mark: "star", tc: "#f2f2f2" },
   { name: "dusk", bg: "gradient", c1: "#3b1468", c2: "#120a24", c3: "#0b0b10", grain: 5, mark: "star", tc: "#f0c848" },
 ];
+// single pictures, the same on the lock and the home screen
+const SINGLES = [
+  { name: "desert-iphone", fmt: "iphone", bg: "desert", grain: 4, layout: "free", els: [] },
+];
 (async () => {
   const tryDir = process.argv[2] === "try" ? process.argv[3] : null, out = tryDir || path.join(__dirname, "../../assets/lab/wallpapers");
   const b = await chromium.launch(), p = await b.newPage();
@@ -30,6 +35,13 @@ const PAIRS = [
       fs.writeFileSync(`${out}/${pr.name}-${k}-preview.png`, sharp(await p.evaluate(k => { const s = new Image(); return new Promise(r => { s.onload = () => { const c = document.createElement("canvas"); c.width = 360; c.height = 800; const g = c.getContext("2d"); g.imageSmoothingQuality = "high"; g.drawImage(s, 0, 0, 360, 800); r(c.toDataURL("image/png")); }; s.src = qrWall.png("phone", k); }); }, k)));
     }
     console.log(pr.name);
+  }
+  for (const o of SINGLES) {
+    await p.evaluate(o => qrWall.set(o), o);
+    const [W, H] = o.fmt === "iphone" ? [1170, 2532] : [1440, 3200];
+    fs.writeFileSync(`${out}/${o.name}-${W}x${H}.png`, sharp(await p.evaluate(f => qrWall.png(f, "home"), o.fmt)));
+    fs.writeFileSync(`${out}/${o.name}-preview.png`, sharp(await p.evaluate(([f, w, h]) => { const s = new Image(); return new Promise(r => { s.onload = () => { const c = document.createElement("canvas"); c.width = w; c.height = h; const g = c.getContext("2d"); g.imageSmoothingQuality = "high"; g.drawImage(s, 0, 0, w, h); r(c.toDataURL("image/png")); }; s.src = qrWall.png(f, "home"); }); }, [o.fmt, 360, Math.round(360 * H / W)])));
+    console.log(o.name);
   }
   await b.close();
 })();

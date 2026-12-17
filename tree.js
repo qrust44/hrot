@@ -173,7 +173,7 @@
     "terminal": "terminal command line shell cli game",
     "avatar-maker": "avatar profile picture pfp cat make create pixel draw editor",
     "banner-maker": "banner header twitter x youtube nostr make create cover",
-    "wallpaper": "wallpaper background phone desktop lock screen 4k",
+    "wallpaper": "wallpaper background phone iphone desktop lock screen 4k desert",
     "achievements": "achievements badges trophies secrets game unlock",
     "badge-maker": "badge button 88x31 web retro link make",
     "ascii": "ascii art text picture image convert",
