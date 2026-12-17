@@ -51,9 +51,9 @@
         ]),
       ]),
     ], "da"),
-    T("Development", "development/", "web-development.html", "Websites made to your brief, phone apps and browser extensions. I design and test, AI writes the code.", [
+    T("Development", "development/", "web-development.html", "What I build and how: website designs, phone apps and browser extensions. I design and test, AI writes the code.", [
       T("Approach", "approach", "web-development.html#approach", "How I work: what it's for first, then the design, the code and a lot of testing."),
-      T("Websites", "websites", "web-development.html#websites", "Sites I've made: a before / after redesign."),
+      T("Website design", "websites", "web-development.html#websites", "Before / after redesigns."),
       T("Apps", "apps", "web-development.html#apps", "Sousto, a calorie tracker with meal ideas, and Panev, recipes cooked step by step. No account."),
       T("Browser extensions", "extensions", "web-development.html#extensions", "Hraz, a dam against distracting sites, for Chrome and Firefox."),
     ], "web"),
@@ -100,8 +100,8 @@
         X(T("Terminal", "terminal", "#", "Walk the site like a file system. Type help to start."), { act: "terminal" }),
       ]),
       T("Free downloads", "downloads/", "lab.html#downloads", "My avatars, landscapes, banners and logos, free to use.", [
-        T("Avatars", "avatars", "lab.html#avatars", "45 profile pictures: the cross with the eye, and the old cat."),
-        T("Landscapes", "landscapes", "lab.html#landscapes", "The eight places at dusk and at night, still and animated."),
+        T("Avatars", "avatars", "lab.html#avatars", "47 profile pictures: the cross with the eye, and the old cat."),
+        T("Landscapes", "landscapes", "lab.html#landscapes", "The eight places at dusk and at night, and a desert under the stars, still and animated."),
         T("Banners", "banners", "lab.html#banners", "31 headers for X, Nostr and YouTube."),
         T("Logos", "logos", "lab.html#logos", "Peace, love, anarchy, on black or see-through."),
       ]),
@@ -120,7 +120,7 @@
       X(T("Mirrors", "mirrors", "mirrors.html", "Where this site lives, and how to keep a copy in case it goes down.")),
       T("Glossary", "glossary", "glossary.html", "The words used on this site, one line each."),
       X(T("Download this site", "download", "#", "The whole site as one file. Copy it, host it, change it."), { act: "download" }),
-      X(T("Source code", "source", "https://github.com/qrust44/qrust44.github.io", "Every line of this site, public."), { ext: true }),
+      X(T("Source code", "source", "https://github.com/qrust44/hrot", "Every line of this site, public."), { ext: true }),
     ], "site"),
   ];
   /* tool groups: every tool in a group gets the group's mark, in its colour (the colours are in mono.css, next to the guide topics) */

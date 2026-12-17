@@ -42,13 +42,13 @@
       ["time-test-planner", "planner.html", "Which of your coins are tax-free, and when."],
       ["letter-for-heirs", "inheritance.html", "So your family can get to your coins if something happens to you."],
       ["seed-from-dice", "seed-dice.html", "How recovery words come from dice rolls. For learning."]]],
-    ["development", "web-development.html", "Websites made to your brief, phone apps and browser extensions. I design and test, AI writes the code.", [
+    ["development", "web-development.html", "What I build and how: website designs, phone apps and browser extensions. I design and test, AI writes the code.", [
       ["approach", "web-development.html#approach", "What it's for first, then the design, the code and a lot of testing."],
-      ["websites", "web-development.html#websites", "Sites I've made so far.", [
+      ["websites", "web-development.html#websites", "Website design: before / after redesigns.", [
         ["vytahy-kvadro", "web-development.html#websites", "Concept redesign of a Czech lift manufacturer's website (before / after). Not live yet."]]],
       ["apps", "web-development.html#apps", "Phone apps.", [
         ["sousto", "https://sousto.hrot.org/", "A calorie tracker for your phone with meal ideas that fit how you eat. Free forever, no account, works offline."],
-        ["panev", "https://panev.hrot.org/", "Recipes and cooking for your phone: 193 recipes that fit how you eat, cooked step by step with timers. Free forever, no account, works offline."]]],
+        ["panev", "https://panev.hrot.org/", "Recipes and cooking for your phone: 306 recipes that fit how you eat, cooked step by step with timers. Free forever, no account, works offline."]]],
       ["extensions", "web-development.html#extensions", "Browser extensions.", [
         ["hraz", "https://hraz.hrot.org/", "A dam against distraction: nudges, breathing, limits and blocks, plus a pixel dam that grows while you focus."]]]]],
     ["research-and-writing", "research.html", "Practical guides, books, and my bachelor's thesis on the way.", [
@@ -71,7 +71,7 @@
         ["game-of-life", "life.html", "Four rules, nobody in charge, and order shows up on its own."],
         ["achievements", "achievements.html", "Little things to find on this site. Some are secret."]]],
       ["free-downloads", "lab.html#downloads", "My avatars, landscapes, banners and logos, free to use.", [
-        ["avatars", "lab.html#avatars", "45 profile pictures: the cross with the eye, and the old cat."],
+        ["avatars", "lab.html#avatars", "47 profile pictures: the cross with the eye, and the old cat."],
         ["landscapes", "lab.html#landscapes", "The little world from the top of these pages, at dusk and at night."],
         ["banners", "lab.html#banners", "31 headers for X, Nostr and YouTube."],
         ["logos", "lab.html#logos", "Peace, love, anarchy."]]],
@@ -262,7 +262,7 @@
     uname() { print("HrotOS 1.0 (definitely not Windows)"); },
     man(a) { const h = HELP.find(x => x[0].split(" ")[0] === a[0]); print(h ? `<b>${esc(h[0])}</b>: ${esc(h[1])}` : `No manual entry for ${esc(a[0] || "nothing")}. Try <b>help</b>.`); },
     sudo() { print("Nice try. There is no root here, and authority has to justify itself anyway.", "t-err"); },
-    rm(a) { print(a.join(" ").includes("-rf") ? "I'm sorry, Dave. I'm afraid I can't do that. This site is copied in too many places to delete it anyway." : "rm: permission denied. Copy it instead.", "t-err"); },
+    rm(a) { print(a.join(" ").includes("-rf") ? "I'm sorry, Dave. I'm afraid I can't do that. Besides, every line of it is public on GitHub. Anyone can clone it back." : "rm: permission denied. Copy it instead.", "t-err"); },
     ytaudio(a) { print(`Downloading the best audio from ${esc(a[0] || "nowhere")}… just kidding. Set this up in your own terminal:`); setTimeout(() => go("digital-autonomy.html#g-ytdlp", "the yt-dlp guide"), 600); },
     ping(a) { print(a[0] && !/tom/i.test(a[0]) ? "ping: this terminal never goes online. Nothing leaves this page." : "PING major-tom (Ground Control): Can you hear me, Major Tom? Can you hear me, Major Tom? Can you…", a[0] && !/tom/i.test(a[0]) ? "t-err" : ""); },
     vim() { print("You are now stuck in vim. Just kidding: type <b>exit</b>."); },
