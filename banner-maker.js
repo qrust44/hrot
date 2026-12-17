@@ -43,6 +43,7 @@
   const lockY = (fmt, H) => Math.round(H * (fmt === "phone" || fmt === "iphone" ? LOCK_Y : .5));
   function lock(g, fmt, W, H) {
     const cy = lockY(fmt, H), base = Math.min(W, H * .45);
+    if (S.mark === "none") return;
     if (S.mark === "star") { const u = Math.max(1, Math.round(base * 7 / 1440)); mark(g, "star", W / 2 - Math.floor(79 * u / 2), cy - Math.floor(118 * u / 2), u, S.tc); return; }
     const u = Math.max(1, Math.round(base * 11 / 1440)), ox = Math.round(W / 2 - 46 * u), y = cy - Math.floor(27 * u / 2);
     ["peace", "heart", "anarchy"].filter(k => S.sym[k]).forEach(k => mark(g, k, ox + MK[k][3] * u, y, u, S.own ? OWN[k] : S.tc));
@@ -97,6 +98,7 @@
   };
   /* the desert at night: the Lab's landscape (tools/landscapes/desert.py) as a background, laid out for any size.
      Its own colours, whatever the colour pickers say, and always the same scene (Reshuffle leaves it be). Tall pictures get more sky and a dark foreground under the dock. */
+  let asleep = false;   // the desert on a lock screen: the camp asleep, lights out, the fire down to embers
   function desert(W, H, set) {
     const R = rng(319), tall = H > W * 1.2, k = Math.max(1, Math.min(H / 125, W / 195)), SH = 125 * k, Wd = Math.max(W, 375 * k);
     const BY = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5], dith = (x, y, v) => v * 16 > BY[(y & 3) * 4 + (x & 3)];
@@ -167,25 +169,34 @@
     sr(2, 2, 34, 1, LIT); for (let y = 2; y < 6; y++) { sp(36 + (y - 2) * 2, y, LIT); sp(37 + (y - 2) * 2, y, LIT); }
     sr(1, 3, 1, 9, [146, 134, 154]); sr(5, 0, 16, 1, [44, 44, 66]); sr(5, 1, 16, 1, [70, 100, 170]);
     for (let x = 6; x < 21; x += 2) sp(x, 1, [110, 145, 210]); sp(6, 2, [44, 44, 66]); sp(19, 2, [44, 44, 66]);
-    sr(3, 4, 10, 6, SHADE); sr(4, 5, 8, 4, WARM); sr(4, 5, 1, 4, [196, 112, 70]); sr(11, 5, 1, 4, [196, 112, 70]);
-    sr(17, 4, 6, 11, [64, 46, 54]); sr(18, 5, 4, 9, DOOR); sr(18, 13, 4, 1, [230, 170, 100]); sr(16, 15, 8, 1, [60, 52, 62]);
-    [13, 14, 15].forEach(y => sp(43, y, [62, 60, 70])); sp(42, 11, [240, 230, 190]); sp(42, 12, [240, 230, 190]);
+    sr(3, 4, 10, 6, SHADE); sr(4, 5, 8, 4, asleep ? [38, 34, 56] : WARM); sr(4, 5, 1, 4, asleep ? [92, 58, 62] : [196, 112, 70]); sr(11, 5, 1, 4, asleep ? [92, 58, 62] : [196, 112, 70]);
+    if (asleep) { sr(17, 4, 6, 11, SHADE); sr(18, 5, 4, 3, [44, 40, 64]); sr(18, 8, 4, 2, BODY); sr(18, 10, 4, 1, [204, 132, 84]); sr(18, 11, 4, 1, [156, 92, 66]); sr(18, 12, 4, 2, LOW); sp(21, 9, [60, 52, 62]); }   // the door shut, its window dark
+    else { sr(17, 4, 6, 11, [64, 46, 54]); sr(18, 5, 4, 9, DOOR); sr(18, 13, 4, 1, [230, 170, 100]); }
+    sr(16, 15, 8, 1, [60, 52, 62]);
+    [13, 14, 15].forEach(y => sp(43, y, [62, 60, 70])); sp(42, 11, asleep ? [150, 144, 150] : [240, 230, 190]); sp(42, 12, asleep ? [150, 144, 150] : [240, 230, 190]);
     sr(0, 2, 1, 14, [70, 64, 80]); for (let y = 4; y < 15; y += 3) sp(1, y, [70, 64, 80]); sr(2, 16, 41, 1, DARK);
     [8, 34].forEach(wx => { for (let dy = -4; dy <= 0; dy++) for (let dx = -4; dx <= 4; dx++) if (dx * dx + dy * dy <= 16) sp(wx + dx, 16 + dy, DARK);
       for (let dy = -3; dy <= 3; dy++) for (let dx = -3; dx <= 3; dx++) { const d = dx * dx + dy * dy; if (d <= 10) sp(wx + dx, 16 + dy, d > 2 ? [14, 11, 18] : [120, 116, 128]); } });
     const vx = tall ? rd(W * .4) - Math.floor(VW * sc / 2) : rd(W * .3) - Math.floor(VW * sc / 2) + rd(15 * k), vy = near[Math.min(W - 1, Math.max(0, vx + Math.floor(VW * sc / 2)))] + sc;
     spr.forEach((c, s) => { const [x, y] = s.split(",").map(Number);
-      if (c === WARM || c === DOOR) c = dith(x, y, .85) ? c : mix(c, [150, 90, 60], .35);
+      if (!asleep && (c === WARM || c === DOOR)) c = dith(x, y, .85) ? c : mix(c, [150, 90, 60], .35);
       for (let yy = 0; yy < sc; yy++) for (let xx = 0; xx < sc; xx++) put(vx + x * sc + xx, vy - (VH - y) * sc + yy, c); });
     // light from the open door, the campfire and its glow
     const dx0 = vx + 20 * sc, dy0 = vy;
-    for (let y = dy0 - sc; y < Math.min(H, dy0 + rd(6 * k)); y++) for (let x = dx0 - rd(12 * k); x < dx0 + rd(12 * k); x++) {
+    if (!asleep) for (let y = dy0 - sc; y < Math.min(H, dy0 + rd(6 * k)); y++) for (let x = dx0 - rd(12 * k); x < dx0 + rd(12 * k); x++) {
       const d = Math.hypot((x - dx0) / (11 * k), (y - dy0 + sc) / (5 * k)); if (d < 1 && ok(x, y) && land[at(x, y)] && dith(x, y, .5 * (1 - d))) px[at(x, y)] = mix(px[at(x, y)], [220, 160, 90], .4); }
     const fx = vx + VW * sc + rd(20 * k), fy = near[Math.min(W - 1, fx)];
     rect(fx - rd(4 * k), fy - rd(k), rd(9 * k), Math.max(1, rd(1.5 * k)), [70, 44, 30]); rect(fx - rd(3 * k), fy - rd(2 * k), rd(7 * k), Math.max(1, rd(k)), [90, 56, 36]);
-    const gr = 18 * k * .75;
+    const gr = 18 * k * (asleep ? .32 : .75);
     for (let y = rd(fy - gr); y < rd(fy + gr); y++) for (let x = rd(fx - gr * 1.6); x < rd(fx + gr * 1.6); x++) if (ok(x, y) && land[at(x, y)]) {
       const d = Math.hypot((x - fx) / 1.6, (y - fy) * 1.4) / gr; if (d < 1 && dith(x, y, (1 - d) * .7)) px[at(x, y)] = mix(px[at(x, y)], [200, 110, 50], .45); }
+    if (asleep) {                                                  // embers glowing in the ash and a thin curl of smoke
+      for (let x = -rd(3 * k); x <= rd(3 * k); x++) { const X = fx + x, Y = fy - rd(2 * k) - (Math.abs(x) < k ? 1 : 0); if (ok(X, Y) && (x + 99) % 3 !== 1) put(X, Y, x % 2 ? [210, 70, 30] : [250, 140, 40]); }
+      for (let y = 0; y < rd(38 * k); y++) { const X = fx + rd(Math.sin(y / (6 * k)) * 2.5 * k + y * .12), Y = fy - rd(3 * k) - y;
+        for (let w = 0; w < Math.max(1, rd(k * (1 - y / (38 * k)) * 1.5)); w++) if (ok(X + w, Y) && dith(X + w, Y, .95 * (1 - y / (38 * k)))) px[at(X + w, Y)] = mix(px[at(X + w, Y)], [160, 150, 180], .6); }
+      for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) set(x, y, px[at(x, y)]);
+      return;
+    }
     const fh = (7 + 1.5 * Math.sin(2)) * k;
     for (let y = 0; y < rd(fh); y++) { const w = 3.2 * k * Math.pow(1 - y / fh, .8) * (1 + .25 * Math.sin(y));
       for (let x = -rd(w); x <= rd(w); x++) { const X = fx + x + rd(Math.sin(y * .4) * y * .12), Y = fy - rd(2 * k) - y;
@@ -271,7 +282,7 @@
     });
   }
   function paint(g, fmt, mark) {
-    const [W, H] = SIZES[fmt]; g.clearRect(0, 0, W, H); background(g, W, H);
+    const [W, H] = SIZES[fmt]; g.clearRect(0, 0, W, H); asleep = S.layout === "lock"; background(g, W, H); asleep = false;
     if (S.layout === "free") free(g, fmt, mark);
     else if (S.layout === "lock") lock(g, fmt, W, H);
     else { const [bx, by, bw, bh] = boxOf(fmt); content(g, bx + bw / 2, by + bh / 2, bw, bh); }

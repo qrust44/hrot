@@ -1945,5 +1945,4 @@ html body dialog.lightbox .lb-count[hidden] { display: none; }
 
 /* sub-headings you can link to stop below the sticky header, like the h2s */
 html body :is(h3, h4)[id] { scroll-margin-top: 96px; }
-.wp-imgs.wp-one { grid-template-columns: minmax(0, 50%); justify-content: center; }
 .bn.wp figcaption .mk-b { margin-left: auto; }
