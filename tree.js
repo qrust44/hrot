@@ -119,7 +119,7 @@
       T("Sites I use", "sites", "lab.html#sites", "Other people's sites I keep going back to: Jellykit, cobalt, Cheat Sheets and Excalidraw."),
     ], "lab"),
     T("Contact", "contact/", "contact.html", "How to reach me, check it's me, or send a tip.", [
-      T("Email & profiles", "email", "contact.html#email", "Email, X, Mastodon and Nostr."),
+      T("Signal, email & profiles", "email", "contact.html#email", "Signal first, then email, X, Mastodon and Nostr."),
       T("Verify it's me", "verify", "contact.html#verify", "My PGP key and Nostr key."),
       T("Support", "support", "contact.html#support", "Bitcoin, Lightning, Monero or a card.", [
         T("Link to me", "link-me", "contact.html#link-me", "My 88×31 button for your website."),

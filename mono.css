@@ -2139,3 +2139,8 @@ html body main .tcard[href^="http"] { --tp: 140, 190, 255; --ti: "↗"; }
 /* the link in a pop-up (an achievement's "See all achievements"): a clear button on its own line */
 html body .egg-toast a.toast-go { display: table; margin-top: 8px; padding: 4px 10px; background: #000 !important; color: #fff !important; text-decoration: none; font-weight: 600; }
 html body .egg-toast a.toast-go:hover, html body .egg-toast a.toast-go:focus-visible { background: #333 !important; outline: 2px solid #000; outline-offset: 2px; }
+
+/* Signal on the contact page: the username as plain text, a small copy button, and a "preferred" tag */
+html body .reach .sig-u { font-family: var(--dm); overflow-wrap: anywhere; }
+html body .reach .sig-copy { margin-left: 6px; vertical-align: 2px; }
+html body .reach .sig-pref { display: inline-block; margin-left: 6px; padding: 0 7px; border: 1px solid currentColor; font: 11px/1.7 var(--dm); text-transform: uppercase; letter-spacing: .06em; color: rgb(95, 224, 138); vertical-align: 2px; }
