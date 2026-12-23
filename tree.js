@@ -116,6 +116,7 @@
     ], "con"),
     T("This site", "this-site/", "site.html", "How the site is built, what changed, and how to keep a copy.", [
       X(T("How it's built", "how-its-built", "colophon.html", "What this site is made of, and what it doesn't do.")),
+      X(T("Projects", "projects", "projects.html", "Everything I make, with its version, its state and its code.")),
       X(T("Changelog", "changelog", "changelog.html", "What changed, newest first.")),
       X(T("Mirrors", "mirrors", "mirrors.html", "Where this site lives, and how to keep a copy in case it goes down.")),
       T("Glossary", "glossary", "glossary.html", "The words used on this site, one line each."),
