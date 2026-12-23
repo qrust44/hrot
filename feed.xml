@@ -1,0 +1,491 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Hrot: what's new</title>
+  <subtitle>What changed on hrot.org, newest first.</subtitle>
+  <id>https://hrot.org/</id>
+  <link rel="alternate" type="text/html" href="https://hrot.org/changelog.html"/>
+  <link rel="self" type="application/atom+xml" href="https://hrot.org/feed.xml"/>
+  <updated>2026-12-23T01:51:00+01:00</updated>
+  <author><name>Hrot</name><uri>https://hrot.org/</uri></author>
+  <icon>https://hrot.org/assets/ui/hrot-star-192.png</icon>
+  <entry>
+    <title>An RSS feed of this changelog, so new changes come to your feed reader. The projects on the Projects page…</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-23T01:51/0</id>
+    <link href="https://hrot.org/feed.xml"/>
+    <updated>2026-12-23T01:51:00+01:00</updated>
+    <category term="new"/>
+    <content type="html">An &lt;a href="https://hrot.org/feed.xml"&gt;RSS feed&lt;/a&gt; of this changelog, so new changes come to your feed reader. The projects on the &lt;a href="https://hrot.org/projects.html"&gt;Projects&lt;/a&gt; page have feeds too, and the changelog is split by month again.</content>
+  </entry>
+  <entry>
+    <title>Projects: all my projects on one page, each with its version, whether it's live or on its way to the…</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-23T01:46/0</id>
+    <link href="https://hrot.org/projects.html"/>
+    <updated>2026-12-23T01:46:00+01:00</updated>
+    <category term="new"/>
+    <content type="html">&lt;a href="https://hrot.org/projects.html"&gt;Projects&lt;/a&gt;: all my projects on one page, each with its version, whether it's live or on its way to the stores, and its code. The cards ask each project's own site, so they never fall behind.</content>
+  </entry>
+  <entry>
+    <title>Every footer now shows which version of the site this is, that it's live, and links to the code on GitHub.…</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-23T01:39/0</id>
+    <link href="https://hrot.org/changelog.html"/>
+    <updated>2026-12-23T01:39:00+01:00</updated>
+    <category term="new"/>
+    <content type="html">Every footer now shows which version of the site this is, that it's live, and links to the code on GitHub. Sousto, Panev and Hraz show the same under “Made by Hrot and Claude”.</content>
+  </entry>
+  <entry>
+    <title>Checked all the projects for anything out of date: new Hraz screenshots from version 1.0.11, Sousto now…</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-23T01:39/1</id>
+    <link href="https://hrot.org/changelog.html"/>
+    <updated>2026-12-23T01:39:00+01:00</updated>
+    <category term="fix"/>
+    <content type="html">Checked all the projects for anything out of date: new Hraz screenshots from version 1.0.11, Sousto now searches about 530 basic foods and the shared food database is in its description, Hraz says Chrome and Firefox, Panev screenshots are in the site download, and JSZip is on 3.10.2.</content>
+  </entry>
+  <entry>
+    <title>Sites I use: Excalidraw, a whiteboard for quick hand-drawn sketches.</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-20T18:32/0</id>
+    <link href="https://hrot.org/sites.html"/>
+    <updated>2026-12-20T18:32:00+01:00</updated>
+    <category term="new"/>
+    <content type="html">&lt;a href="https://hrot.org/sites.html"&gt;Sites I use&lt;/a&gt;: Excalidraw, a whiteboard for quick hand-drawn sketches.</content>
+  </entry>
+  <entry>
+    <title>The desert wallpaper is a lock + home pair now: the camp asleep on the lock screen, awake once you unlock.…</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-17T12:16/0</id>
+    <link href="https://hrot.org/changelog.html"/>
+    <updated>2026-12-17T12:16:00+01:00</updated>
+    <category term="new"/>
+    <content type="html">The desert wallpaper is a lock + home pair now: the camp asleep on the lock screen, awake once you unlock. In the maker, Lock screen with the Desert background puts the camp to sleep, and the lock screen can now have nothing on it.</content>
+  </entry>
+  <entry>
+    <title>Wallpaper maker: the desert at night as a phone wallpaper for an iPhone 13, and the maker has a Desert…</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-17T12:11/0</id>
+    <link href="https://hrot.org/wallpaper.html#pairs"/>
+    <updated>2026-12-17T12:11:00+01:00</updated>
+    <category term="new"/>
+    <content type="html">&lt;a href="https://hrot.org/wallpaper.html#pairs"&gt;Wallpaper maker&lt;/a&gt;: the desert at night as a phone wallpaper for an iPhone 13, and the maker has a Desert background and an iPhone size, so it can make the very same one.</content>
+  </entry>
+  <entry>
+    <title>Development: the Hraz card now says the Chrome version also works in Brave, Edge, Opera, Vivaldi and other…</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-17T10:32/0</id>
+    <link href="https://hrot.org/changelog.html"/>
+    <updated>2026-12-17T10:32:00+01:00</updated>
+    <category term="fix"/>
+    <content type="html">Development: the Hraz card now says the Chrome version also works in Brave, Edge, Opera, Vivaldi and other Chromium browsers.</content>
+  </entry>
+  <entry>
+    <title>Development: Panev shares any recipe, as written, as the community changed it or as you made it, as a…</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-17T09:20/0</id>
+    <link href="https://panev.hrot.org/"/>
+    <updated>2026-12-17T09:20:00+01:00</updated>
+    <category term="fix"/>
+    <content type="html">Development: &lt;a href="https://panev.hrot.org/"&gt;Panev&lt;/a&gt; shares any recipe, as written, as the community changed it or as you made it, as a link, text, Markdown, a picture, PDF or a file. A new intro where an egg cracks into the full stop, a clearer dark look, and a smoother link to &lt;a href="https://sousto.hrot.org/"&gt;Sousto&lt;/a&gt; on iPhone and Android. New screenshots.</content>
+  </entry>
+  <entry>
+    <title>The desert landscape: a proper camper van with a lit window and an open door, and the barrel cactus is…</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-16T11:15/0</id>
+    <link href="https://hrot.org/changelog.html"/>
+    <updated>2026-12-16T11:15:00+01:00</updated>
+    <category term="fix"/>
+    <content type="html">The desert landscape: a proper camper van with a lit window and an open door, and the barrel cactus is green now, in bright pink bloom.</content>
+  </entry>
+  <entry>
+    <title>The desert landscape: a bigger van, and cacti that differ from each other, with arms that actually grow…</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-16T11:10/0</id>
+    <link href="https://hrot.org/changelog.html"/>
+    <updated>2026-12-16T11:10:00+01:00</updated>
+    <category term="fix"/>
+    <content type="html">The desert landscape: a bigger van, and cacti that differ from each other, with arms that actually grow out of them.</content>
+  </entry>
+  <entry>
+    <title>The desert landscape: the van no longer sits in a purple box of sky, and the moon catches its roof.</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-16T11:09/0</id>
+    <link href="https://hrot.org/changelog.html"/>
+    <updated>2026-12-16T11:09:00+01:00</updated>
+    <category term="fix"/>
+    <content type="html">The desert landscape: the van no longer sits in a purple box of sky, and the moon catches its roof.</content>
+  </entry>
+  <entry>
+    <title>A new landscape to download: a desert at night, a van with a solar panel and a campfire under the stars.…</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-16T11:07/0</id>
+    <link href="https://hrot.org/lab.html#landscapes"/>
+    <updated>2026-12-16T11:07:00+01:00</updated>
+    <category term="new"/>
+    <content type="html">A new &lt;a href="https://hrot.org/lab.html#landscapes"&gt;landscape&lt;/a&gt; to download: a desert at night, a van with a solar panel and a campfire under the stars. Still or animated, for X, Mastodon, Nostr and YouTube.</content>
+  </entry>
+  <entry>
+    <title>The two GitHub avatars are now simpler coding ones: the star's stem between a pair of angle brackets, &lt;|&gt;.…</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-16T10:51/0</id>
+    <link href="https://hrot.org/changelog.html"/>
+    <updated>2026-12-16T10:51:00+01:00</updated>
+    <category term="fix"/>
+    <content type="html">The two GitHub avatars are now simpler coding ones: the star's stem between a pair of angle brackets, &amp;lt;|&amp;gt;. They fit a round crop and still read when they're tiny.</content>
+  </entry>
+  <entry>
+    <title>Two new avatars: the star with the eye on a GitHub-style contribution graph, dark and light.</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-16T10:49/0</id>
+    <link href="https://hrot.org/lab.html#avatars"/>
+    <updated>2026-12-16T10:49:00+01:00</updated>
+    <category term="new"/>
+    <content type="html">Two new &lt;a href="https://hrot.org/lab.html#avatars"&gt;avatars&lt;/a&gt;: the star with the eye on a GitHub-style contribution graph, dark and light.</content>
+  </entry>
+  <entry>
+    <title>Development: Panev has a new look and a new logo, 306 recipes, simple swaps for hard-to-find ingredients,…</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-16T07:55/0</id>
+    <link href="https://panev.hrot.org/"/>
+    <updated>2026-12-16T07:55:00+01:00</updated>
+    <category term="fix"/>
+    <content type="html">Development: &lt;a href="https://panev.hrot.org/"&gt;Panev&lt;/a&gt; has a new look and a new logo, 306 recipes, simple swaps for hard-to-find ingredients, and community changes: when enough people change a recipe the same way, it changes for everyone.</content>
+  </entry>
+  <entry>
+    <title>Development is about what I build and how I build it now. Website design shows the Kvadro redesign as a…</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-15T23:06/0</id>
+    <link href="https://hrot.org/changelog.html"/>
+    <updated>2026-12-15T23:06:00+01:00</updated>
+    <category term="fix"/>
+    <content type="html">Development is about what I build and how I build it now. Website design shows the Kvadro redesign as a short before / after, in English.</content>
+  </entry>
+  <entry>
+    <title>The repository is now called qrust44/hrot, and every link points there. The old Sousto page at…</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-15T23:03/0</id>
+    <link href="https://github.com/qrust44/hrot"/>
+    <updated>2026-12-15T23:03:00+01:00</updated>
+    <category term="fix"/>
+    <content type="html">The repository is now called &lt;a href="https://github.com/qrust44/hrot"&gt;qrust44/hrot&lt;/a&gt;, and every link points there. The old Sousto page at hrot.org/sousto is gone: Sousto lives only at &lt;a href="https://sousto.hrot.org/"&gt;sousto.hrot.org&lt;/a&gt;. The terminal's rm -rf answer no longer claims copies that don't exist yet.</content>
+  </entry>
+  <entry>
+    <title>Development: Hraz is on Firefox Add-ons too, so the Add to Firefox button works.</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-15T10:02/0</id>
+    <link href="https://addons.mozilla.org/firefox/addon/hraz-stop-distractions/"/>
+    <updated>2026-12-15T10:02:00+01:00</updated>
+    <category term="new"/>
+    <content type="html">Development: Hraz is on &lt;a href="https://addons.mozilla.org/firefox/addon/hraz-stop-distractions/"&gt;Firefox Add-ons&lt;/a&gt; too, so the Add to Firefox button works.</content>
+  </entry>
+  <entry>
+    <title>Development: a new app, Panev. Recipes and cooking for your phone: 193 recipes that fit how you eat,…</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-15T08:52/0</id>
+    <link href="https://panev.hrot.org/"/>
+    <updated>2026-12-15T08:52:00+01:00</updated>
+    <category term="new"/>
+    <content type="html">Development: a new app, &lt;a href="https://panev.hrot.org/"&gt;Panev&lt;/a&gt;. Recipes and cooking for your phone: 193 recipes that fit how you eat, cooked step by step with timers, and an optional link to Sousto.</content>
+  </entry>
+  <entry>
+    <title>New Bitcoin address on the Contact page, in Hraz and in Sousto. The old one is gone everywhere.</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-11T20:06/0</id>
+    <link href="https://hrot.org/changelog.html"/>
+    <updated>2026-12-11T20:06:00+01:00</updated>
+    <category term="new"/>
+    <content type="html">New Bitcoin address on the Contact page, in Hraz and in Sousto. The old one is gone everywhere.</content>
+  </entry>
+  <entry>
+    <title>The Lab balloon now goes out with a completely unnecessary bang: a white-out, shock rings and a mushroom…</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-10T19:14/0</id>
+    <link href="https://hrot.org/changelog.html"/>
+    <updated>2026-12-10T19:14:00+01:00</updated>
+    <category term="new"/>
+    <content type="html">The Lab balloon now goes out with a completely unnecessary bang: a white-out, shock rings and a mushroom cloud that fills the whole screen.</content>
+  </entry>
+  <entry>
+    <title>The Lab balloon no longer just pops at the top. It blows up: a flash, a fireball, sparks, a shaking screen…</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-10T19:08/0</id>
+    <link href="https://hrot.org/changelog.html"/>
+    <updated>2026-12-10T19:08:00+01:00</updated>
+    <category term="new"/>
+    <content type="html">The Lab balloon no longer just pops at the top. It blows up: a flash, a fireball, sparks, a shaking screen and a big BOOM.</content>
+  </entry>
+  <entry>
+    <title>The Lab balloon no longer climbs half off the edge of the screen, where clicks could miss it. Every click…</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-10T18:53/0</id>
+    <link href="https://hrot.org/changelog.html"/>
+    <updated>2026-12-10T18:53:00+01:00</updated>
+    <category term="fix"/>
+    <content type="html">The Lab balloon no longer climbs half off the edge of the screen, where clicks could miss it. Every click now counts.</content>
+  </entry>
+  <entry>
+    <title>On the Lab page, the balloon in the night picture at the bottom keeps climbing as you click it, out of the…</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-10T17:39/0</id>
+    <link href="https://hrot.org/changelog.html"/>
+    <updated>2026-12-10T17:39:00+01:00</updated>
+    <category term="new"/>
+    <content type="html">On the Lab page, the balloon in the night picture at the bottom keeps climbing as you click it, out of the picture and up the whole page. Just under the top, one click too many and it pops.</content>
+  </entry>
+  <entry>
+    <title>Development: Hraz is on the Chrome Web Store, so the Add to Chrome button works and the card no longer…</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-10T15:25/0</id>
+    <link href="https://chromewebstore.google.com/detail/hraz-%E2%80%93-stop-distractions/ecfenpapkglicbopdddokilmnchmidjc"/>
+    <updated>2026-12-10T15:25:00+01:00</updated>
+    <category term="new"/>
+    <content type="html">Development: Hraz is on the &lt;a href="https://chromewebstore.google.com/detail/hraz-%E2%80%93-stop-distractions/ecfenpapkglicbopdddokilmnchmidjc"&gt;Chrome Web Store&lt;/a&gt;, so the Add to Chrome button works and the card no longer says it is not in the stores. Firefox follows once Mozilla approves it.</content>
+  </entry>
+  <entry>
+    <title>Section pages now measure the opening picture again whenever the top of the page changes size, so it can't…</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-10T14:58/0</id>
+    <link href="https://hrot.org/changelog.html"/>
+    <updated>2026-12-10T14:58:00+01:00</updated>
+    <category term="fix"/>
+    <content type="html">Section pages now measure the opening picture again whenever the top of the page changes size, so it can't grow over the chapter tiles.</content>
+  </entry>
+  <entry>
+    <title>Development: Sousto's card mentions metric, UK and US units, and Privacy now says what the optional…</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-10T14:51/0</id>
+    <link href="https://hrot.org/changelog.html"/>
+    <updated>2026-12-10T14:51:00+01:00</updated>
+    <category term="new"/>
+    <content type="html">Development: Sousto's card mentions metric, UK and US units, and Privacy now says what the optional reminder server knows.</content>
+  </entry>
+  <entry>
+    <title>Section pages measure their opening picture again when the window changes or the page comes back, so it…</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-10T14:43/0</id>
+    <link href="https://hrot.org/changelog.html"/>
+    <updated>2026-12-10T14:43:00+01:00</updated>
+    <category term="fix"/>
+    <content type="html">Section pages measure their opening picture again when the window changes or the page comes back, so it can't end up too tall, and the side list stays hidden over it</content>
+  </entry>
+  <entry>
+    <title>Sites I use page without the extra line under the title</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-10T14:35/0</id>
+    <link href="https://hrot.org/changelog.html"/>
+    <updated>2026-12-10T14:35:00+01:00</updated>
+    <category term="fix"/>
+    <content type="html">Sites I use page without the extra line under the title</content>
+  </entry>
+  <entry>
+    <title>Sites I use has its own page, so you can bookmark just that</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-10T14:34/0</id>
+    <link href="https://hrot.org/sites.html"/>
+    <updated>2026-12-10T14:34:00+01:00</updated>
+    <category term="new"/>
+    <content type="html">&lt;a href="https://hrot.org/sites.html"&gt;Sites I use&lt;/a&gt; has its own page, so you can bookmark just that</content>
+  </entry>
+  <entry>
+    <title>Development: Sousto's card has a new row, Reminders: optional nudges for meals, drinks and weighing,…</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-10T14:17/0</id>
+    <link href="https://hrot.org/changelog.html"/>
+    <updated>2026-12-10T14:17:00+01:00</updated>
+    <category term="new"/>
+    <content type="html">Development: Sousto's card has a new row, Reminders: optional nudges for meals, drinks and weighing, written on the phone itself.</content>
+  </entry>
+  <entry>
+    <title>Development: Sousto's card has a new row, Progress: your week, a streak, your weight as a trend and a…</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-10T10:25/0</id>
+    <link href="https://hrot.org/changelog.html"/>
+    <updated>2026-12-10T10:25:00+01:00</updated>
+    <category term="new"/>
+    <content type="html">Development: Sousto's card has a new row, Progress: your week, a streak, your weight as a trend and a target that fine-tunes itself. Logging now mentions recipes, yesterday's meals and water.</content>
+  </entry>
+  <entry>
+    <title>Downloadable texts are all black now, headings too, no blue</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-10T10:18/0</id>
+    <link href="https://hrot.org/changelog.html"/>
+    <updated>2026-12-10T10:18:00+01:00</updated>
+    <category term="fix"/>
+    <content type="html">Downloadable texts are all black now, headings too, no blue</content>
+  </entry>
+  <entry>
+    <title>Downloadable texts are now plain white documents: black text, dark blue headings, IBM Plex Sans. The…</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-10T10:14/0</id>
+    <link href="https://hrot.org/changelog.html"/>
+    <updated>2026-12-10T10:14:00+01:00</updated>
+    <category term="new"/>
+    <content type="html">Downloadable texts are now plain white documents: black text, dark blue headings, IBM Plex Sans. The police-stop manual, Fialova vláda and, new, the thesis draft, each as PDF, Word and LibreOffice. On the pages themselves they still look like the site</content>
+  </entry>
+  <entry>
+    <title>Development: Hraz's screenshots show the new “Support me” button.</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-09T16:00/0</id>
+    <link href="https://hrot.org/changelog.html"/>
+    <updated>2026-12-09T16:00:00+01:00</updated>
+    <category term="fix"/>
+    <content type="html">Development: Hraz's screenshots show the new “Support me” button.</content>
+  </entry>
+  <entry>
+    <title>Links to a section further down a page (like Sites I use in the Lab) land on it, not above it while…</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-09T15:28/0</id>
+    <link href="https://hrot.org/changelog.html"/>
+    <updated>2026-12-09T15:28:00+01:00</updated>
+    <category term="fix"/>
+    <content type="html">Links to a section further down a page (like Sites I use in the Lab) land on it, not above it while pictures are still loading. Jellykit's description says it takes almost any file</content>
+  </entry>
+  <entry>
+    <title>Jellykit added to Sites I use in the Lab</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-09T15:23/0</id>
+    <link href="https://hrot.org/changelog.html"/>
+    <updated>2026-12-09T15:23:00+01:00</updated>
+    <category term="new"/>
+    <content type="html">Jellykit added to Sites I use in the Lab</content>
+  </entry>
+  <entry>
+    <title>Sites I use, in the Lab: cobalt and Cheat Sheets, two sites by other people that I keep going back to</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-09T15:21/0</id>
+    <link href="https://hrot.org/changelog.html"/>
+    <updated>2026-12-09T15:21:00+01:00</updated>
+    <category term="new"/>
+    <content type="html">Sites I use, in the Lab: cobalt and Cheat Sheets, two sites by other people that I keep going back to</content>
+  </entry>
+  <entry>
+    <title>Development: Sousto and Hraz say they are free forever. Sousto's card lists its new choices: fruit and veg…</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-09T15:10/0</id>
+    <link href="https://hrot.org/changelog.html"/>
+    <updated>2026-12-09T15:10:00+01:00</updated>
+    <category term="fix"/>
+    <content type="html">Development: Sousto and Hraz say they are free forever. Sousto's card lists its new choices: fruit and veg each on its own, more fibre and less salt.</content>
+  </entry>
+  <entry>
+    <title>Hraz has its own address too, hraz.hrot.org. Old links to the page, the demo and the privacy policy take…</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-09T14:20/0</id>
+    <link href="https://hraz.hrot.org/"/>
+    <updated>2026-12-09T14:20:00+01:00</updated>
+    <category term="fix"/>
+    <content type="html">Hraz has its own address too, &lt;a href="https://hraz.hrot.org/"&gt;hraz.hrot.org&lt;/a&gt;. Old links to the page, the demo and the privacy policy take you there.</content>
+  </entry>
+  <entry>
+    <title>Sousto has its own address, sousto.hrot.org. The old one moves you there and brings your log along.</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-09T14:00/0</id>
+    <link href="https://sousto.hrot.org/"/>
+    <updated>2026-12-09T14:00:00+01:00</updated>
+    <category term="fix"/>
+    <content type="html">Sousto has its own address, &lt;a href="https://sousto.hrot.org/"&gt;sousto.hrot.org&lt;/a&gt;. The old one moves you there and brings your log along.</content>
+  </entry>
+  <entry>
+    <title>Development: Sousto and Hraz show their own logos as titles, the bitten o for Sousto and the pixel H for Hraz.</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-09T13:40/0</id>
+    <link href="https://hrot.org/changelog.html"/>
+    <updated>2026-12-09T13:40:00+01:00</updated>
+    <category term="fix"/>
+    <content type="html">Development: Sousto and Hraz show their own logos as titles, the bitten o for Sousto and the pixel H for Hraz.</content>
+  </entry>
+  <entry>
+    <title>Development has a new section, Apps, starting with Sousto, a calorie tracker for your phone with meal…</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-09T13:20/0</id>
+    <link href="https://sousto.hrot.org/"/>
+    <updated>2026-12-09T13:20:00+01:00</updated>
+    <category term="new"/>
+    <content type="html">Development has a new section, Apps, starting with &lt;a href="https://sousto.hrot.org/"&gt;Sousto&lt;/a&gt;, a calorie tracker for your phone with meal ideas that fit how you eat. No account, works offline.</content>
+  </entry>
+  <entry>
+    <title>Arrows everywhere: avatars, landscapes, logos, wallpapers, the before / after redesign and the stack…</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-08T23:45/0</id>
+    <link href="https://hrot.org/changelog.html"/>
+    <updated>2026-12-08T23:45:00+01:00</updated>
+    <category term="new"/>
+    <content type="html">Arrows everywhere: avatars, landscapes, logos, wallpapers, the before / after redesign and the stack screenshots can all be stepped through once enlarged.</content>
+  </entry>
+  <entry>
+    <title>Enlarged screenshots that belong together can be stepped through with arrows, the ← → keys or a swipe.…</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-08T23:42/0</id>
+    <link href="https://hrot.org/changelog.html"/>
+    <updated>2026-12-08T23:42:00+01:00</updated>
+    <category term="new"/>
+    <content type="html">Enlarged screenshots that belong together can be stepped through with arrows, the ← → keys or a swipe. Hraz's screenshots are bigger, one under another.</content>
+  </entry>
+  <entry>
+    <title>Development: the Approach is about anything I make now, not just websites. Hraz shows all six screenshots…</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-08T23:24/0</id>
+    <link href="https://hrot.org/changelog.html"/>
+    <updated>2026-12-08T23:24:00+01:00</updated>
+    <category term="fix"/>
+    <content type="html">Development: the Approach is about anything I make now, not just websites. Hraz shows all six screenshots and has Add to Chrome and Add to Firefox buttons, ready for when the stores approve it.</content>
+  </entry>
+  <entry>
+    <title>The CoMaps screenshot is zoomed out now, a map of the whole country instead of one city.</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-08T23:22/0</id>
+    <link href="https://hrot.org/changelog.html"/>
+    <updated>2026-12-08T23:22:00+01:00</updated>
+    <category term="fix"/>
+    <content type="html">The CoMaps screenshot is zoomed out now, a map of the whole country instead of one city.</content>
+  </entry>
+  <entry>
+    <title>My stack: phone screenshots for Ente Auth, CoMaps and LocalSend, with emails, my position and the device…</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-08T23:21/0</id>
+    <link href="https://hrot.org/changelog.html"/>
+    <updated>2026-12-08T23:21:00+01:00</updated>
+    <category term="new"/>
+    <content type="html">My stack: phone screenshots for Ente Auth, CoMaps and LocalSend, with emails, my position and the device number covered.</content>
+  </entry>
+  <entry>
+    <title>Web Development is now just Development, because it's not only websites anymore. New section: Browser…</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-08T23:15/0</id>
+    <link href="https://hrot.org/hraz/"/>
+    <updated>2026-12-08T23:15:00+01:00</updated>
+    <category term="new"/>
+    <content type="html">Web Development is now just Development, because it's not only websites anymore. New section: Browser extensions, starting with &lt;a href="https://hrot.org/hraz/"&gt;Hraz&lt;/a&gt;, a dam against distracting sites. The share preview says Development too.</content>
+  </entry>
+  <entry>
+    <title>Support: the “Send a tip” button is gone. The addresses and card buttons are right there in the section…</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-08T22:56/0</id>
+    <link href="https://hrot.org/changelog.html"/>
+    <updated>2026-12-08T22:56:00+01:00</updated>
+    <category term="fix"/>
+    <content type="html">Support: the “Send a tip” button is gone. The addresses and card buttons are right there in the section now, no extra click.</content>
+  </entry>
+  <entry>
+    <title>Support: you can now also tip by card through Buy Me a Coffee, next to Liberapay in the tip window.</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-08T22:54/0</id>
+    <link href="https://hrot.org/changelog.html"/>
+    <updated>2026-12-08T22:54:00+01:00</updated>
+    <category term="new"/>
+    <content type="html">Support: you can now also tip by card through Buy Me a Coffee, next to Liberapay in the tip window.</content>
+  </entry>
+  <entry>
+    <title>The gold star icon has a transparent background now, in bookmarks, on the home screen and as the favicon.</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-08T14:54/0</id>
+    <link href="https://hrot.org/changelog.html"/>
+    <updated>2026-12-08T14:54:00+01:00</updated>
+    <category term="fix"/>
+    <content type="html">The gold star icon has a transparent background now, in bookmarks, on the home screen and as the favicon.</content>
+  </entry>
+  <entry>
+    <title>The gold star icon has new file names and a favicon.ico, so browsers that kept the old round anarchy icon…</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-08T14:46/0</id>
+    <link href="https://hrot.org/changelog.html"/>
+    <updated>2026-12-08T14:46:00+01:00</updated>
+    <category term="fix"/>
+    <content type="html">The gold star icon has new file names and a favicon.ico, so browsers that kept the old round anarchy icon for bookmarks and favourites pick up the new one.</content>
+  </entry>
+  <entry>
+    <title>Who I am starts with what freedom means on this site: privacy and being in charge of your own data.</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-08T14:42/0</id>
+    <link href="https://hrot.org/changelog.html"/>
+    <updated>2026-12-08T14:42:00+01:00</updated>
+    <category term="fix"/>
+    <content type="html">Who I am starts with what freedom means on this site: privacy and being in charge of your own data.</content>
+  </entry>
+  <entry>
+    <title>The icon you get when you save the site to your phone's home screen is the Hrot star in gold now, not the…</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-08T14:39/0</id>
+    <link href="https://hrot.org/changelog.html"/>
+    <updated>2026-12-08T14:39:00+01:00</updated>
+    <category term="new"/>
+    <content type="html">The icon you get when you save the site to your phone's home screen is the Hrot star in gold now, not the old round anarchy sign.</content>
+  </entry>
+  <entry>
+    <title>The preview picture that shows up when you send a link (iMessage, Signal and others) has the current desk.</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-08T14:39/1</id>
+    <link href="https://hrot.org/changelog.html"/>
+    <updated>2026-12-08T14:39:00+01:00</updated>
+    <category term="fix"/>
+    <content type="html">The preview picture that shows up when you send a link (iMessage, Signal and others) has the current desk.</content>
+  </entry>
+  <entry>
+    <title>Who I am says that everything here is free and stays that way, with a link to support the site. In Digital…</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-08T14:39/2</id>
+    <link href="https://hrot.org/changelog.html"/>
+    <updated>2026-12-08T14:39:00+01:00</updated>
+    <category term="new"/>
+    <content type="html">Who I am says that everything here is free and stays that way, with a link to support the site. In Digital Autonomy, Why Linux and Mac became Why leave Windows: what changed with Windows 10 and 11, with sources, and where Linux or a Mac fit in.</content>
+  </entry>
+  <entry>
+    <title>My avatar comes in six colours on black now, a different one every time a page loads. The big one in Who I…</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-08T14:14/0</id>
+    <link href="https://hrot.org/changelog.html"/>
+    <updated>2026-12-08T14:14:00+01:00</updated>
+    <category term="new"/>
+    <content type="html">My avatar comes in six colours on black now, a different one every time a page loads. The big one in Who I am and the small one in the footer always match, and it still blinks.</content>
+  </entry>
+  <entry>
+    <title>Who I am is two paragraphs about what I care about, and Most useful has nine things, three to a row. Photo…</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-08T14:14/1</id>
+    <link href="https://hrot.org/changelog.html"/>
+    <updated>2026-12-08T14:14:00+01:00</updated>
+    <category term="new"/>
+    <content type="html">Who I am is two paragraphs about what I care about, and Most useful has nine things, three to a row. Photo check is the new one.</content>
+  </entry>
+</feed>

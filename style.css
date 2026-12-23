@@ -1636,3 +1636,6 @@ body.dozing .kitty.tint:not(.k-sleep) { animation: kw-breathe 3.6s steps(2) infi
 .pdot.prep { background: #9b4dff; }
 .pj-legend { list-style: none; padding: 0; }
 .pj-legend li { margin: 6px 0; }
+.pj-feed { margin: 0; font-size: .82rem; font-family: var(--mono); }
+.pj-feed a { font-weight: 600; }
+.feed-note { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; }

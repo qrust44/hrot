@@ -79,7 +79,7 @@ document.addEventListener("DOMContentLoaded", function () {
   document.querySelectorAll(".site-footer .colophon").forEach(function (c) {
     if (c.querySelector(".ver")) return;
     var s = document.createElement("span"); s.className = "ver";
-    s.innerHTML = 'Version ' + SITE_VER + ' · <i class="pdot live"></i>' + SITE_STATE + ' · <a href="changelog.html">What\'s new</a> · <a href="https://github.com/qrust44/hrot" rel="noopener">Code on GitHub</a>';
+    s.innerHTML = 'Version ' + SITE_VER + ' · <i class="pdot live"></i>' + SITE_STATE + ' · <a href="changelog.html">What\'s new</a> · <a href="feed.xml">RSS</a> · <a href="https://github.com/qrust44/hrot" rel="noopener">Code on GitHub</a>';
     c.insertBefore(s, c.firstChild);
   });
 });
