@@ -11,7 +11,7 @@ What it checks:
   - SITE_VER in symbol.js is the date of the newest changelog entry
   - the only Bitcoin address anywhere is the one in CLAUDE.md
 With --external it also tries every outside link (slow; only reported, never fails)."""
-import glob, html, os, re, subprocess, sys, urllib.request, urllib.error
+import glob, html, os, re, subprocess, sys, urllib.parse, urllib.request, urllib.error
 from concurrent.futures import ThreadPoolExecutor
 
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
@@ -106,6 +106,7 @@ for t in tracked:
 if "--external" in sys.argv:
     def probe(u):
         u2 = "https:" + u if u.startswith("//") else u
+        u2 = urllib.parse.quote(u2, safe=":/?#[]@!$&'()*+,;=%~")   # addresses with spaces or diacritics
         for method in ("HEAD", "GET"):
             try:
                 req = urllib.request.Request(u2, method=method, headers={"User-Agent": "Mozilla/5.0 (link check)"})
