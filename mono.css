@@ -1051,7 +1051,7 @@ html body .page > .content > .sec-art.has-scene ~ h1:first-of-type::after { marg
 }
 /* the lap time in the footer */
 html body .site-footer .lap { margin: 14px 0 4px !important; font: 15px/1.5 var(--serif-35) !important; color: #9a9a9a !important; }
-html body .site-footer .lap span { color: #6a6a6a; }
+html body .site-footer .lap span { color: #8a8a8a; }
 html body .site-footer .lap b { font-weight: 400; color: rgb(var(--grp)); }
 /* the dusk scenes are drawn by ends.js; until then the place keeps its height, so nothing jumps */
 html body .sec-art:not(.has-scene) { min-height: clamp(130px, 18vw, 240px); }
@@ -1452,7 +1452,9 @@ html body .ac .ac-i { filter: grayscale(1); }
 html body .ac .ac-t.tier-common { color: var(--t-common) !important; } html body .ac .ac-t.tier-uncommon { color: var(--t-uncommon) !important; }
 html body .ac .ac-t.tier-rare { color: var(--t-rare) !important; } html body .ac .ac-t.tier-epic { color: var(--t-epic) !important; }
 html body .ac .ac-t.tier-legendary { color: var(--t-legendary) !important; } html body .ac .ac-t.tier-mythic { color: var(--t-mythic) !important; }
-html body .egg-toast .tier-common { color: var(--t-common); } html body .egg-toast :is(.tier-uncommon, .tier-rare, .tier-epic, .tier-legendary, .tier-mythic) { font-weight: 600; }
+html body .egg-toast .tier-common { color: var(--t-common); }
+/* the toast is light: tier colours darkened so they stay readable (WCAG contrast) */
+html body .egg-toast .tier-common { color: #444; } html body .egg-toast .tier-uncommon { color: color-mix(in srgb, var(--t-uncommon) 40%, #000); } html body .egg-toast .tier-rare { color: color-mix(in srgb, var(--t-rare) 45%, #000); } html body .egg-toast .tier-epic { color: color-mix(in srgb, var(--t-epic) 45%, #000); } html body .egg-toast .tier-legendary { color: color-mix(in srgb, var(--t-legendary) 45%, #000); } html body .egg-toast .tier-mythic { color: color-mix(in srgb, var(--t-mythic) 45%, #000); } html body .egg-toast :is(.tier-uncommon, .tier-rare, .tier-epic, .tier-legendary, .tier-mythic) { font-weight: 600; }
 /* a short screen: the six sections on the home page show just their names, so everything still fits */
 @media (min-width: 1100px) and (max-height: 920px) {
   body.intro-wide[data-sec="home"] .sec-intro > .places span { display: none; }
@@ -1946,3 +1948,8 @@ html body dialog.lightbox .lb-count[hidden] { display: none; }
 /* sub-headings you can link to stop below the sticky header, like the h2s */
 html body :is(h3, h4)[id] { scroll-margin-top: 96px; }
 .bn.wp figcaption .mk-b { margin-left: auto; }
+
+/* "Skip to content" (symbol.js): out of sight until Tab reaches it */
+html body a.skip { position: fixed; left: 12px; top: -60px; z-index: 2147483600; padding: 10px 16px; background: #fff !important; color: #000 !important; font: 15px var(--dm); text-decoration: none; }
+html body a.skip:focus { top: 12px; }
+html body main:focus { outline: none; }

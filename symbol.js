@@ -1,5 +1,13 @@
 /* retro mode, if it was on last time: set before the page paints, so it doesn't flash */
 try { if (localStorage.getItem("qr:crt") === "1") document.documentElement.classList.add("crt"); } catch (e) {}
+
+// "Reduce motion" in the system settings: every smooth scroll on the site jumps instead (11 scripts ask for smooth scrolling)
+(function () {
+  if (!window.matchMedia || !matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var fix = function (o) { if (o && typeof o === "object" && o.behavior === "smooth") { o = Object.assign({}, o); o.behavior = "auto"; } return o; };
+  var wrap = function (obj, name) { var f = obj[name]; if (f) obj[name] = function (a, b) { return arguments.length > 1 ? f.call(this, a, b) : f.call(this, fix(a)); }; };
+  wrap(Element.prototype, "scrollIntoView"); wrap(Element.prototype, "scrollTo"); wrap(Element.prototype, "scrollBy"); wrap(window, "scrollTo"); wrap(window, "scrollBy");
+})();
 /* Picks the logo mark for this page: one of three, at random, never the same as on the previous page.
    The same mark is used for the header logo (CSS mask) and the browser-tab favicon (accent green).
    Runs in <head> before first paint so there is no flash. "Previous" is remembered in localStorage,
@@ -82,4 +90,15 @@ document.addEventListener("DOMContentLoaded", function () {
     s.innerHTML = 'Version ' + SITE_VER + ' · <i class="pdot live"></i>' + SITE_STATE + ' · <a href="changelog.html">What\'s new</a> · <a href="feed.xml">RSS</a> · <a href="https://github.com/qrust44/hrot" rel="noopener">Code on GitHub</a>';
     c.insertBefore(s, c.firstChild);
   });
+});
+
+// "Skip to content": the first thing Tab reaches, so keyboard and screen reader users can jump past the menu
+document.addEventListener("DOMContentLoaded", function () {
+  var m = document.querySelector("main"); if (!m || document.querySelector(".skip")) return;
+  if (!m.id) m.id = "main";
+  if (!m.hasAttribute("tabindex")) m.setAttribute("tabindex", "-1");
+  var a = document.createElement("a"); a.className = "skip"; a.href = "#" + m.id;
+  a.textContent = document.documentElement.lang === "cs" ? "Přeskočit na obsah" : "Skip to content";
+  a.addEventListener("click", function (e) { e.preventDefault(); m.focus(); m.scrollIntoView(); });
+  document.body.insertBefore(a, document.body.firstChild);
 });

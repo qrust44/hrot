@@ -5,9 +5,17 @@
   <id>https://hrot.org/</id>
   <link rel="alternate" type="text/html" href="https://hrot.org/changelog.html"/>
   <link rel="self" type="application/atom+xml" href="https://hrot.org/feed.xml"/>
-  <updated>2026-12-23T02:48:00+01:00</updated>
+  <updated>2026-12-23T03:06:00+01:00</updated>
   <author><name>Hrot</name><uri>https://hrot.org/</uri></author>
   <icon>https://hrot.org/assets/ui/hrot-star-192.png</icon>
+  <entry>
+    <title>Accessibility pass over every page. Tab now first offers “Skip to content”. Long addresses and code you…</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-23T03:06/0</id>
+    <link href="https://hrot.org/changelog.html"/>
+    <updated>2026-12-23T03:06:00+01:00</updated>
+    <category term="fix"/>
+    <content type="html">Accessibility pass over every page. Tab now first offers “Skip to content”. Long addresses and code you can scroll can be reached with the keyboard. With “reduce motion” turned on in your system, the site jumps instead of gliding when it scrolls. Plus a few fixes for screen readers and a footer label that was too faint to read.</content>
+  </entry>
   <entry>
     <title>Every page has its own share picture now. When you send a link on Signal, X, Mastodon or anywhere else,…</title>
     <id>tag:hrot.org,2026:changelog/2026-12-23T02:48/0</id>
@@ -479,13 +487,5 @@
     <updated>2026-12-08T14:46:00+01:00</updated>
     <category term="fix"/>
     <content type="html">The gold star icon has new file names and a favicon.ico, so browsers that kept the old round anarchy icon for bookmarks and favourites pick up the new one.</content>
-  </entry>
-  <entry>
-    <title>Who I am starts with what freedom means on this site: privacy and being in charge of your own data.</title>
-    <id>tag:hrot.org,2026:changelog/2026-12-08T14:42/0</id>
-    <link href="https://hrot.org/changelog.html"/>
-    <updated>2026-12-08T14:42:00+01:00</updated>
-    <category term="fix"/>
-    <content type="html">Who I am starts with what freedom means on this site: privacy and being in charge of your own data.</content>
   </entry>
 </feed>
