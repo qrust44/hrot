@@ -5,9 +5,17 @@
   <id>https://hrot.org/</id>
   <link rel="alternate" type="text/html" href="https://hrot.org/changelog.html"/>
   <link rel="self" type="application/atom+xml" href="https://hrot.org/feed.xml"/>
-  <updated>2026-12-23T05:16:00+01:00</updated>
+  <updated>2026-12-23T05:19:00+01:00</updated>
   <author><name>Hrot</name><uri>https://hrot.org/</uri></author>
   <icon>https://hrot.org/assets/ui/hrot-star-192.png</icon>
+  <entry>
+    <title>Test your own password: type one you use and see roughly how fast it falls, with the reasons (dictionary…</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-23T05:19/0</id>
+    <link href="https://hrot.org/password.html#test"/>
+    <updated>2026-12-23T05:19:00+01:00</updated>
+    <category term="new"/>
+    <content type="html">&lt;a href="https://hrot.org/password.html#test"&gt;Test your own password&lt;/a&gt;: type one you use and see roughly how fast it falls, with the reasons (dictionary words, common passwords, years, keyboard rows). It stays on the page. &lt;a href="https://hrot.org/photo-check.html"&gt;Photo check&lt;/a&gt; now says in one sentence what anyone who gets your photo learns, before you download the clean copy. And the pension part of the inflation tool explains &lt;a href="https://hrot.org/inflation.html#why-sp500"&gt;why the S&amp;amp;P 500&lt;/a&gt;.</content>
+  </entry>
   <entry>
     <title>What inflation did to your korunas now compares more: a savings account, an S&amp;P 500 index fund, gold and a…</title>
     <id>tag:hrot.org,2026:changelog/2026-12-23T05:16/0</id>
@@ -479,13 +487,5 @@
     <updated>2026-12-08T23:15:00+01:00</updated>
     <category term="new"/>
     <content type="html">Web Development is now just Development, because it's not only websites anymore. New section: Browser extensions, starting with &lt;a href="https://hrot.org/hraz/"&gt;Hraz&lt;/a&gt;, a dam against distracting sites. The share preview says Development too.</content>
-  </entry>
-  <entry>
-    <title>Support: the “Send a tip” button is gone. The addresses and card buttons are right there in the section…</title>
-    <id>tag:hrot.org,2026:changelog/2026-12-08T22:56/0</id>
-    <link href="https://hrot.org/changelog.html"/>
-    <updated>2026-12-08T22:56:00+01:00</updated>
-    <category term="fix"/>
-    <content type="html">Support: the “Send a tip” button is gone. The addresses and card buttons are right there in the section now, no extra click.</content>
   </entry>
 </feed>

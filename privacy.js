@@ -252,12 +252,19 @@
     const nothing = !info.found.length && !info.extra.length;
     const warn = info.found.some(f => f.warn && f.k === "Location");
     const other = info.tags - info.found.length;
+    // the same facts as one plain sentence: what a stranger learns from the file alone
+    const fv = key => (info.found.find(f => f.k === key) || {}).v;
+    const story = [fv("Location") && `where you were (${fv("Location")})`, fv("Taken") && `when (${fv("Taken")})`,
+      fv("Device") && `what you took it with (${fv("Device")})`, fv("Name") && `a name (${fv("Name")})`,
+      fv("Serial number") && "which other photos came from the same camera"].filter(Boolean);
+    const storyHTML = story.length ? `<p class="ph-story">Anyone who gets this file knows ${esc(story.length > 1 ? story.slice(0, -1).join(", ") + " and " + story.at(-1) : story[0])}. The clean copy below drops all of it.</p>` : "";
 
     card.innerHTML = `
       <img class="ph-thumb" src="${url}" alt="">
       <div class="ph-info">
         <p class="ph-name">${esc(file.name)} <span class="muted">· ${fmtSize(b.length)}</span></p>
         <p class="ph-verdict ${nothing ? "ok" : warn ? "bad" : "meh"}">${nothing ? "✓ No hidden data found. This photo is already clean." : warn ? "! This photo reveals where it was taken." : "This photo carries hidden data."}</p>
+        ${storyHTML}
         ${info.found.length ? `<dl class="ph-facts">${info.found.map(f => `<div${f.warn ? ' class="w"' : ""}><dt>${esc(f.k)}</dt><dd>${esc(f.v)}${f.hint ? `<small>${esc(f.hint)}</small>` : ""}</dd></div>`).join("")}</dl>` : ""}
         ${(other > 0 || info.extra.length) ? `<p class="ph-more muted">${[other > 0 ? `${other} more technical tag${other > 1 ? "s" : ""}` : "", ...info.extra].filter(Boolean).map(esc).join(" · ")}</p>` : ""}
         ${nothing ? "" : `<div class="btn-row"><a class="btn small" href="${cleanUrl}" download="${esc(base)}-clean${esc(ext)}">Download clean copy</a></div>

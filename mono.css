@@ -2076,3 +2076,7 @@ html body .inf-tab .dot.i-ps, html body .inf-leg .i-ps::before { background: #b7
 html body .inf-tab .dot.i-dn2 { background: #ff8f80; } html body .inf-tab .dot.i-up2 { background: #2fbf71; } html body .inf-tab .dot.i-st { background: #fff; }
 html body .inf-save { color: #cfcfcf; }
 @media (max-width: 520px) { html body .inf-tab :is(th, td) { padding: 7px 3px; font-size: .85rem; } }
+html body .ph-story { margin: 6px 0 10px !important; padding-left: 10px; border-left: 2px solid #ff8f80; color: #fff; }
+html body .pwt-in input { width: 100%; min-height: 48px; padding: 10px 14px; font: 1.1rem var(--code, var(--dm)); }
+html body .pwt .pw-chk { margin: 10px 0 4px; display: inline-flex; gap: 8px; align-items: center; }
+html body .pwt-why { margin: 8px 0 0; padding-left: 18px; color: #cfcfcf; }
