@@ -39,13 +39,17 @@
         ["spend-it", "bitcoin-monero.html#btc-spend", "Living on it a bit."],
         ["mistakes-to-avoid", "bitcoin-monero.html#btc-mistakes", "How people lose their coins."]]],
       ["czech-tax-rules", "bitcoin-monero.html#tax", "The time test and the value test, as of November 2026."],
-      ["time-test-planner", "planner.html", "Which of your coins are tax-free, and when."],
-      ["letter-for-heirs", "inheritance.html", "So your family can get to your coins if something happens to you."],
-      ["seed-from-dice", "seed-dice.html", "How recovery words come from dice rolls. For learning."],
-      ["tax-freedom-day", "tax-day.html", "The day you stop working for the state, from your own pay."],
-      ["timeline", "timeline.html", "Bitcoin year by year, with sources."],
-      ["halving", "halving.html", "How far the next halving is, from the rules."],
-      ["inflation", "inflation.html", "What inflation did to your korunas since 2000."]]],
+      ["tools", "bitcoin-monero.html#tools", "For your own coins, and for the korunas around them.", [
+        ["your-own-coins", "bitcoin-monero.html#own", "Keep them, pass them on, sell them without paying tax you don't owe.", [
+          ["time-test-planner", "planner.html", "Which of your coins are tax-free, and when."],
+          ["letter-for-heirs", "inheritance.html", "So your family can get to your coins if something happens to you."],
+          ["seed-from-dice", "seed-dice.html", "How recovery words come from dice rolls. For learning."]]],
+        ["how-bitcoin-works", "bitcoin-monero.html#understand", "Where it came from and why new coins keep getting rarer.", [
+          ["timeline", "timeline.html", "Bitcoin year by year, with sources."],
+          ["halving", "halving.html", "How far the next halving is, from the rules."]]],
+        ["the-korunas-around-them", "bitcoin-monero.html#korunas", "What the state takes and what inflation eats.", [
+          ["tax-freedom-day", "tax-day.html", "The day you stop working for the state, from your own pay."],
+          ["inflation", "inflation.html", "What inflation did to your korunas since 2000."]]]]]]],
     ["development", "web-development.html", "What I build and how: website designs, phone apps and browser extensions. I design and test, AI writes the code.", [
       ["approach", "web-development.html#approach", "What it's for first, then the design, the code and a lot of testing."],
       ["websites", "web-development.html#websites", "Website design: before / after redesigns.", [

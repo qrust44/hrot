@@ -5,9 +5,17 @@
   <id>https://hrot.org/</id>
   <link rel="alternate" type="text/html" href="https://hrot.org/changelog.html"/>
   <link rel="self" type="application/atom+xml" href="https://hrot.org/feed.xml"/>
-  <updated>2026-12-23T11:36:00+01:00</updated>
+  <updated>2026-12-23T14:22:00+01:00</updated>
   <author><name>Hrot</name><uri>https://hrot.org/</uri></author>
   <icon>https://hrot.org/assets/ui/hrot-star-192.png</icon>
+  <entry>
+    <title>The Bitcoin &amp; Monero tools look like the tools everywhere else now: cards in three groups (your own coins,…</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-23T14:22/0</id>
+    <link href="https://hrot.org/bitcoin-monero.html#tools"/>
+    <updated>2026-12-23T14:22:00+01:00</updated>
+    <category term="fix"/>
+    <content type="html">The &lt;a href="https://hrot.org/bitcoin-monero.html#tools"&gt;Bitcoin &amp;amp; Monero tools&lt;/a&gt; look like the tools everywhere else now: cards in three groups (your own coins, how Bitcoin works, the korunas around them), each with its own colour and mark, also in the map and the terminal.</content>
+  </entry>
   <entry>
     <title>The star in the footer is the plain pixel one again, the same as in Sousto, Panev and Hraz, with no dark…</title>
     <id>tag:hrot.org,2026:changelog/2026-12-23T11:36/0</id>
@@ -479,13 +487,5 @@
     <updated>2026-12-09T14:00:00+01:00</updated>
     <category term="fix"/>
     <content type="html">Sousto has its own address, &lt;a href="https://sousto.hrot.org/"&gt;sousto.hrot.org&lt;/a&gt;. The old one moves you there and brings your log along.</content>
-  </entry>
-  <entry>
-    <title>Development: Sousto and Hraz show their own logos as titles, the bitten o for Sousto and the pixel H for Hraz.</title>
-    <id>tag:hrot.org,2026:changelog/2026-12-09T13:40/0</id>
-    <link href="https://hrot.org/changelog.html"/>
-    <updated>2026-12-09T13:40:00+01:00</updated>
-    <category term="fix"/>
-    <content type="html">Development: Sousto and Hraz show their own logos as titles, the bitten o for Sousto and the pixel H for Hraz.</content>
   </entry>
 </feed>

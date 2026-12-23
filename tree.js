@@ -68,14 +68,20 @@
         T("Mistakes to avoid", "btc-mistakes", "bitcoin-monero.html#btc-mistakes", "How people lose their coins."),
       ]),
       T("Czech tax rules", "tax", "bitcoin-monero.html#tax", "The time test and the value test, as of November 2026."),
-      T("Tools", "tools/", "bitcoin-monero.html#tools", "Tools for your own coins.", [
-        T("Time-test planner", "planner", "planner.html", "Which of your coins are tax-free, and when."),
-        T("A letter for my heirs", "inheritance", "inheritance.html", "So your family can get to your coins if something happens to you."),
-        T("Seed from dice", "seed-dice", "seed-dice.html", "How recovery words come from dice rolls. For learning."),
-        T("Tax freedom day", "tax-day", "tax-day.html", "The day you stop working for the state, from your own pay."),
-        T("Bitcoin timeline", "timeline", "timeline.html", "Bitcoin year by year, with sources."),
-        T("Halving calculator", "halving", "halving.html", "How far the next halving is, from the rules."),
-        T("Inflation", "inflation", "inflation.html", "What inflation did to your korunas since 2000."),
+      T("Tools", "tools/", "bitcoin-monero.html#tools", "For your own coins, and for the korunas around them.", [
+        T("Your own coins", "own/", "bitcoin-monero.html#own", "Keep them, pass them on, sell them without paying tax you don't owe.", [
+          T("Time-test planner", "planner", "planner.html", "Which of your coins are tax-free, and when."),
+          T("A letter for my heirs", "inheritance", "inheritance.html", "So your family can get to your coins if something happens to you."),
+          T("Seed from dice", "seed-dice", "seed-dice.html", "How recovery words come from dice rolls. For learning."),
+        ]),
+        T("How Bitcoin works", "understand/", "bitcoin-monero.html#understand", "Where it came from and why new coins keep getting rarer.", [
+          T("Bitcoin timeline", "timeline", "timeline.html", "Bitcoin year by year, with sources."),
+          T("Halving calculator", "halving", "halving.html", "How far the next halving is, from the rules."),
+        ]),
+        T("The korunas around them", "korunas/", "bitcoin-monero.html#korunas", "What the state takes and what inflation eats.", [
+          T("Tax freedom day", "tax-day", "tax-day.html", "The day you stop working for the state, from your own pay."),
+          T("Inflation", "inflation", "inflation.html", "What inflation did to your korunas since 2000."),
+        ]),
       ]),
     ], "btc"),
     T("Research & Writing", "research/", "research.html", "Practical guides, books, and my bachelor's thesis on the way.", [
@@ -130,7 +136,7 @@
     ], "site"),
   ];
   /* tool groups: every tool in a group gets the group's mark, in its colour (the colours are in mono.css, next to the guide topics) */
-  const KIND = { "digital-autonomy/tools/clean/": ["✧", "tl-clean"], "digital-autonomy/tools/lock/": ["◆", "tl-lock"], "digital-autonomy/tools/interactive/": ["⚑", "tl-find"], "digital-autonomy/tools/copy/": ["↓", "tl-copy"], "bitcoin-monero/tools/": ["₿", "tl-coins"], "lab/makers/": ["✎", "tl-make"], "lab/toys/": ["✦", "tl-toys"] };
+  const KIND = { "digital-autonomy/tools/clean/": ["✧", "tl-clean"], "digital-autonomy/tools/lock/": ["◆", "tl-lock"], "digital-autonomy/tools/interactive/": ["⚑", "tl-find"], "digital-autonomy/tools/copy/": ["↓", "tl-copy"], "bitcoin-monero/tools/own/": ["₿", "tl-coins"], "bitcoin-monero/tools/understand/": ["◷", "tl-btcwork"], "bitcoin-monero/tools/korunas/": ["%", "tl-korunas"], "lab/makers/": ["✎", "tl-make"], "lab/toys/": ["✦", "tl-toys"] };
   // single lines that get their own mark: the chapters of self-custody, and the kinds of free downloads
   const ITEM = { "btc-keys": ["◆", "ck-keys"], monero: ["ɱ", "ck-xmr"], "btc-lightning": ["ϟ", "ck-ln"], "btc-privacy": ["◐", "ck-priv"], "btc-spend": ["¤", "ck-spend"], "btc-mistakes": ["✕", "ck-oops"],
     avatars: ["☺", "dl-av"], landscapes: ["▲", "dl-land"], banners: ["▬", "dl-ban"], logos: ["✶", "dl-logo"] };
