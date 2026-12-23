@@ -5,9 +5,17 @@
   <id>https://hrot.org/</id>
   <link rel="alternate" type="text/html" href="https://hrot.org/changelog.html"/>
   <link rel="self" type="application/atom+xml" href="https://hrot.org/feed.xml"/>
-  <updated>2026-12-23T18:37:00+01:00</updated>
+  <updated>2026-12-23T18:52:00+01:00</updated>
   <author><name>Hrot</name><uri>https://hrot.org/</uri></author>
   <icon>https://hrot.org/assets/ui/hrot-star-192.png</icon>
+  <entry>
+    <title>The Hraz demo no longer opens over Development: the button takes you to the demo on hraz.hrot.org, where…</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-23T18:52/0</id>
+    <link href="https://hrot.org/web-development.html"/>
+    <updated>2026-12-23T18:52:00+01:00</updated>
+    <category term="fix"/>
+    <content type="html">The Hraz demo no longer opens over &lt;a href="https://hrot.org/web-development.html"&gt;Development&lt;/a&gt;: the button takes you to the demo on &lt;a href="https://hraz.hrot.org/demo/"&gt;hraz.hrot.org&lt;/a&gt;, where Hraz has its own home.</content>
+  </entry>
   <entry>
     <title>Hraz 1.0.12 is in the Chrome and Firefox stores; Projects says so too.</title>
     <id>tag:hrot.org,2026:changelog/2026-12-23T18:37/0</id>
@@ -479,13 +487,5 @@
     <updated>2026-12-10T17:39:00+01:00</updated>
     <category term="new"/>
     <content type="html">On the Lab page, the balloon in the night picture at the bottom keeps climbing as you click it, out of the picture and up the whole page. Just under the top, one click too many and it pops.</content>
-  </entry>
-  <entry>
-    <title>Development: Hraz is on the Chrome Web Store, so the Add to Chrome button works and the card no longer…</title>
-    <id>tag:hrot.org,2026:changelog/2026-12-10T15:25/0</id>
-    <link href="https://chromewebstore.google.com/detail/hraz-%E2%80%93-stop-distractions/ecfenpapkglicbopdddokilmnchmidjc"/>
-    <updated>2026-12-10T15:25:00+01:00</updated>
-    <category term="new"/>
-    <content type="html">Development: Hraz is on the &lt;a href="https://chromewebstore.google.com/detail/hraz-%E2%80%93-stop-distractions/ecfenpapkglicbopdddokilmnchmidjc"&gt;Chrome Web Store&lt;/a&gt;, so the Add to Chrome button works and the card no longer says it is not in the stores. Firefox follows once Mozilla approves it.</content>
   </entry>
 </feed>
