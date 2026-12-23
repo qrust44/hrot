@@ -2008,8 +2008,8 @@ html body .inf-chart { display: block; width: 100%; height: auto; margin: 14px 0
 html body .inf-chart text { font: 11px var(--dm); fill: #9a9a9a; }
 html body .inf-chart .g { stroke: #222; }
 html body .inf-chart path { fill: none; stroke-width: 2.5; }
-html body .inf-chart .cs, html body .inf-leg .cs::before { stroke: rgb(var(--grp)); background: rgb(var(--grp)); }
-html body .inf-chart .sv, html body .inf-leg .sv::before { stroke: #7cc4e8; background: #7cc4e8; stroke-dasharray: 6 4; }
+html body .inf-chart .i-cs, html body .inf-leg .i-cs::before { stroke: rgb(var(--grp)); background: rgb(var(--grp)); }
+html body .inf-chart .i-sv, html body .inf-leg .i-sv::before { stroke: #7cc4e8; background: #7cc4e8; stroke-dasharray: 6 4; }
 html body .inf-leg { font: 12px var(--dm); color: #cfcfcf; display: flex; flex-wrap: wrap; gap: 6px 16px; }
 html body .inf-leg span::before { content: ""; display: inline-block; width: 16px; height: 3px; margin-right: 6px; vertical-align: 3px; }
 html body .inf-leg span.muted::before { display: none; }
@@ -2053,3 +2053,26 @@ html body .cy-week b { display: inline-block; min-width: 7.5em; font-weight: 400
 @media (max-width: 520px) { html body .cy-strip { grid-template-columns: repeat(9, 1fr); } html body .cy-code { font-size: 1.05rem; padding: 14px; } }
 html body .cy-w { white-space: nowrap; }
 html body .cy-top .btn { font-size: 14px !important; color: #fff !important; }
+/* inflation: options, table, pension */
+html body .inf-mode { margin: 0 0 14px; }
+html body .inf-h { margin: 26px 0 8px !important; font-size: 1.15rem !important; }
+html body .inf-tw { overflow-x: auto; }
+html body .inf-tab { width: 100%; border-collapse: collapse; font-size: .95rem; }
+html body .inf-tab :is(th, td) { padding: 8px 6px; border-bottom: 1px solid #1f1f1f; text-align: right; white-space: nowrap; }
+html body .inf-tab :is(thead th, tbody th) { text-align: left; }
+html body .inf-tab thead th { font: 12px var(--dm); color: #9a9a9a; font-weight: 400; white-space: normal; }
+html body .inf-tab tbody th { font-weight: 400; color: #fff; white-space: normal; }
+html body .inf-tab tbody th small { display: block; font: 11px var(--dm); color: #9a9a9a; margin-left: 18px; }
+html body .inf-tab tr.top td { color: #fff; }
+html body .inf-tab tr.i-st { background: #111; }
+html body .inf-tab td.up { color: #7fe0a8; } html body .inf-tab td.dn { color: #ff8f80; }
+html body .inf-tab .dot { display: inline-block; width: 10px; height: 10px; margin-right: 8px; vertical-align: 0; }
+html body :is(.inf-chart path.i-sp) { stroke: #7fe0a8; } html body :is(.inf-chart path.i-gd) { stroke: #ffd24a; } html body :is(.inf-chart path.i-ps) { stroke: #b79ef0; stroke-dasharray: 2 4; }
+html body .inf-tab .dot.i-cs, html body .inf-leg .i-cs::before { background: rgb(var(--grp)); }
+html body .inf-tab .dot.i-sv, html body .inf-leg .i-sv::before { background: #7cc4e8; }
+html body .inf-tab .dot.i-sp, html body .inf-leg .i-sp::before { background: #7fe0a8; }
+html body .inf-tab .dot.i-gd, html body .inf-leg .i-gd::before { background: #ffd24a; }
+html body .inf-tab .dot.i-ps, html body .inf-leg .i-ps::before { background: #b79ef0; }
+html body .inf-tab .dot.i-dn2 { background: #ff8f80; } html body .inf-tab .dot.i-up2 { background: #2fbf71; } html body .inf-tab .dot.i-st { background: #fff; }
+html body .inf-save { color: #cfcfcf; }
+@media (max-width: 520px) { html body .inf-tab :is(th, td) { padding: 7px 3px; font-size: .85rem; } }

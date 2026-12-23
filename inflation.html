@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>What inflation did to your korunas — Hrot</title>
-  <meta name="description" content="Pick an amount and a year and see how much of it is left in what it buys, from the official Czech inflation figures since 2000.">
+  <meta name="description" content="See what inflation did to your korunas since 2000, what a savings account, an S&amp;P 500 fund, gold or a pension plan would have done, and your state pension against investing it.">
   <!-- share preview -->
   <link rel="canonical" href="https://hrot.org/inflation.html">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -15,9 +15,9 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Hrot">
   <meta property="og:title" content="What inflation did to your korunas — Hrot">
-  <meta property="og:description" content="Pick an amount and a year and see how much of it is left in what it buys, from the official Czech inflation figures since 2000.">
+  <meta property="og:description" content="See what inflation did to your korunas since 2000, what a savings account, an S&amp;P 500 fund, gold or a pension plan would have done, and your state pension against investing it.">
   <meta property="og:url" content="https://hrot.org/inflation.html">
-  <meta property="og:image" content="https://hrot.org/og/inflation.jpg?v=mxzlvrso">
+  <meta property="og:image" content="https://hrot.org/og/inflation.jpg?v=mxzmf9ns">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="What inflation did to your korunas, on Hrot's site">
@@ -55,26 +55,57 @@
 
     <div class="content" data-title="What inflation did to your korunas">
       <h1>What inflation did to your korunas<span class="dot">.</span></h1>
-      <p class="lead">Money you keep doesn't keep its value. Pick an amount and a year and see <b class="hl">how much of it is left</b> in what it buys, from the official Czech inflation figures since 2000.</p>
+      <p class="lead">Money you keep doesn't keep its value. Pick an amount and a year and see <b class="hl">how much of it is left</b> in what it buys, and what a savings account, an index fund, gold or a pension plan would have done with it. Then see what your pension insurance could have been.</p>
       <p class="muted">It runs in your browser. Nothing you type is saved or sent anywhere.</p>
 
       <h2 id="try">Your korunas</h2>
       <div class="inf-tool" id="inf">
+        <div class="seg inf-mode" role="group" aria-label="What to count"><button type="button" data-mode="once" aria-pressed="true">One amount</button><button type="button" data-mode="month" aria-pressed="false">Every month</button></div>
         <div class="td-grid">
-          <label class="inf-in td-in"><span>Amount (Kč)</span><input type="number" id="inf-amt" min="0" step="100" value="10000" inputmode="numeric"></label>
+          <label class="inf-in td-in"><span id="inf-amt-l">Amount (Kč)</span><input type="number" id="inf-amt" min="0" step="100" value="100000" inputmode="numeric"></label>
           <label class="inf-in td-in"><span>From the year</span><select id="inf-from"></select></label>
           <label class="inf-in td-in"><span>To the year</span><select id="inf-to"></select></label>
         </div>
         <details class="td-more">
-          <summary>Compare with a savings account</summary>
+          <summary>Savings account, fund fees, pension savings</summary>
           <div class="td-grid">
-            <label class="inf-in td-in"><span>Interest a year (%)</span><input type="number" id="inf-rate" min="0" max="30" step="0.1" value="0" inputmode="decimal"></label>
+            <label class="inf-in td-in"><span>Savings account interest a year (%)</span><input type="number" id="inf-rate" min="0" max="30" step="0.1" value="2" inputmode="decimal"></label>
             <label class="inf-chk"><input type="checkbox" id="inf-tax" checked> Take off the 15 % tax on interest</label>
+            <label class="inf-in td-in"><span>S&amp;P 500 fund fee a year (%)</span><input type="number" id="inf-fee" min="0" max="3" step="0.05" value="0.1" inputmode="decimal"></label>
+            <label class="inf-in td-in inf-month" hidden><span>Pension savings fund</span><select id="inf-fund"><option value="cons">Conservative</option><option value="dyn">Shares</option></select></label>
+            <label class="inf-in td-in inf-month" hidden><span>From your employer, a month (Kč)</span><input type="number" id="inf-emp" min="0" step="100" value="0" inputmode="numeric"></label>
           </div>
-          <p class="muted">One rate for every year, so it's only a rough picture: real rates went up and down.</p>
+          <p class="muted">One savings rate for every year, so it's only a rough picture: real rates went up and down. The pension savings plan is a model too, not a real fund's history: a conservative fund earns your savings rate minus a 0.4 % fee, a shares fund earns the S&amp;P 500 minus a 1 % fee, the most the law allows each to charge a year.</p>
         </details>
         <div id="inf-out" aria-live="polite"></div>
       </div>
+
+      <h2 id="pension">Your pension: the state or the market</h2>
+      <p>About 28 % of every gross payslip goes to pension insurance: 21.5 % paid by your employer on top of your pay and 6.5 % taken from it. What if that money went into an index fund in your name instead? This counts both, <b class="hl">in today's money</b>.</p>
+      <div class="inf-tool" id="pen">
+        <div class="td-grid">
+          <label class="inf-in td-in"><span>Gross pay a month (Kč)</span><input type="number" id="pen-gross" min="0" step="1000" value="45000" inputmode="numeric"></label>
+          <label class="inf-in td-in"><span>Started working at</span><input type="number" id="pen-start" min="15" max="60" step="1" value="22" inputmode="numeric"></label>
+          <label class="inf-in td-in"><span>Retire at</span><input type="number" id="pen-ret" min="50" max="75" step="1" value="67" inputmode="numeric"></label>
+        </div>
+        <details class="td-more">
+          <summary>Years in retirement, fund fee</summary>
+          <div class="td-grid">
+            <label class="inf-in td-in"><span>Years you'll draw it</span><input type="number" id="pen-live" min="1" max="40" step="1" value="18" inputmode="numeric"></label>
+            <label class="inf-in td-in"><span>Fund fee a year (%)</span><input type="number" id="pen-fee" min="0" max="3" step="0.05" value="0.2" inputmode="decimal"></label>
+          </div>
+          <p class="muted">At 65, women in Czechia live on average another 20.8 years and men 17.1 (ČSÚ, 2025). Anyone born after 1988 retires at 67.</p>
+        </details>
+        <div id="pen-out" aria-live="polite"></div>
+      </div>
+      <p>It isn't a fair fight either way, so here is what the numbers leave out:</p>
+      <ul>
+        <li><b>The state pays today's pensioners</b> with today's insurance. Nothing is saved for you; you can't take your part out and invest it, and if everyone did, today's pensioners would get nothing.</li>
+        <li><b>The state pension does more</b> than pay for old age: it covers disability and widows' and orphans' pensions, it's raised every year and it lasts as long as you live.</li>
+        <li><b>The fund is in dollars</b> and the history is American: real returns after US inflation. A koruna saver also carries the exchange rate, which helped in some decades and hurt in others.</li>
+        <li><b>The past isn't a promise.</b> The best and worst stretches show how wide it can go. Nobody knows which one you'd get.</li>
+        <li>The state pension here is a rough estimate from the formula in the law, with your pay at the same level against the average wage your whole working life and the rules as they'll stand after 2034. Your own estimate is in the <a href="https://www.cssz.gov.cz/web/cz/informativni-duchodova-aplikace-ida-" rel="noopener">ČSSZ pension app</a>.</li>
+      </ul>
 
       <h2 id="how">How it's counted</h2>
       <p>Every year the Czech Statistical Office measures how much more the same basket of goods and services cost on average than the year before. Chain those years together and you get how prices moved between any two of them. The latest full year here is <span id="inf-last">2025</span>.</p>
@@ -88,6 +119,13 @@
         <h3 id="sources">Sources</h3>
         <ul>
           <li><a href="https://csu.gov.cz/mira_inflace" rel="noopener">Czech Statistical Office (ČSÚ)</a>: yearly inflation rate, the rise of the average yearly consumer price index, 2000–2025</li>
+          <li><a href="https://shillerdata.com/" rel="noopener">Robert Shiller's stock market data</a>, as <a href="https://github.com/datasets/s-and-p-500" rel="noopener">a data file</a>: the S&amp;P 500, its dividends and US inflation every month since 1871</li>
+          <li><a href="https://www.cnb.cz/cs/financni-trhy/devizovy-trh/kurzy-devizoveho-trhu/kurzy-devizoveho-trhu/" rel="noopener">Czech National Bank</a>: koruna/dollar rates, December averages</li>
+          <li><a href="https://github.com/datasets/gold-prices" rel="noopener">Gold prices</a>, monthly in dollars</li>
+          <li><a href="https://www.zakonyprolidi.cz/cs/2011-427" rel="noopener">Pension Savings Act 427/2011</a>, § 14: the state contribution; § 60: fee limits</li>
+          <li><a href="https://www.zakonyprolidi.cz/cs/1995-155" rel="noopener">Pension Insurance Act 155/1995</a>, § 15, § 32, § 33, § 34: how the state pension is counted, retirement age</li>
+          <li><a href="https://www.zakonyprolidi.cz/cs/1992-589" rel="noopener">Social Insurance Act 589/1992</a>, § 7: 21.5 % and 6.5 % for pensions</li>
+          <li><a href="https://statistikaamy.csu.gov.cz/nadeje-doziti-v-duchodovem-veku" rel="noopener">ČSÚ: life expectancy at retirement age</a> (2025)</li>
           <li><a href="https://www.cnb.cz/en/monetary-policy/inflation-target/" rel="noopener">Czech National Bank</a>: the 2 % inflation target</li>
           <li><a href="https://www.zakonyprolidi.cz/cs/1992-586" rel="noopener">Income Tax Act 586/1992</a>, § 36: 15 % tax on interest</li>
           <li><a href="https://bitcoin.org/bitcoin.pdf" rel="noopener">The Bitcoin paper</a> and <a href="https://github.com/bitcoin/bitcoin/blob/master/src/consensus/amount.h" rel="noopener">Bitcoin Core, consensus/amount.h</a>: the 21 million limit</li>

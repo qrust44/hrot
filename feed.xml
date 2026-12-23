@@ -5,9 +5,17 @@
   <id>https://hrot.org/</id>
   <link rel="alternate" type="text/html" href="https://hrot.org/changelog.html"/>
   <link rel="self" type="application/atom+xml" href="https://hrot.org/feed.xml"/>
-  <updated>2026-12-23T05:01:00+01:00</updated>
+  <updated>2026-12-23T05:16:00+01:00</updated>
   <author><name>Hrot</name><uri>https://hrot.org/</uri></author>
   <icon>https://hrot.org/assets/ui/hrot-star-192.png</icon>
+  <entry>
+    <title>What inflation did to your korunas now compares more: a savings account, an S&amp;P 500 index fund, gold and a…</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-23T05:16/0</id>
+    <link href="https://hrot.org/inflation.html"/>
+    <updated>2026-12-23T05:16:00+01:00</updated>
+    <category term="new"/>
+    <content type="html">&lt;a href="https://hrot.org/inflation.html"&gt;What inflation did to your korunas&lt;/a&gt; now compares more: a savings account, an S&amp;amp;P 500 index fund, gold and a pension savings plan with the state contribution, for one amount or a monthly saving. And a new part, &lt;a href="https://hrot.org/inflation.html#pension"&gt;your pension&lt;/a&gt;: the state pension by the formula in the law against putting the same 28 % of your pay into an index fund, across every stretch of history since 1872.</content>
+  </entry>
   <entry>
     <title>Three new tools. Tax freedom day shows the day you stop working for the state, from your gross pay and the…</title>
     <id>tag:hrot.org,2026:changelog/2026-12-23T05:01/0</id>
@@ -479,13 +487,5 @@
     <updated>2026-12-08T22:56:00+01:00</updated>
     <category term="fix"/>
     <content type="html">Support: the “Send a tip” button is gone. The addresses and card buttons are right there in the section now, no extra click.</content>
-  </entry>
-  <entry>
-    <title>Support: you can now also tip by card through Buy Me a Coffee, next to Liberapay in the tip window.</title>
-    <id>tag:hrot.org,2026:changelog/2026-12-08T22:54/0</id>
-    <link href="https://hrot.org/changelog.html"/>
-    <updated>2026-12-08T22:54:00+01:00</updated>
-    <category term="new"/>
-    <content type="html">Support: you can now also tip by card through Buy Me a Coffee, next to Liberapay in the tip window.</content>
   </entry>
 </feed>
