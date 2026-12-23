@@ -6,11 +6,13 @@ cd "$(dirname "$0")"
 OUT=../../assets/texts
 (cd ../manual && python3 parse.py)
 (cd ../bakalarka && python3 parse.py)
+(cd ../custody && python3 parse.py)
 node build.js ../manual/blocks.json $OUT/jak-jednat-s-policii.docx
 node build.js ../fialova/blocks.json $OUT/fialova-vlada.docx
 node build.js ../bakalarka/blocks.json $OUT/prava-zvirat-bez-statu-navrh.docx
+node build.js ../custody/blocks.json $OUT/self-custody.docx
 node build.js --template hrot-sablona.docx
-for f in $OUT/jak-jednat-s-policii $OUT/fialova-vlada $OUT/prava-zvirat-bez-statu-navrh; do
+for f in $OUT/jak-jednat-s-policii $OUT/fialova-vlada $OUT/prava-zvirat-bez-statu-navrh $OUT/self-custody; do
   soffice --headless --convert-to odt --outdir $OUT $f.docx >/dev/null
   soffice --headless --convert-to pdf --outdir $OUT $f.docx >/dev/null
 done

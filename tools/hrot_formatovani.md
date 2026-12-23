@@ -61,6 +61,7 @@ Headings written in capitals in the source become normal sentences ("SVOBODA SLO
 - `manual/parse.py` reads the police-stop page (silnicni-kontrola.html) → `manual/blocks.json`
 - `fialova/parse.py` reads the original Word file (source.docx) → `fialova/blocks.json`
 - `bakalarka/parse.py` reads the thesis draft page (bakalarka-navrh.html) → `bakalarka/blocks.json`
+- `custody/parse.py` reads the Self-custody chapter of bitcoin-monero.html → `custody/blocks.json` (plus a checklist from its steps)
 
 A new document gets its own folder with a `parse.py` like these, a line in `make.sh`, and a download bar on its page
 (like `bakalarka.js`). The results go to `assets/texts/` as `name.docx`, `name.odt` and `name.pdf`.

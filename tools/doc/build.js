@@ -60,7 +60,7 @@ const none = { style: BorderStyle.NONE, size: 0, color: "FFFFFF" };
 const box = children => new Table({
   width: { size: TEXT_W, type: WidthType.DXA }, columnWidths: [TEXT_W], layout: TableLayoutType.FIXED,
   borders: { top: none, bottom: none, left: none, right: none, insideHorizontal: none, insideVertical: none },
-  rows: [new TableRow({ children: [new TableCell({ width: { size: TEXT_W, type: WidthType.DXA }, shading: { type: ShadingType.CLEAR, fill: TINT, color: "auto" },
+  rows: [new TableRow({ cantSplit: true, children: [new TableCell({ width: { size: TEXT_W, type: WidthType.DXA }, shading: { type: ShadingType.CLEAR, fill: TINT, color: "auto" },
     margins: { top: 140, bottom: 80, left: 240, right: 200 },
     borders: { top: none, bottom: none, right: none, left: { style: BorderStyle.SINGLE, size: 18, color: ACCENT } }, children })] })],
 });

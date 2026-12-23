@@ -1,0 +1,794 @@
+[
+{
+"k": "title",
+"t": "Self-custody: how to keep your coins"
+},
+{
+"k": "kicker",
+"t": "A guide to print and keep next to your wallet · hrot.org/custody.html"
+},
+{
+"k": "p",
+"runs": [
+{
+"t": "Not your keys, not your coins. Coins on an exchange are the exchange's coins, with your name on a list. This is how I recommend keeping them yourself."
+}
+]
+},
+{
+"k": "h2",
+"t": "Your own keys, step by step"
+},
+{
+"k": "ol",
+"items": [
+{
+"runs": [
+{
+"t": "Buy on an exchange, then withdraw",
+"b": true
+},
+{
+"t": " to your own wallet. In Czechia, for example on "
+},
+{
+"t": "Coinmate",
+"href": "https://coinmate.io/"
+},
+{
+"t": ", or through "
+},
+{
+"t": "Invity",
+"href": "https://invity.io/"
+},
+{
+"t": ", which compares offers from several exchanges. Don't leave the coins there: exchanges get hacked, go bankrupt and freeze accounts."
+}
+],
+"lvl": 0
+},
+{
+"runs": [
+{
+"t": "Use a hardware wallet",
+"b": true
+},
+{
+"t": ", bought straight from the maker, never second-hand. The private keys never leave the device, so even a computer full of malware can't take them. I recommend a "
+},
+{
+"t": "Trezor",
+"href": "https://hrot.org/digital-autonomy.html#t-trezor"
+},
+{
+"t": " over a Ledger: Trezor's "
+},
+{
+"t": "firmware is open source",
+"href": "https://github.com/trezor/trezor-firmware"
+},
+{
+"t": ", so anyone can check what the device does with your keys. Ledger's isn't, and in 2023 Ledger itself showed (with "
+},
+{
+"t": "Ledger Recover",
+"href": "https://www.ledger.com/blog/ledger-recover-a-message-from-pascal-gauthier-chairman-ceo-at-ledger"
+},
+{
+"t": ") that its devices can be updated to send your keys out."
+}
+],
+"lvl": 0
+},
+{
+"runs": [
+{
+"t": "Write down the recovery words",
+"b": true
+},
+{
+"t": ", the seed (12 or 24 words), on paper, or stamp them into metal. Never digitally: no photo, no cloud, no password manager. Anyone with these words has your coins."
+}
+],
+"lvl": 0
+},
+{
+"runs": [
+{
+"t": "Add a passphrase if you want",
+"b": true
+},
+{
+"t": ", a “25th word”. It turns your words into a different, hidden wallet, so whoever finds the words alone finds nothing. But if you forget the passphrase, the coins are gone. Nobody can reset it."
+}
+],
+"lvl": 0
+},
+{
+"runs": [
+{
+"t": "Test the recovery",
+"b": true
+},
+{
+"t": " before you put anything significant on it. Wipe the device, restore it from your words (and passphrase), and check you get the same addresses."
+}
+],
+"lvl": 0
+},
+{
+"runs": [
+{
+"t": "Connect it to a good desktop app.",
+"b": true
+},
+{
+"t": " I recommend "
+},
+{
+"t": "Sparrow",
+"href": "https://hrot.org/digital-autonomy.html#t-sparrow"
+},
+{
+"t": ": it shows every coin you own separately and lets you label where it came from. "
+},
+{
+"t": "Trezor Suite",
+"href": "https://hrot.org/digital-autonomy.html#t-trezor"
+},
+{
+"t": " works too. Before you install either, check the download."
+}
+],
+"lvl": 0
+},
+{
+"runs": [
+{
+"t": "Send a small amount first.",
+"b": true
+},
+{
+"t": " Receive a little, send it back out, and only then move the rest."
+}
+],
+"lvl": 0
+},
+{
+"runs": [
+{
+"t": "Use a new address every time",
+"b": true
+},
+{
+"t": " you receive. Your wallet does this for you. Reusing an address lets anyone see everything that ever went through it."
+}
+],
+"lvl": 0
+}
+]
+},
+{
+"k": "p",
+"runs": [
+{
+"t": "Spending money can live in a phone wallet, like cash in your pocket. The savings stay on the hardware wallet."
+}
+]
+},
+{
+"k": "warn",
+"t": "For the people after you",
+"items": [
+[
+{
+"t": "Someone you trust should know how to reach your coins if something happens to you. Keeping your own keys means nobody else can hand them over. Write them a letter that says where everything is, without the secrets themselves."
+}
+]
+]
+},
+{
+"k": "p",
+"runs": [
+{
+"t": "Setting up Trezor Suite, with screenshots: "
+},
+{
+"t": "Trezor Suite in my stack",
+"href": "https://hrot.org/digital-autonomy.html#t-trezor"
+},
+{
+"t": "."
+}
+]
+},
+{
+"k": "h2",
+"t": "Monero: your own wallet"
+},
+{
+"k": "p",
+"runs": [
+{
+"t": "Bitcoin shows everything to everyone. Monero shows nothing to anyone except the people in the payment. That's not a setting you turn on, it's how every transaction works:"
+}
+]
+},
+{
+"k": "ul",
+"items": [
+{
+"runs": [
+{
+"t": "Who receives: ",
+"b": 1
+},
+{
+"t": "Every payment goes to a new one-time address (a stealth address), so nobody can see what lands in your wallet."
+}
+],
+"lvl": 0
+},
+{
+"runs": [
+{
+"t": "Who sends: ",
+"b": 1
+},
+{
+"t": "Your payment is mixed with decoys (ring signatures), so an outsider can't tell which of them really paid."
+}
+],
+"lvl": 0
+},
+{
+"runs": [
+{
+"t": "How much: ",
+"b": 1
+},
+{
+"t": "Amounts are encrypted (RingCT). The network checks that nobody made money out of thin air without ever seeing the numbers."
+}
+],
+"lvl": 0
+}
+]
+},
+{
+"k": "legend",
+"runs": [
+{
+"t": "Sources: "
+},
+{
+"t": "stealth addresses",
+"href": "https://www.getmonero.org/resources/moneropedia/stealthaddress.html"
+},
+{
+"t": " · "
+},
+{
+"t": "ring signatures",
+"href": "https://www.getmonero.org/resources/moneropedia/ringsignatures.html"
+},
+{
+"t": " · "
+},
+{
+"t": "RingCT",
+"href": "https://www.getmonero.org/resources/moneropedia/ringCT.html"
+}
+]
+},
+{
+"k": "legend",
+"runs": [
+{
+"t": "Sources: "
+},
+{
+"t": "ring size 16 since August 2022",
+"href": "https://www.getmonero.org/2022/04/20/network-upgrade-july-2022.html"
+}
+]
+},
+{
+"k": "ol",
+"items": [
+{
+"runs": [
+{
+"t": "Pick a wallet.",
+"b": true
+},
+{
+"t": " I recommend "
+},
+{
+"t": "Feather",
+"href": "https://hrot.org/digital-autonomy.html#t-feather"
+},
+{
+"t": " on the computer and "
+},
+{
+"t": "Cake Wallet",
+"href": "https://hrot.org/digital-autonomy.html#t-cake"
+},
+{
+"t": " on the phone, which does bitcoin too. "
+},
+{
+"t": "Monero One",
+"href": "https://hrot.org/digital-autonomy.html#t-monero-one"
+},
+{
+"t": " is a good one for the iPhone. Same rule as with bitcoin: write the recovery words on paper."
+}
+],
+"lvl": 0
+},
+{
+"runs": [
+{
+"t": "Get some.",
+"b": true
+},
+{
+"t": " The easy way is to swap a little bitcoin inside "
+},
+{
+"t": "Cake Wallet",
+"href": "https://hrot.org/digital-autonomy.html#t-cake"
+},
+{
+"t": ". You can also buy it person to person, for example through "
+},
+{
+"t": "Vexl",
+"href": "https://hrot.org/digital-autonomy.html#t-vexl"
+},
+{
+"t": "."
+}
+],
+"lvl": 0
+},
+{
+"runs": [
+{
+"t": "Pay.",
+"b": true
+},
+{
+"t": " Scan the address and send. The only people who know about it are you and whoever you paid."
+}
+],
+"lvl": 0
+},
+{
+"runs": [
+{
+"t": "Later, if you want:",
+"b": true
+},
+{
+"t": " run your own node, or connect through "
+},
+{
+"t": "Tor",
+"href": "https://hrot.org/digital-autonomy.html#t-tor"
+},
+{
+"t": ", so not even the node you use sees your IP."
+}
+],
+"lvl": 0
+}
+]
+},
+{
+"k": "p",
+"runs": [
+{
+"t": "Every Monero wallet also has a view key. Whoever has it can see the payments coming in, but can never spend anything. It's for an accountant, or for watching a donation address from a second device."
+}
+]
+},
+{
+"k": "legend",
+"runs": [
+{
+"t": "Sources: "
+},
+{
+"t": "view key",
+"href": "https://www.getmonero.org/resources/moneropedia/viewkey.html"
+}
+]
+},
+{
+"k": "p",
+"runs": [
+{
+"t": "The flip side of privacy: some exchanges dropped Monero, because they can't see what's going on."
+}
+]
+},
+{
+"k": "legend",
+"runs": [
+{
+"t": "Sources: "
+},
+{
+"t": "Binance delisting Monero, 2024",
+"href": "https://www.binance.com/en/support/articles/f73b083ba6834771b07dbe5319917ae5"
+}
+]
+},
+{
+"k": "h2",
+"t": "Lightning"
+},
+{
+"k": "p",
+"runs": [
+{
+"t": "On-chain transactions are for saving: safe, final, and sometimes slow and expensive. For everyday amounts there's Lightning: payments that settle in a second and cost almost nothing."
+}
+]
+},
+{
+"k": "ul",
+"items": [
+{
+"runs": [
+{
+"t": "Phoenix: ",
+"b": 1
+},
+{
+"t": "The simplest: a phone wallet that handles the technical parts for you. Your keys, your phone. "
+},
+{
+"t": "In my stack",
+"href": "https://hrot.org/digital-autonomy.html#t-lightning"
+},
+{
+"t": "."
+}
+],
+"lvl": 0
+},
+{
+"runs": [
+{
+"t": "Zeus: ",
+"b": 1
+},
+{
+"t": "More control, and it can connect to your own node later if you run one."
+}
+],
+"lvl": 0
+},
+{
+"runs": [
+{
+"t": "BOLT12: ",
+"b": 1
+},
+{
+"t": "A reusable payment code. Put it on your site once and people can pay you any amount, any number of times. Mine is on the "
+},
+{
+"t": "contact page",
+"href": "https://hrot.org/contact.html#support"
+},
+{
+"t": "."
+}
+],
+"lvl": 0
+}
+]
+},
+{
+"k": "p",
+"runs": [
+{
+"t": "Keep only spending money on Lightning, like cash in a wallet. The savings stay on the hardware wallet."
+}
+]
+},
+{
+"k": "h2",
+"t": "Privacy"
+},
+{
+"k": "p",
+"runs": [
+{
+"t": "Bitcoin is not anonymous. Every transaction is public forever, and if you bought on an exchange with your ID, those coins are linked to your name. You can't undo that, but you can be careful from here on."
+}
+]
+},
+{
+"k": "ul",
+"items": [
+{
+"runs": [
+{
+"t": "Label your coins",
+"b": true
+},
+{
+"t": " in "
+},
+{
+"t": "Sparrow",
+"href": "https://hrot.org/digital-autonomy.html#t-sparrow"
+},
+{
+"t": ": which came from an exchange with ID, which didn't. Don't mix them in one payment unless you have to, because a payment shows that all its coins belong to the same person."
+}
+],
+"lvl": 0
+},
+{
+"runs": [
+{
+"t": "Coin control:",
+"b": true
+},
+{
+"t": " choose by hand which coins a payment uses, instead of letting the wallet pick."
+}
+],
+"lvl": 0
+},
+{
+"runs": [
+{
+"t": "Coinjoin",
+"b": true
+},
+{
+"t": " mixes your coins with other people's in one big transaction. It's had a rough few years: Samourai's founders "
+},
+{
+"t": "were sentenced in the US",
+"href": "https://www.justice.gov/usao-sdny/pr/founders-samourai-wallet-cryptocurrency-mixing-service-sentenced-five-and-four-years"
+},
+{
+"t": " in 2025, Wasabi "
+},
+{
+"t": "shut its own coordinator",
+"href": "https://nobsbitcoin.com/zksnacks-to-suspend-its-coinjoin-coordination-service-on-june-1st"
+},
+{
+"t": " in 2024 (it now connects to independent ones), and the original JoinMarket was "
+},
+{
+"t": "archived in April 2026",
+"href": "https://github.com/JoinMarket-Org/joinmarket-clientserver/releases"
+},
+{
+"t": ", with work going on in a rewrite, JoinMarket NG. It still exists, but read up before you use it."
+}
+],
+"lvl": 0
+},
+{
+"runs": [
+{
+"t": "PayJoin and silent payments",
+"b": true
+},
+{
+"t": " are newer, quieter tricks built into some wallets, like "
+},
+{
+"t": "Cake Wallet",
+"href": "https://hrot.org/digital-autonomy.html#t-cake"
+},
+{
+"t": ". They make it harder to tell what a payment was."
+}
+],
+"lvl": 0
+},
+{
+"runs": [
+{
+"t": "Monero",
+"b": true
+},
+{
+"t": " is private by default. For private payments it's the better tool, see "
+},
+{
+"t": "above",
+"href": "https://hrot.org/bitcoin-monero.html#monero"
+},
+{
+"t": "."
+}
+],
+"lvl": 0
+}
+]
+},
+{
+"k": "h2",
+"t": "Spend it"
+},
+{
+"k": "p",
+"runs": [
+{
+"t": "You don't need shops to accept bitcoin to live on it a bit. "
+},
+{
+"t": "Bitrefill",
+"href": "https://hrot.org/digital-autonomy.html#t-bitrefill"
+},
+{
+"t": " sells gift cards and phone top-ups for "
+},
+{
+"t": "bitcoin and Lightning",
+"href": "https://help.bitrefill.com/hc/en-us/articles/4613768372882-What-cryptocurrencies-are-accepted-by-Bitrefill-"
+},
+{
+"t": ". Plenty of small sites and people take Lightning directly. And if you have something to sell, take it yourself: a BOLT12 code or an address on your page is enough."
+}
+]
+},
+{
+"k": "h2",
+"t": "Mistakes to avoid"
+},
+{
+"k": "ul",
+"items": [
+{
+"runs": [
+{
+"t": "Typing your recovery words into anything. No real wallet, website or support person will ever ask for them."
+}
+],
+"lvl": 0
+},
+{
+"runs": [
+{
+"t": "Leaving everything on an exchange “for now”."
+}
+],
+"lvl": 0
+},
+{
+"runs": [
+{
+"t": "No tested backup. Or one backup, in one place, that a fire can take."
+}
+],
+"lvl": 0
+},
+{
+"runs": [
+{
+"t": "Telling people how much you have."
+}
+],
+"lvl": 0
+},
+{
+"runs": [
+{
+"t": "Rushing. Anyone who says you must act now is selling something."
+}
+],
+"lvl": 0
+}
+]
+},
+{
+"k": "h2",
+"t": "Checklist"
+},
+{
+"k": "ul",
+"items": [
+{
+"runs": [
+{
+"t": "Buy on an exchange, then withdraw"
+}
+],
+"lvl": 0,
+"box": true
+},
+{
+"runs": [
+{
+"t": "Use a hardware wallet"
+}
+],
+"lvl": 0,
+"box": true
+},
+{
+"runs": [
+{
+"t": "Write down the recovery words"
+}
+],
+"lvl": 0,
+"box": true
+},
+{
+"runs": [
+{
+"t": "Add a passphrase if you want"
+}
+],
+"lvl": 0,
+"box": true
+},
+{
+"runs": [
+{
+"t": "Test the recovery"
+}
+],
+"lvl": 0,
+"box": true
+},
+{
+"runs": [
+{
+"t": "Connect it to a good desktop app"
+}
+],
+"lvl": 0,
+"box": true
+},
+{
+"runs": [
+{
+"t": "Send a small amount first"
+}
+],
+"lvl": 0,
+"box": true
+},
+{
+"runs": [
+{
+"t": "Use a new address every time"
+}
+],
+"lvl": 0,
+"box": true
+}
+]
+},
+{
+"k": "legend",
+"runs": [
+{
+"t": "The latest version, with every link: "
+},
+{
+"t": "hrot.org/custody.html",
+"href": "https://hrot.org/custody.html"
+}
+]
+}
+]
