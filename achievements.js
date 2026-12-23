@@ -41,6 +41,7 @@
     { id: "halving", tier: "uncommon", icon: "⛏", name: "Tick tock", d: "Look at when the next halving comes." },
     { id: "inflation", tier: "uncommon", icon: "🎈", name: "Thin air", d: "See what inflation did to your korunas." },
     { id: "cipher", tier: "uncommon", icon: "🔐", name: "Codebreaker", d: "Solve a daily cipher." },
+    { id: "invite", tier: "rare", icon: "✉", name: "Plus one", d: "Find the hidden Hraz invite and make a card.", secret: true },
     { id: "tajenka", tier: "rare", icon: "🧩", name: "Read between the lines", d: "Guess the hidden phrase of the month in the daily cipher." },
     { id: "cipher7", tier: "epic", icon: "🗓", name: "Every single day", d: "Solve the daily cipher seven days in a row." },
     { id: "books", tier: "rare", icon: "📖", name: "Bookworm", d: "Open every book on the shelf." },
