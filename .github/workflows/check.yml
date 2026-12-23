@@ -1,0 +1,27 @@
+# Checks the site on every push: links, files, sitemap, feed, version line, Bitcoin address.
+# Once a week it also tries every outside link and lists the dead ones in the run summary (that part never fails).
+name: Check the site
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Links and files
+        if: github.event_name != 'schedule'
+        run: python3 tools/check/check.py
+      - name: Outside links
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: python3 tools/check/check.py --external | tee -a "$GITHUB_STEP_SUMMARY"
+        continue-on-error: true
