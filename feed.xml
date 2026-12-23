@@ -5,9 +5,17 @@
   <id>https://hrot.org/</id>
   <link rel="alternate" type="text/html" href="https://hrot.org/changelog.html"/>
   <link rel="self" type="application/atom+xml" href="https://hrot.org/feed.xml"/>
-  <updated>2026-12-23T14:27:00+01:00</updated>
+  <updated>2026-12-23T14:52:00+01:00</updated>
   <author><name>Hrot</name><uri>https://hrot.org/</uri></author>
   <icon>https://hrot.org/assets/ui/hrot-star-192.png</icon>
+  <entry>
+    <title>A full test of every page at five screen widths, from 320 to 1920 pixels: no script errors, nothing…</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-23T14:52/0</id>
+    <link href="https://hrot.org/changelog.html"/>
+    <updated>2026-12-23T14:52:00+01:00</updated>
+    <category term="fix"/>
+    <content type="html">A full test of every page at five screen widths, from 320 to 1920 pixels: no script errors, nothing spilling sideways, no broken pictures or links inside pages. Small fixes from it: headings read in the right order for screen readers, boxes that scroll sideways (code, the key fingerprint) can be reached with the keyboard, the timeline jumps to a card when a link on the same page points to it, and clearer descriptions for the Lab, the changelog and the inflation page.</content>
+  </entry>
   <entry>
     <title>The coloured marks now reach every card on the site: texts in Research &amp; Writing take the colour and sign…</title>
     <id>tag:hrot.org,2026:changelog/2026-12-23T14:27/0</id>
@@ -479,13 +487,5 @@
     <updated>2026-12-09T15:10:00+01:00</updated>
     <category term="fix"/>
     <content type="html">Development: Sousto and Hraz say they are free forever. Sousto's card lists its new choices: fruit and veg each on its own, more fibre and less salt.</content>
-  </entry>
-  <entry>
-    <title>Hraz has its own address too, hraz.hrot.org. Old links to the page, the demo and the privacy policy take…</title>
-    <id>tag:hrot.org,2026:changelog/2026-12-09T14:20/0</id>
-    <link href="https://hraz.hrot.org/"/>
-    <updated>2026-12-09T14:20:00+01:00</updated>
-    <category term="fix"/>
-    <content type="html">Hraz has its own address too, &lt;a href="https://hraz.hrot.org/"&gt;hraz.hrot.org&lt;/a&gt;. Old links to the page, the demo and the privacy policy take you there.</content>
   </entry>
 </feed>

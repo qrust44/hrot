@@ -28,4 +28,6 @@
   root.addEventListener("touchstart", e => { sx = e.touches[0].clientX; }, { passive: true });
   root.addEventListener("touchend", e => { if (sx == null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 50) go(i + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1); sx = null; });
   go(i, 0);
+  // a link to another card on this same page (the glossary, a shared link) only changes the hash
+  addEventListener("hashchange", () => { const k = items.findIndex(li => "#" + li.id === location.hash); if (k >= 0 && k !== i) go(k, k > i ? 1 : -1); });
 })();

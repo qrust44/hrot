@@ -11,6 +11,8 @@
     const nodes = []; for (let n = h2.nextElementSibling; n && n.tagName !== "H2"; n = n.nextElementSibling) nodes.push(n);
     const frag = document.createDocumentFragment(); nodes.forEach(n => frag.appendChild(document.importNode(n, true)));
     box.querySelectorAll(".part-wait").forEach(n => n.remove());
+    // the chapter lost its h2 to this page's h1: tell screen readers its headings are one level higher
+    frag.querySelectorAll("h3, h4, h5").forEach(h => h.setAttribute("aria-level", +h.tagName[1] - 1));
     box.appendChild(frag);
     // links to other chapters of the section page go back to it; links within this chapter stay here
     box.querySelectorAll('a[href^="#"]').forEach(a => { const id = a.getAttribute("href").slice(1); if (id && !box.querySelector("#" + CSS.escape(id))) a.setAttribute("href", src + "#" + id); });

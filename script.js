@@ -583,3 +583,12 @@ document.querySelectorAll("[data-halving]").forEach(el => {
   /* a quiet note when the connection drops, so the saved copy doesn't come as a surprise */
   addEventListener("offline", () => { if (window.qrToast) qrToast(`<b>${(window.qrT || (s => s))("You're offline.")}</b> ${(window.qrT || (s => s))("Pages you've opened before still work.")}`); });
 })();
+
+/* boxes that scroll sideways (code, long keys) can be reached and scrolled with the keyboard too */
+(function () {
+  const mark = () => document.querySelectorAll("pre, #pgp-fp, #gd-text").forEach(el => {
+    if (el.hasAttribute("tabindex")) return;
+    if (el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1) { el.tabIndex = 0; if (!el.getAttribute("aria-label")) el.setAttribute("role", "region"), el.setAttribute("aria-label", el.id === "pgp-fp" ? "Key fingerprint" : "Scrollable text"); }
+  });
+  addEventListener("load", mark); addEventListener("resize", () => setTimeout(mark, 200));
+})();

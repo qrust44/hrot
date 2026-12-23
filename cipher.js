@@ -89,7 +89,7 @@
     const grid = words.map(w => `<span class="cy-tw">${[...w].map(c => { const k = i++; return `<b class="${shown(k) ? "on" : ""}">${shown(k) ? c : ""}</b>`; }).join("")}</span>`).join(""); 
     const open = Object.keys(M.owner).filter(k => shown(+k)).length, all = Object.keys(M.owner).length;
     return `<div class="cy-taj"><p class="cy-hk">The hidden phrase of ${M.name}</p>
-      <div class="cy-grid" aria-label="${solved ? M.phrase.toLowerCase() : `${open} of ${all} letters uncovered`}">${grid}</div>
+      <div class="cy-grid" role="img" aria-label="${solved ? M.phrase.toLowerCase() : `${open} of ${all} letters uncovered`}">${grid}</div>
       ${solved ? `<p class="cy-msg">Solved. ${M.phrase.toLowerCase()}.</p>` : `<p class="muted">Each day you solve this month uncovers ${Math.ceil(all / M.days.length)} letter${Math.ceil(all / M.days.length) > 1 ? "s" : ""}. Got it already? Guess.</p>
       <form class="cy-form cy-tg" id="cy-tg" autocomplete="off"><label class="td-in"><span class="sr-only">The phrase</span><input type="text" id="cy-tin" spellcheck="false" autocapitalize="off" placeholder="The whole phrase"></label><button class="btn small" type="submit">Guess</button></form>
       <p class="cy-msg" id="cy-tmsg" aria-live="polite"></p>`}</div>`;
