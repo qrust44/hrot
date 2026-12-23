@@ -1608,3 +1608,6 @@ body.dozing .kitty.tint:not(.k-sleep) { animation: kw-breathe 3.6s steps(2) infi
 .book-note { margin-top: .7rem; padding: 8px 12px; border-left: 2px solid var(--c); background: rgba(255, 255, 255, .025); }
 .book-note-k { margin: 0 0 .2rem; font: .7rem var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 .book-note p:last-child { margin-bottom: 0; }
+.colophon .ver { display: block; }
+.colophon .ver .st { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #3ddc84; margin-right: 6px; vertical-align: 1px; }
+.colophon .ver a { color: inherit; }

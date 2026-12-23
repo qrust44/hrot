@@ -72,3 +72,14 @@ window.QR_CATS = false;
 if (!window.QR_CATS) document.documentElement.classList.add("no-cats");
 /* English only now: forget an old choice of Czech. */
 try { localStorage.removeItem("qr:theme"); localStorage.removeItem("qr:lang"); } catch (e) {}
+/* Version line in every footer: which version of hrot.org this is, its state and where the code is.
+   SITE_VER is the date of the latest change; bump it with every change (Hrot's rule, with the changelog and sw.js). */
+var SITE_VER = "2026.12.23", SITE_STATE = "Live";
+document.addEventListener("DOMContentLoaded", function () {
+  document.querySelectorAll(".site-footer .colophon").forEach(function (c) {
+    if (c.querySelector(".ver")) return;
+    var s = document.createElement("span"); s.className = "ver";
+    s.innerHTML = 'Version ' + SITE_VER + ' · <i class="st"></i>' + SITE_STATE + ' · <a href="changelog.html">What\'s new</a> · <a href="https://github.com/qrust44/hrot" rel="noopener">Code on GitHub</a>';
+    c.insertBefore(s, c.firstChild);
+  });
+});
