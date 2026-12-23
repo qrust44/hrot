@@ -8,7 +8,9 @@
    ===================================================================== */
 
 /* ---------- fonts. Redaction (MCKL, SIL OFL) comes in steps of pixelation: the bigger the text, the coarser the pixels.
-   Departure Mono (Helena Zhang & Tobias Fried, MIT) for labels, menus and code. ---------- */
+   Departure Mono (Helena Zhang & Tobias Fried, MIT) for labels, menus and code.
+   The Redaction files have their hinting taken out (pyftsubset --no-hinting), which halves them and doesn't change
+   how they look on today's screens. ---------- */
 @font-face { font-family: "Redaction 10"; font-weight: 400; font-style: normal; font-display: swap; src: url("fonts/redaction-10-latin-400-normal.woff2") format("woff2"); }
 @font-face { font-family: "Redaction 10"; font-weight: 700; font-style: normal; font-display: swap; src: url("fonts/redaction-10-latin-700-normal.woff2") format("woff2"); }
 @font-face { font-family: "Redaction 10"; font-weight: 400; font-style: italic; font-display: swap; src: url("fonts/redaction-10-latin-400-italic.woff2") format("woff2"); }
