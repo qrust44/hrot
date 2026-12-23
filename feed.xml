@@ -17,6 +17,14 @@
     <content type="html">The site got lighter without looking any different: a page now downloads about 310 kB instead of 400, the Lab 470 instead of 820. The headline fonts lost their old screen hinting (half the size), and every picture was compressed again without losing a single pixel, from 9.9 MB to 2.9 MB in all.</content>
   </entry>
   <entry>
+    <title>Development: Panev has 63 more well-loved recipes, 489 in all: Slovak kapustnica, laksa, salmorejo, roast…</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-23T15:12/0</id>
+    <link href="https://hrot.org/web-development.html#apps"/>
+    <updated>2026-12-23T15:12:00+01:00</updated>
+    <category term="new"/>
+    <content type="html">&lt;a href="https://hrot.org/web-development.html#apps"&gt;Development&lt;/a&gt;: Panev has 63 more well-loved recipes, 489 in all: Slovak kapustnica, laksa, salmorejo, roast pork knuckle, osso buco, beef Wellington, Hainanese chicken rice, chicken Kiev, pierogi, Czech quark dumplings, medovník, Sachertorte, profiteroles, clafoutis, lemon posset and more. A full test of all of them in Czech and English, with every cooking step walked through, found no errors.</content>
+  </entry>
+  <entry>
     <title>Every change to this site is now tested in a real browser before it counts as done: every page on a phone…</title>
     <id>tag:hrot.org,2026:changelog/2026-12-23T15:08/0</id>
     <link href="https://hrot.org/changelog.html"/>
@@ -479,13 +487,5 @@
     <updated>2026-12-10T10:18:00+01:00</updated>
     <category term="fix"/>
     <content type="html">Downloadable texts are all black now, headings too, no blue</content>
-  </entry>
-  <entry>
-    <title>Downloadable texts are now plain white documents: black text, dark blue headings, IBM Plex Sans. The…</title>
-    <id>tag:hrot.org,2026:changelog/2026-12-10T10:14/0</id>
-    <link href="https://hrot.org/changelog.html"/>
-    <updated>2026-12-10T10:14:00+01:00</updated>
-    <category term="new"/>
-    <content type="html">Downloadable texts are now plain white documents: black text, dark blue headings, IBM Plex Sans. The police-stop manual, Fialova vláda and, new, the thesis draft, each as PDF, Word and LibreOffice. On the pages themselves they still look like the site</content>
   </entry>
 </feed>
