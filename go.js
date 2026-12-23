@@ -53,6 +53,7 @@
     "inheritance": "heirs dedictvi zavet will",
     "seed-dice": "dice seed kostka bip39 entropy",
     "tax-day": "tax freedom day dane danova svoboda mzda plat odvody dph",
+    "timeline": "timeline history genesis pizza mt gox segwit taproot etf el salvador",
     "halving": "halving halvening block reward subsidy 21 million mining",
     "inflation": "inflace inflation koruna penize money cnb csu purchasing power",
     "cipher": "sifra cipher caesar morse vigenere puzzle hadanka daily",

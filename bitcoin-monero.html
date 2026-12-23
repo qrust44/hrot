@@ -17,7 +17,7 @@
   <meta property="og:title" content="Bitcoin &amp; Monero — Hrot">
   <meta property="og:description" content="Why Bitcoin and Monero, how to keep your own coins, and the Czech tax rules for selling them.">
   <meta property="og:url" content="https://hrot.org/bitcoin-monero.html">
-  <meta property="og:image" content="https://hrot.org/og/bitcoin-monero.jpg?v=mxzmo760">
+  <meta property="og:image" content="https://hrot.org/og/bitcoin-monero.jpg?v=mxzn9o1i">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Bitcoin & Monero, on Hrot's site">
@@ -100,6 +100,12 @@
         <div><dt>How much</dt><dd>Amounts are encrypted (RingCT). The network checks that nobody made money out of thin air without ever seeing the numbers.</dd></div>
       </dl>
       <p class="src">Sources: <a href="https://www.getmonero.org/resources/moneropedia/stealthaddress.html" rel="noopener">stealth addresses</a> · <a href="https://www.getmonero.org/resources/moneropedia/ringsignatures.html" rel="noopener">ring signatures</a> · <a href="https://www.getmonero.org/resources/moneropedia/ringCT.html" rel="noopener">RingCT</a></p>
+      <figure class="xa" id="xa">
+        <div class="seg" role="group" aria-label="Scene"><button type="button" data-s="0" aria-pressed="true">Who sends</button><button type="button" data-s="1" aria-pressed="false">Who receives</button><button type="button" data-s="2" aria-pressed="false">How much</button></div>
+        <canvas width="640" height="300" aria-hidden="true"></canvas>
+        <figcaption class="xa-cap" aria-live="polite">Every coin ever received sits on the chain as an output. One of them is yours.</figcaption>
+      </figure>
+      <p class="src">Sources: <a href="https://www.getmonero.org/2022/04/20/network-upgrade-july-2022.html" rel="noopener">ring size 16 since August 2022</a></p>
       <ol class="btc-steps">
         <li><b>Pick a wallet.</b> I recommend <a href="digital-autonomy.html#t-feather">Feather</a> on the computer and <a href="digital-autonomy.html#t-cake">Cake Wallet</a> on the phone, which does bitcoin too. <a href="digital-autonomy.html#t-monero-one">Monero One</a> is a good one for the iPhone. Same rule as with bitcoin: write the recovery words on paper.</li>
         <li><b>Get some.</b> The easy way is to swap a little bitcoin inside <a href="digital-autonomy.html#t-cake">Cake Wallet</a>. You can also buy it person to person, for example through <a href="digital-autonomy.html#t-vexl">Vexl</a>.</li>
@@ -188,6 +194,10 @@
       <p>Type in your gross pay and see the day you stop working for the state: income tax, insurance on both sides of your payslip and the VAT in what you buy, from the 2026 Czech rules.</p>
       <p class="tool-go"><a class="tool-btn" href="tax-day.html">Tax freedom day</a></p>
 
+      <h3 id="timeline">Bitcoin timeline</h3>
+      <p>Bitcoin year by year, from the 2008 paper to the Czech National Bank's test portfolio in 2025. One moment at a time, each with a source.</p>
+      <p class="tool-go"><a class="tool-btn" href="timeline.html">Bitcoin timeline</a></p>
+
       <h3 id="halving">Halving calculator</h3>
       <p>How far the next halving is, how many new coins a block brings and how much of the 21 million is already mined. Straight from the rules.</p>
       <p class="tool-go"><a class="tool-btn" href="halving.html">Halving calculator</a></p>
@@ -228,5 +238,6 @@
 <script src="achievements.js"></script>
 <script src="prefs.js"></script>
 <script src="ends.js"></script>
+<script src="monero-anim.js"></script>
 </body>
 </html>

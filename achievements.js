@@ -38,6 +38,7 @@
     { id: "google", tier: "uncommon", icon: "👁", name: "Know thyself", d: "Find out how much Google knows about you." },
     { id: "dice", tier: "rare", icon: "🎲", name: "Rolling", d: "Turn dice rolls into recovery words." },
     { id: "taxday", tier: "uncommon", icon: "📅", name: "Payday", d: "Find out your tax freedom day." },
+    { id: "timeline", tier: "uncommon", icon: "📜", name: "History buff", d: "Go through the whole Bitcoin timeline." },
     { id: "halving", tier: "uncommon", icon: "⛏", name: "Tick tock", d: "Look at when the next halving comes." },
     { id: "inflation", tier: "uncommon", icon: "🎈", name: "Thin air", d: "See what inflation did to your korunas." },
     { id: "cipher", tier: "uncommon", icon: "🔐", name: "Codebreaker", d: "Solve a daily cipher." },
