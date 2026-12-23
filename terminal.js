@@ -279,7 +279,6 @@
   };
   C.kitty = () => { if (window.qrStroll) { print("psst… look at the bottom of the screen."); setTimeout(() => { close(); qrStroll(); }, 900); } else print("the cat is asleep."); };
   C.meow = () => print("meow? <span class=\"t-dim\">(she is somewhere on this site)</span>");
-  C.invite = () => { print("there is a card maker nobody links to…"); setTimeout(() => { location.href = "invite.html"; }, 900); };
   C.halving = () => {
     if (!window.qrHalving) return print("halving: not available here", "t-err");
     const h = qrHalving();
