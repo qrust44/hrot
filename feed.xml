@@ -5,9 +5,17 @@
   <id>https://hrot.org/</id>
   <link rel="alternate" type="text/html" href="https://hrot.org/changelog.html"/>
   <link rel="self" type="application/atom+xml" href="https://hrot.org/feed.xml"/>
-  <updated>2026-12-23T05:24:00+01:00</updated>
+  <updated>2026-12-23T05:25:00+01:00</updated>
   <author><name>Hrot</name><uri>https://hrot.org/</uri></author>
   <icon>https://hrot.org/assets/ui/hrot-star-192.png</icon>
+  <entry>
+    <title>The daily cipher has a hidden phrase of the month: every day you solve uncovers a few of its letters, and…</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-23T05:25/0</id>
+    <link href="https://hrot.org/cipher.html"/>
+    <updated>2026-12-23T05:25:00+01:00</updated>
+    <category term="new"/>
+    <content type="html">The &lt;a href="https://hrot.org/cipher.html"&gt;daily cipher&lt;/a&gt; has a hidden phrase of the month: every day you solve uncovers a few of its letters, and you can guess it whenever you think you have it. One more achievement for it.</content>
+  </entry>
   <entry>
     <title>Halving calculator in the Bitcoin &amp; Monero tools: how far the next halving is, the new coins per block and…</title>
     <id>tag:hrot.org,2026:changelog/2026-12-23T05:24/0</id>
@@ -479,13 +487,5 @@
     <updated>2026-12-08T23:42:00+01:00</updated>
     <category term="new"/>
     <content type="html">Enlarged screenshots that belong together can be stepped through with arrows, the ← → keys or a swipe. Hraz's screenshots are bigger, one under another.</content>
-  </entry>
-  <entry>
-    <title>Development: the Approach is about anything I make now, not just websites. Hraz shows all six screenshots…</title>
-    <id>tag:hrot.org,2026:changelog/2026-12-08T23:24/0</id>
-    <link href="https://hrot.org/changelog.html"/>
-    <updated>2026-12-08T23:24:00+01:00</updated>
-    <category term="fix"/>
-    <content type="html">Development: the Approach is about anything I make now, not just websites. Hraz shows all six screenshots and has Add to Chrome and Add to Firefox buttons, ready for when the stores approve it.</content>
   </entry>
 </feed>

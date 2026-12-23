@@ -2088,3 +2088,11 @@ html body .hv-bar { height: 14px; background: #1a1a1a; border: 1px solid #2a2a2a
 html body .hv-bar i { display: block; height: 100%; background: rgb(var(--grp)); }
 html body .hv-tab tr.now td { color: rgb(var(--grp)); }
 html body .hv-tab td:first-child { text-align: left; }
+/* daily cipher: the hidden phrase of the month */
+html body .cy-taj { margin: 22px 0 6px; padding-top: 14px; border-top: 1px dashed #333; }
+html body .cy-grid { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 4px 0 10px; }
+html body .cy-tw { display: inline-flex; gap: 3px; }
+html body .cy-grid b { display: inline-grid; place-items: center; width: 1.6em; height: 1.9em; border: 1px solid #333; background: #0b0b0b; font: 400 1rem var(--code, var(--dm)); color: #fff; }
+html body .cy-grid b.on { border-color: rgb(var(--grp)); color: rgb(var(--grp)); }
+html body .cy-tg { display: flex; gap: 8px; align-items: flex-end; flex-wrap: wrap; }
+html body .cy-tg .td-in { flex: 1; min-width: 200px; }

@@ -67,6 +67,34 @@
   let st = load(); st.done = st.done || {}; st.hints = st.hints || {};
   let day = Math.max(1, today);
 
+  // the hidden phrase of the month: every day solved in that month uncovers some of its letters
+  const TAJ = ["not your keys not your coins", "privacy is not a crime", "run your own node", "dont trust verify", "stack sats",
+    "self custody", "encrypt everything", "open source wins", "twenty one million", "cash is freedom", "low time preference", "own your data"];
+  st.taj = st.taj || {};
+  function month(n) {
+    const d = new Date(START + (n - 1) * 864e5), y = d.getUTCFullYear(), m = d.getUTCMonth();
+    const key = y * 12 + m, phrase = TAJ[key % TAJ.length].toUpperCase();
+    const days = []; for (let i = 1; i <= new Date(Date.UTC(y, m + 1, 0)).getUTCDate(); i++) {
+      const k = Math.floor((Date.UTC(y, m, i) - START) / 864e5) + 1; if (k >= 1) days.push(k); }
+    const letters = [...phrase].map((c, i) => ({ c, i })).filter(o => o.c !== " ");
+    // spread the letters over the month's days in a fixed shuffled order
+    const order = letters.map((o, j) => ({ o, r: (j * 7919 + key * 104729) % 1009 })).sort((a, b) => a.r - b.r).map(x => x.o);
+    const owner = {}; order.forEach((o, j) => owner[o.i] = days[j % days.length]);
+    return { key, phrase, days, owner, name: d.toLocaleDateString("en-GB", { month: "long", year: "numeric", timeZone: "UTC" }) };
+  }
+  function tajHTML(n) {
+    const M = month(n), solved = st.taj[M.key];
+    const shown = i => solved || (st.done[M.owner[i]] && !st.done[M.owner[i]].shown);
+    const words = M.phrase.split(" "); let i = 0;
+    const grid = words.map(w => `<span class="cy-tw">${[...w].map(c => { const k = i++; return `<b class="${shown(k) ? "on" : ""}">${shown(k) ? c : ""}</b>`; }).join("")}</span>`).join(""); 
+    const open = Object.keys(M.owner).filter(k => shown(+k)).length, all = Object.keys(M.owner).length;
+    return `<div class="cy-taj"><p class="cy-hk">The hidden phrase of ${M.name}</p>
+      <div class="cy-grid" aria-label="${solved ? M.phrase.toLowerCase() : `${open} of ${all} letters uncovered`}">${grid}</div>
+      ${solved ? `<p class="cy-msg">Solved. ${M.phrase.toLowerCase()}.</p>` : `<p class="muted">Each day you solve this month uncovers ${Math.ceil(all / M.days.length)} letter${Math.ceil(all / M.days.length) > 1 ? "s" : ""}. Got it already? Guess.</p>
+      <form class="cy-form cy-tg" id="cy-tg" autocomplete="off"><label class="td-in"><span class="sr-only">The phrase</span><input type="text" id="cy-tin" spellcheck="false" autocapitalize="off" placeholder="The whole phrase"></label><button class="btn small" type="submit">Guess</button></form>
+      <p class="cy-msg" id="cy-tmsg" aria-live="polite"></p>`}</div>`;
+  }
+
   function puzzle(n) {
     const date = new Date(START + (n - 1) * 864e5);
     const wd = date.getUTCDay();
@@ -113,7 +141,8 @@
       ${hints >= 1 && !done ? `<p class="cy-how">${p.kind.how}${p.wd === 5 && hints >= 2 ? ` The shift is <b>${p.k}</b>.` : ""}</p>` : ""}
       ${hints >= 2 && !done ? `<p class="cy-how">The first word is <b>${p.msg.split(" ")[0].toLowerCase()}</b>.</p>` : ""}
       ${helper(p)}
-      <p class="cy-stat">${streak() ? `Days in a row: <b>${streak()}</b> · ` : ""}Solved: <b>${Object.values(st.done).filter(d => !d.shown).length}</b>${isToday ? ` · <span id="cy-next-in"></span>` : ""}</p>`;
+      <p class="cy-stat">${streak() ? `Days in a row: <b>${streak()}</b> · ` : ""}Solved: <b>${Object.values(st.done).filter(d => !d.shown).length}</b>${isToday ? ` · <span id="cy-next-in"></span>` : ""}</p>
+      ${tajHTML(day)}`;
     wire(p);
   }
 
@@ -145,6 +174,13 @@
         save(st); render();
       };
     }
+    const tg = q("cy-tg");
+    if (tg) tg.onsubmit = e => {
+      e.preventDefault();
+      const M = month(day);
+      if (norm(q("cy-tin").value) === norm(M.phrase)) { st.taj[M.key] = true; save(st); if (window.qrAch) qrAch.unlock("tajenka"); render(); }
+      else q("cy-tmsg").textContent = "Not that. More letters come with every day you solve.";
+    };
     const sh = q("cy-share");
     if (sh) sh.onclick = () => {
       const d = st.done[day], txt = `Hrot daily cipher no. ${day}: ${d.shown ? "gave up" : "solved" + (d.hints ? ` with ${d.hints} hint${d.hints > 1 ? "s" : ""}` : " without hints")} 🔐\nhttps://hrot.org/cipher.html`;
