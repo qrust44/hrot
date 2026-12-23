@@ -5,9 +5,17 @@
   <id>https://hrot.org/</id>
   <link rel="alternate" type="text/html" href="https://hrot.org/changelog.html"/>
   <link rel="self" type="application/atom+xml" href="https://hrot.org/feed.xml"/>
-  <updated>2026-12-23T15:23:00+01:00</updated>
+  <updated>2026-12-23T15:40:00+01:00</updated>
   <author><name>Hrot</name><uri>https://hrot.org/</uri></author>
   <icon>https://hrot.org/assets/ui/hrot-star-192.png</icon>
+  <entry>
+    <title>The pop-up for a new achievement has a clear See all achievements button, and it stays open while your…</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-23T15:40/0</id>
+    <link href="https://hrot.org/achievements.html"/>
+    <updated>2026-12-23T15:40:00+01:00</updated>
+    <category term="fix"/>
+    <content type="html">The pop-up for a new achievement has a clear &lt;a href="https://hrot.org/achievements.html"&gt;See all achievements&lt;/a&gt; button, and it stays open while your pointer or keyboard is on it, so there's time to click it.</content>
+  </entry>
   <entry>
     <title>Den daňové svobody and the state pension in Co inflace udělala s tvými korunami now count with 2026 or…</title>
     <id>tag:hrot.org,2026:changelog/2026-12-23T15:23/0</id>
@@ -479,13 +487,5 @@
     <updated>2026-12-10T14:17:00+01:00</updated>
     <category term="new"/>
     <content type="html">Development: Sousto's card has a new row, Reminders: optional nudges for meals, drinks and weighing, written on the phone itself.</content>
-  </entry>
-  <entry>
-    <title>Development: Sousto's card has a new row, Progress: your week, a streak, your weight as a trend and a…</title>
-    <id>tag:hrot.org,2026:changelog/2026-12-10T10:25/0</id>
-    <link href="https://hrot.org/changelog.html"/>
-    <updated>2026-12-10T10:25:00+01:00</updated>
-    <category term="new"/>
-    <content type="html">Development: Sousto's card has a new row, Progress: your week, a streak, your weight as a trend and a target that fine-tunes itself. Logging now mentions recipes, yesterday's meals and water.</content>
   </entry>
 </feed>

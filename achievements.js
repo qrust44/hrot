@@ -59,7 +59,7 @@
   function unlock(id, quiet) {
     if (got[id]) return; const a = LIST.find(x => x.id === id); if (!a) return;
     got[id] = Date.now(); put("qr:ach", got);
-    if (!quiet && window.qrToast) setTimeout(() => qrToast(`<b>${a.icon} ${T("Achievement")}: ${T(a.name)}</b> <span class="tier-${a.tier}">${(QR_TIERS_ACH.find(x => x[0] === a.tier) || [, ""])[1]}</span> ${T(a.d)} <a href="achievements.html">${T("See all")}</a>`), 400);
+    if (!quiet && window.qrToast) setTimeout(() => qrToast(`<b>${a.icon} ${T("Achievement")}: ${T(a.name)}</b> <span class="tier-${a.tier}">${(QR_TIERS_ACH.find(x => x[0] === a.tier) || [, ""])[1]}</span> ${T(a.d)} <a class="toast-go" href="achievements.html">${T("See all achievements")} →</a>`), 400);
     dispatchEvent(new CustomEvent("qr:ach", { detail: id }));
     if (!quiet && window.qrToast && LIST.every(x => got[x.id])) setTimeout(() => qrToast(`<b>${T("Amaze, amaze, amaze!")}</b> ${T("Every achievement. Fist my bump.")}`), 4600);
   }

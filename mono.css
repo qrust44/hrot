@@ -2135,3 +2135,7 @@ html body :is(.tcard[data-tags^="animals"], [data-tag="animals"]) { --tp: 255, 1
 html body :is(.tfilter, #shelf-tags) button[data-tag] > i { color: rgb(var(--tp, 166, 166, 166)); font-style: normal; }
 html body :is(.tfilter, #shelf-tags) button[data-tag][aria-pressed="true"] > i { color: inherit; }
 html body main .tcard[href^="http"] { --tp: 140, 190, 255; --ti: "↗"; }
+
+/* the link in a pop-up (an achievement's "See all achievements"): a clear button on its own line */
+html body .egg-toast a.toast-go { display: table; margin-top: 8px; padding: 4px 10px; background: #000 !important; color: #fff !important; text-decoration: none; font-weight: 600; }
+html body .egg-toast a.toast-go:hover, html body .egg-toast a.toast-go:focus-visible { background: #333 !important; outline: 2px solid #000; outline-offset: 2px; }

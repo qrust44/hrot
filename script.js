@@ -123,7 +123,13 @@ window.qrToast = function (html) {
   t.className = "egg-toast"; t.setAttribute("role", "status"); t.innerHTML = html;
   document.body.appendChild(t);
   requestAnimationFrame(() => t.classList.add("in"));
-  setTimeout(() => { t.classList.remove("in"); setTimeout(() => t.remove(), 500); }, 5200);
+  // stays while the pointer or the keyboard is on it, so a link inside can be reached; longer when there is one
+  let left = t.querySelector("a") ? 8000 : 5200, start = Date.now(), timer;
+  const go = () => { start = Date.now(); timer = setTimeout(() => { t.classList.remove("in"); setTimeout(() => t.remove(), 500); }, left); };
+  const hold = () => { clearTimeout(timer); left = Math.max(1500, left - (Date.now() - start)); };
+  t.addEventListener("pointerenter", hold); t.addEventListener("pointerleave", go);
+  t.addEventListener("focusin", hold); t.addEventListener("focusout", go);
+  go();
 };
 /* Boxes: a faint spotlight follows the pointer */
 document.querySelectorAll(".card").forEach(card => {
