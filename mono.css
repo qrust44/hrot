@@ -2197,3 +2197,6 @@ html body .chip.chip-prep { border-color: #ffd23f; color: #ffd23f; }
   html body .proj.ext .proj-shots { grid-template-columns: 1fr 1fr; }
   html body .proj.ext .proj-info { order: 0; }
 }
+
+html body .proj-wm.proj-plate { height: 3.2rem; }
+html body .pj-name img.pj-plate { height: 34px; width: auto; }

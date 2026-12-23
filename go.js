@@ -63,7 +63,7 @@
     "google": "what-google-knows wgk google-score co-vi-google",
     "takeout": "google-photos photos fotky",
     "linux-quiz": "quiz kviz distro lq",
-    "development": "web wd webdev weby web-dev webovky web-development dev vyvoj",
+    "development": "web wd webdev weby web-dev webovky web-development dev vyvoj games hry unruled",
     "approach": "postup jak-pracuji how-i-work",
     "websites": "projects projekty portfolio work prace-ukazky kvadro weby",
     "extensions": "extension rozsireni doplnek addon add-on plugin hraz focus soustredeni",
@@ -97,7 +97,7 @@
     "how-its-built": "colophon built jak-je-postaveny tech",
     "changelog": "log zmeny novinky news rss atom feed odber subscribe",
     "mirrors": "mirror zrcadla backup github-pages",
-    "projects": "projekty versions verze status stav sousto panev hraz kujon apps",
+    "projects": "projekty versions verze status stav sousto panev hraz kujon unruled apps",
     "download": "zip stahnout-web",
     "source": "src kod zdrojak github git",
   };

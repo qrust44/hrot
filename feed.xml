@@ -5,9 +5,25 @@
   <id>https://hrot.org/</id>
   <link rel="alternate" type="text/html" href="https://hrot.org/changelog.html"/>
   <link rel="self" type="application/atom+xml" href="https://hrot.org/feed.xml"/>
-  <updated>2026-12-23T19:56:00+01:00</updated>
+  <updated>2026-12-23T23:29:00+01:00</updated>
   <author><name>Hrot</name><uri>https://hrot.org/</uri></author>
   <icon>https://hrot.org/assets/ui/hrot-star-192.png</icon>
+  <entry>
+    <title>Development has a Games section with Unruled, a pixel settlement where nobody rules. It's on the Projects…</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-23T23:29/0</id>
+    <link href="https://hrot.org/web-development.html#unruled"/>
+    <updated>2026-12-23T23:29:00+01:00</updated>
+    <category term="new"/>
+    <content type="html">Development has a Games section with &lt;a href="https://hrot.org/web-development.html#unruled"&gt;Unruled&lt;/a&gt;, a pixel settlement where nobody rules. It's on the Projects page too. Apps and games now come first; website design and how I work follow.</content>
+  </entry>
+  <entry>
+    <title>Projects and Development checked against each project: Hraz 1.0.13 is on its way to the stores, Kujon is…</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-23T23:29/1</id>
+    <link href="https://hrot.org/changelog.html"/>
+    <updated>2026-12-23T23:29:00+01:00</updated>
+    <category term="fix"/>
+    <content type="html">Projects and Development checked against each project: Hraz 1.0.13 is on its way to the stores, Kujon is on 0.7.1 with its new flashcard import and calendar, Sousto lists its restaurant meals and Panev its 523 recipes everywhere.</content>
+  </entry>
   <entry>
     <title>Development: Kujon, exam prep from your own notes, joins the apps. Each app and extension is now short:…</title>
     <id>tag:hrot.org,2026:changelog/2026-12-23T19:56/0</id>
@@ -471,21 +487,5 @@
     <updated>2026-12-16T07:55:00+01:00</updated>
     <category term="fix"/>
     <content type="html">Development: &lt;a href="https://panev.hrot.org/"&gt;Panev&lt;/a&gt; has a new look and a new logo, 306 recipes, simple swaps for hard-to-find ingredients, and community changes: when enough people change a recipe the same way, it changes for everyone.</content>
-  </entry>
-  <entry>
-    <title>Development is about what I build and how I build it now. Website design shows the Kvadro redesign as a…</title>
-    <id>tag:hrot.org,2026:changelog/2026-12-15T23:06/0</id>
-    <link href="https://hrot.org/changelog.html"/>
-    <updated>2026-12-15T23:06:00+01:00</updated>
-    <category term="fix"/>
-    <content type="html">Development is about what I build and how I build it now. Website design shows the Kvadro redesign as a short before / after, in English.</content>
-  </entry>
-  <entry>
-    <title>The repository is now called qrust44/hrot, and every link points there. The old Sousto page at…</title>
-    <id>tag:hrot.org,2026:changelog/2026-12-15T23:03/0</id>
-    <link href="https://github.com/qrust44/hrot"/>
-    <updated>2026-12-15T23:03:00+01:00</updated>
-    <category term="fix"/>
-    <content type="html">The repository is now called &lt;a href="https://github.com/qrust44/hrot"&gt;qrust44/hrot&lt;/a&gt;, and every link points there. The old Sousto page at hrot.org/sousto is gone: Sousto lives only at &lt;a href="https://sousto.hrot.org/"&gt;sousto.hrot.org&lt;/a&gt;. The terminal's rm -rf answer no longer claims copies that don't exist yet.</content>
   </entry>
 </feed>

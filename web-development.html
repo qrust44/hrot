@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Development — Hrot</title>
-  <meta name="description" content="What I build and how: website designs, the Sousto and Panev phone apps and the Hraz browser extension. I design and test, AI writes the code.">
+  <meta name="description" content="What I build and how: the Sousto, Panev and Kujon apps, the Unruled game, the Hraz browser extension and website designs. I design and test, AI writes the code.">
   <!-- share preview -->
   <link rel="canonical" href="https://hrot.org/web-development.html">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -15,9 +15,9 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Hrot">
   <meta property="og:title" content="Development — Hrot">
-  <meta property="og:description" content="What I build and how: website designs, the Sousto and Panev phone apps and the Hraz browser extension. I design and test, AI writes the code.">
+  <meta property="og:description" content="What I build and how: the Sousto, Panev and Kujon apps, the Unruled game, the Hraz browser extension and website designs. I design and test, AI writes the code.">
   <meta property="og:url" content="https://hrot.org/web-development.html">
-  <meta property="og:image" content="https://hrot.org/og/web-development.jpg?v=mxzh55yj">
+  <meta property="og:image" content="https://hrot.org/og/web-development.jpg?v=my0pby88">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Development, on Hrot's site">
@@ -55,42 +55,9 @@
     <div class="content" data-title="Development">
       <figure class="sec-art" aria-hidden="true"></figure>
       <h1>Development<span class="dot">.</span></h1>
-      <p class="lead">What I build and how I build it: websites, apps for your phone and extensions for your browser. <b class="hl">I design and test, AI writes the code.</b> I'm not a programmer and I don't pretend to be one.</p>
-      <p class="intro-txt intro-one">What matters is <b class="hl">the brief</b>. I work out what a thing is for, who it's for and what it has to do, then I design it and test it until it does exactly that. AI writes the code, the tedious part. Most of what's here are tools I wanted for myself, like <a href="#apps">Sousto</a>, <a href="#apps">Panev</a> and <a href="#extensions">Hraz</a>: free, with no account and no tracking. <b class="hl">I'd rather make one thing properly than three halfway.</b></p>
+      <p class="lead">What I build and how I build it: apps, a game, browser extensions and websites. <b class="hl">I design and test, AI writes the code.</b> I'm not a programmer and I don't pretend to be one.</p>
+      <p class="intro-txt intro-one">What matters is <b class="hl">the brief</b>. I work out what a thing is for, who it's for and what it has to do, then I design it and test it until it does exactly that. AI writes the code, the tedious part. Most of what's here are tools I wanted for myself, like <a href="#sousto">Sousto</a>, <a href="#panev">Panev</a> and <a href="#hraz">Hraz</a>: free, with no account and no tracking. <b class="hl">I'd rather make one thing properly than three halfway.</b></p>
       <p class="intro-go"><a href="contact.html">Want something built? Write me</a></p>
-
-      <h2 id="approach">Approach</h2>
-      <p>It starts with what the thing is for. A website, a tool for the browser or an app I want to have myself: first I work out who's going to use it and what it has to do, and I write it down, so it's clear what I'm building. If something isn't clear, I ask instead of guessing.</p>
-      <p>Then I design it: what goes where, how it looks and what happens when you click. On a website that means the layout, the colours and the type. In an extension it also means how it behaves in your browser and how it stays out of your way. Nothing is final until it works the way it should, and I change what needs changing, as many times as it takes.</p>
-      <p>AI turns it into code. It's fast, so I can try three versions of something and keep the one that works best, without weeks of typing it all out by hand. It also gets things wrong, so nothing goes out without me checking it.</p>
-      <p>Then I test, a lot: whether it does everything it should, how it looks, how fast it is, and whether it works on a phone, on an old laptop and in different browsers. And when it's out, I keep fixing what people run into. If something breaks, I fix it.</p>
-
-      <h2 id="websites"><span id="projects"></span>Website design</h2>
-      <p class="muted proj-intro">Redesigns, shown as the old site and my version side by side. Click a screenshot to see the whole page.</p>
-      <div class="projs">
-      <!-- Lap times for a project: once a site is live, measure the old and the new one (load time in seconds, weight in kB,
-           number of requests, number of trackers) and add them to its <article>, like this:
-           data-lap='{"before": {"s": 3.2, "kb": 4100, "req": 38, "trackers": 6}, "after": {"s": 0.4, "kb": 310, "req": 9, "trackers": 0}}'
-           The board under the project's text then appears by itself (ends.js). Without it, nothing shows. -->
-      <article class="proj">
-        <div class="proj-shots">
-          <button type="button" class="frame-zoom proj-shot" data-full="assets/projects/kvadro-pred.webp" data-alt="The original Výtahy Kvadro website, the whole page" data-tall><img src="assets/projects/kvadro-pred.webp" alt="Enlarge: the original Výtahy Kvadro website in mobile view" loading="lazy" decoding="async"><span class="ps-k">Before</span></button>
-          <button type="button" class="frame-zoom proj-shot po" data-full="assets/projects/kvadro-po.webp" data-alt="The new Výtahy Kvadro design, the whole page" data-tall><img src="assets/projects/kvadro-po.webp" alt="Enlarge: the new Výtahy Kvadro design in mobile view" loading="lazy" decoding="async"><span class="ps-k">After · concept</span><span class="ps-stamp" aria-hidden="true">Concept</span></button>
-        </div>
-        <div class="proj-info">
-          <div class="chips">
-            <span class="lang-badge" data-l="cs" title="The site is in Czech">CZ</span>
-            <span class="chip">Redesign</span>
-            <span class="chip concept">Concept · not live yet</span>
-          </div>
-          <h3>Výtahy Kvadro</h3>
-          <p class="proj-lead">A redesign for a Czech maker of lifts, cranes and metalwork. Bold type and a black and yellow palette taken from the brand, with the offer, an enquiry button and the key numbers right at the top.</p>
-          <p class="muted proj-note">Mobile view of the whole home page. The new site isn't live yet; vytahykvadro.cz still runs the old one.</p>
-        </div>
-      </article>
-      </div>
-
-      <p class="muted">More projects soon.</p>
 
       <h2 id="apps">Apps</h2>
       <p class="muted proj-intro">Apps that open straight from the web, on your phone or your computer, with no app store in between. Free, with no account and no tracking. Which version each project is on, and whether it's out, is on the <a href="projects.html">Projects</a> page.</p>
@@ -112,7 +79,7 @@
           <p class="proj-lead">A calorie tracker for your phone with a calm, clean design. A few questions and it works out your targets, scans barcodes, and suggests meals that fit how you eat and what you have left today.</p>
           <ul class="proj-keys">
             <li>Works out your calories and protein from a few questions</li>
-            <li>Scan a barcode, or pick from 530 basic foods and Czech shop products</li>
+            <li>Scan a barcode, or pick from basic foods, shop products and restaurant meals</li>
             <li>“What should I eat?” suggests meals that fit what’s left today</li>
             <li>No account: your log stays on your phone</li>
           </ul>
@@ -121,13 +88,13 @@
             <summary>More about Sousto</summary>
             <dl class="proj-dl">
               <div><dt>Targets</dt><dd>You don't need to know your numbers. It asks about your body, your everyday movement and your workouts, and works out calories for rest and training days, plus protein and the rest if you want them. Metric, UK or US units.</dd></div>
-              <div><dt>Logging</dt><dd>Scan a barcode or search products from shops (both from Open Food Facts), search about 530 basic foods and the foods other Sousto users have saved for everyone, or just type in the calories. Favourites, your own recipes, yesterday's meals and dishes from Panev come back with one tap, and drinks count too, from water to coffee or juice, against a daily goal worked out for you.</dd></div>
-              <div><dt>Progress</dt><dd>Your week at a glance, a gentle streak, and your weight as a smoothed trend. After a few weeks it fine-tunes your daily target from how your weight really moves, in small steps.</dd></div>
+              <div><dt>Logging</dt><dd>Scan a barcode or search products from shops (both from Open Food Facts), search about 530 basic foods, 857 dishes and drinks from restaurant chains like McDonald's, KFC or Starbucks (from their official nutrition tables) and the foods other Sousto users have saved for everyone, or just type in the calories. About 2,000 of the most scanned Czech products work even without signal. Favourites, your own recipes, yesterday's meals and dishes from Panev come back with one tap, and drinks count too, from water to coffee or juice, against a daily goal worked out for you.</dd></div>
+              <div><dt>Progress</dt><dd>Your week at a glance, with an optional weekly summary, a gentle streak, and your weight as a smoothed trend. After a few weeks it fine-tunes your daily target from how your weight really moves, in small steps.</dd></div>
               <div><dt>Reminders</dt><dd>Optional nudges for meals, drinks and a weekly weigh-in, at times you pick. The phone writes the text from what you logged, so the server never sees your food.</dd></div>
               <div><dt>Ideas</dt><dd>Everything, vegetarian, vegan, pescatarian, low-carb or carnivore, with extra focus if you like: fruit and veg together or each on its own, more protein, more fibre, less sugar or less salt. “What should I eat?” offers meals that fit, with portions scaled to what's left, and puts what you need on a shopping list.</dd></div>
               <div><dt>Privacy</dt><dd>No account. Your log stays on your phone, and it works offline once it's on your home screen. Only barcodes and product searches go to Open Food Facts. A food you add yourself can be saved for everyone: just its name, brand and nutrition go to Sousto's server, and to Open Food Facts too if it has a barcode. You can switch that off for each one. Reminders, if you turn them on, only tell a small server when to nudge you.</dd></div>
             </dl>
-            <p class="muted proj-note">Kolik kalorií má… is a free calorie table in Czech: about 530 foods and Czech dishes and nearly 2,000 products from Czech shops, each on its own page with portions, nutrients and a button that logs it in Sousto.</p>
+            <p class="muted proj-note">Kolik kalorií má… is a free calorie table in Czech: about 530 foods and Czech dishes, 857 meals and drinks from restaurant chains and nearly 2,000 products from Czech shops, each on its own page with portions, nutrients and a button that logs it in Sousto.</p>
             <p class="muted proj-note">In English and Czech. Free forever, no premium tier and no AI. On a computer it shows a QR code to open it on your phone.</p>
           </details>
         </div>
@@ -166,7 +133,7 @@
               <div><dt>Sousto</dt><dd>Off unless you turn it on: one tap sends a dish you've eaten to Sousto, with its nutrition per serving. On Android it opens Sousto straight away; on iPhone it's copied and pasted in Sousto with one button.</dd></div>
               <div><dt>Community</dt><dd>Make any recipe your way. If you like, Panev sends only what you changed, anonymously, and when at least three people change a recipe in a similar way, say more garlic or something hot, it changes for everyone, with the original one tap away.</dd></div>
               <div><dt>Your recipes</dt><dd>Write your own with a photo, or paste a recipe from any page or message and Panev picks out the ingredients and steps. What's in season gets its own row.</dd></div>
-              <div><dt>Look</dt><dd>A printed cookbook in one typeface, Fraunces: white paper by day, deep paprika with cast-iron black panels by night, or as your phone is set.</dd></div>
+              <div><dt>Look</dt><dd>A printed cookbook in one typeface, Fraunces, or your phone's own font if you prefer: white paper by day, deep paprika with cast-iron black panels by night, or as your phone is set.</dd></div>
               <div><dt>Privacy</dt><dd>No account. Favourites, notes, your own recipes and the shopping list stay on your phone, and it works offline once it's on your home screen. Only two things ever leave it, both optional: the changes you share, and the end time of a running timer if it should ring on a locked phone.</dd></div>
             </dl>
             <p class="muted proj-note">In English and Czech. Free forever, no premium tier and no AI. On a computer it shows a QR code to open it on your phone.</p>
@@ -202,10 +169,54 @@
               <div><dt>Plan</dt><dd>New flashcards are spread over the working days before the exam, and the last three days go over everything again. Repetition follows FSRS, aiming for nine answers in ten right. Mock exams get their own days.</dd></div>
               <div><dt>Cramming</dt><dd>With three days or less to go, it picks only what fits into the time you have, most important first, and goes over it again the day before.</dd></div>
               <div><dt>Points</dt><dd>How many points you still need from the exam for each grade, if the rest goes as well or as badly as it can.</dd></div>
+              <div><dt>Flashcards</dt><dd>Write them quickly one after another, import them from Anki, Quizlet or a CSV file, or cover labels on a picture. What Kujon finds in your materials waits for you to check it before it goes into the plan.</dd></div>
+              <div><dt>Extras</dt><dd>Study sessions and the exam go into your calendar, and cards can be read aloud by your device's own voice, for learning hands-free.</dd></div>
               <div><dt>AI</dt><dd>Optional and your own: Kujon writes a prompt, you paste it into any AI you use and bring the answer back. It has no paid key and no server of its own.</dd></div>
-              <div><dt>Privacy</dt><dd>No account, no server and no monthly costs. Your subjects and materials stay in your browser.</dd></div>
+              <div><dt>Privacy</dt><dd>No account, no server and no monthly costs. Your subjects and materials stay in your browser, and a backup is a file you keep yourself.</dd></div>
             </dl>
             <p class="muted proj-note">In Czech for now; English is planned. Still in the works, so things may change.</p>
+          </details>
+        </div>
+      </article>
+      </div>
+
+      <h2 id="games">Games</h2>
+      <p class="muted proj-intro">Games that run in your browser, on a computer or a phone. Free, with no account and no tracking.</p>
+      <div class="projs games">
+      <article id="unruled" class="proj ext game" lang="en">
+        <div class="proj-shots">
+          <button type="button" class="frame-zoom proj-shot" data-full="assets/projects/unruled/1-start.webp" data-alt="Unruled. The start: a dark pixel settlement at night behind the title, with Start and Rules and sources" aria-label="Enlarge the Unruled screenshot"><img src="assets/projects/unruled/1-start.webp" alt="Unruled. The start: a dark pixel settlement at night behind the title, with Start and Rules and sources" width="1280" height="800" loading="lazy" decoding="async"></button>
+          <button type="button" class="frame-zoom proj-shot" data-more="+2 more" data-full="assets/projects/unruled/2-proposal.webp" data-alt="Unruled. A neighbour proposes to spare young trees, and you agree or refuse; the others decide for themselves" aria-label="Enlarge the Unruled screenshot"><img src="assets/projects/unruled/2-proposal.webp" alt="Unruled. A neighbour proposes to spare young trees, and you agree or refuse; the others decide for themselves" width="1280" height="800" loading="lazy" decoding="async"></button>
+          <button type="button" class="frame-zoom proj-shot ps-more" data-full="assets/projects/unruled/3-deals.webp" data-alt="Unruled. Propose a deal: limit water, spare young trees, limit fishing, a granary, a guard or an arbiter" aria-label="Enlarge the Unruled screenshot"><img src="assets/projects/unruled/3-deals.webp" alt="Unruled. Propose a deal: limit water, spare young trees, limit fishing, a granary, a guard or an arbiter" width="1280" height="800" loading="lazy" decoding="async"></button>
+          <button type="button" class="frame-zoom proj-shot ps-more" data-full="assets/projects/unruled/4-chronicle.webp" data-alt="Unruled. The chronicle: what happened in the settlement, season by season" aria-label="Enlarge the Unruled screenshot"><img src="assets/projects/unruled/4-chronicle.webp" alt="Unruled. The chronicle: what happened in the settlement, season by season" width="1280" height="800" loading="lazy" decoding="async"></button>
+        </div>
+        <div class="proj-info">
+          <div class="chips">
+            <span class="lang-badge" data-l="en" title="In English">EN</span>
+            <span class="lang-badge" data-l="cs" title="Also in Czech">CZ</span>
+            <span class="chip">Browser game</span>
+            <span class="chip chip-prep">In development</span>
+          </div>
+          <h3><img class="proj-wm proj-plate" src="assets/projects/unruled/wordmark.svg" alt="Unruled" width="312" height="92"></h3>
+          <p class="proj-lead">A pixel-art sandbox: a settlement where nobody rules. You're one of the people living there, not a king. Build a house, and the others come on their own.</p>
+          <ul class="proj-keys">
+            <li>People build, trade, start families, steal, make deals and quarrel</li>
+            <li>Rules can only be proposed, agreed to, kept or broken</li>
+            <li>No score: any way of living together can work or fall apart</li>
+            <li>No account: the game saves only in your browser</li>
+          </ul>
+          <div class="btn-row" style="margin:14px 0 0"><a class="btn" href="https://unruled.hrot.org/">Play Unruled</a></div>
+          <details class="proj-more">
+            <summary>More about Unruled</summary>
+            <dl class="proj-dl">
+              <div><dt>You</dt><dd>Pick your character's look, then where your house stands, or let the character choose. It can look after itself, fetching water and tending the field, or you can give every order yourself.</dd></div>
+              <div><dt>Deals</dt><dd>Limit water, spare young trees, limit fishing or herds, share a granary, feed a guard or send disputes to an arbiter. A deal binds only those who agree to it, and the others decide for themselves.</dd></div>
+              <div><dt>Life</dt><dd>Families, age, illness, animals, debts and decorations, and now and then something comes in from outside: a travelling musician, a wandering machine.</dd></div>
+              <div><dt>World</dt><dd>At the start you set how many neighbours there are, their temperaments, how much they trust each other, the weather and how big the gaps in strength are. The same world number and settings give the same land and the same first people.</dd></div>
+              <div><dt>Look</dt><dd>Dark, hand-drawn pixels where at night only windows and fires glow. Meadows, heath, lava fields, hot springs, marsh, dunes and a glowing forest, with a log cabin next to an old railcar and a giant's skeleton in the grass.</dd></div>
+              <div><dt>Neutral</dt><dd>The game doesn't argue for anything. Its assumptions can be changed at the start, and it says openly what it can't do.</dd></div>
+            </dl>
+            <p class="muted proj-note">Single player, in English and Czech. Still in development, so things change from version to version.</p>
           </details>
         </div>
       </article>
@@ -243,8 +254,9 @@
             <summary>More about Hraz</summary>
             <dl class="proj-dl">
               <div><dt>Levels</dt><dd>You put sites into groups and pick how strict Hraz is with each one: a gentle question, a breathing wave first, a time limit, or a full block.</dd></div>
-              <div><dt>Focus</dt><dd>Pick how long and press start. Distracting sites stay closed until you're done. Deep focus can't be paused or ended early.</dd></div>
-              <div><dt>The dam</dt><dd>Each minute of focus is a log. The dam grows through seven stages, and you unlock rare woods and decorations along the way.</dd></div>
+              <div><dt>Focus</dt><dd>Pick how long and press start, or set a schedule. Distracting sites stay closed until you're done. Deep focus can't be paused or ended early.</dd></div>
+              <div><dt>Statistics</dt><dd>Time on distracting sites against time in focus, how many times you turned back, and your limits list by list.</dd></div>
+              <div><dt>The dam</dt><dd>Each minute of focus is a log. The dam grows through seven stages, and along the way you unlock 24 kinds of wood and 48 decorations.</dd></div>
               <div><dt>Privacy</dt><dd>No server and no data collected. Your lists, settings and statistics stay in your browser.</dd></div>
             </dl>
             <p class="muted proj-note">In English and Czech. Free forever, no premium tier. On the Chrome Web Store, which also covers Brave, Edge, Opera, Vivaldi and other Chromium browsers, and on Firefox Add-ons. <a href="https://hraz.hrot.org/privacy.html">Privacy policy</a>.</p>
@@ -253,6 +265,39 @@
       </article>
       </div>
       <p class="muted">More extensions later.</p>
+
+      <h2 id="websites"><span id="projects"></span>Website design</h2>
+      <p class="muted proj-intro">Redesigns, shown as the old site and my version side by side. Click a screenshot to see the whole page.</p>
+      <div class="projs">
+      <!-- Lap times for a project: once a site is live, measure the old and the new one (load time in seconds, weight in kB,
+           number of requests, number of trackers) and add them to its <article>, like this:
+           data-lap='{"before": {"s": 3.2, "kb": 4100, "req": 38, "trackers": 6}, "after": {"s": 0.4, "kb": 310, "req": 9, "trackers": 0}}'
+           The board under the project's text then appears by itself (ends.js). Without it, nothing shows. -->
+      <article class="proj">
+        <div class="proj-shots">
+          <button type="button" class="frame-zoom proj-shot" data-full="assets/projects/kvadro-pred.webp" data-alt="The original Výtahy Kvadro website, the whole page" data-tall><img src="assets/projects/kvadro-pred.webp" alt="Enlarge: the original Výtahy Kvadro website in mobile view" loading="lazy" decoding="async"><span class="ps-k">Before</span></button>
+          <button type="button" class="frame-zoom proj-shot po" data-full="assets/projects/kvadro-po.webp" data-alt="The new Výtahy Kvadro design, the whole page" data-tall><img src="assets/projects/kvadro-po.webp" alt="Enlarge: the new Výtahy Kvadro design in mobile view" loading="lazy" decoding="async"><span class="ps-k">After · concept</span><span class="ps-stamp" aria-hidden="true">Concept</span></button>
+        </div>
+        <div class="proj-info">
+          <div class="chips">
+            <span class="lang-badge" data-l="cs" title="The site is in Czech">CZ</span>
+            <span class="chip">Redesign</span>
+            <span class="chip concept">Concept · not live yet</span>
+          </div>
+          <h3>Výtahy Kvadro</h3>
+          <p class="proj-lead">A redesign for a Czech maker of lifts, cranes and metalwork. Bold type and a black and yellow palette taken from the brand, with the offer, an enquiry button and the key numbers right at the top.</p>
+          <p class="muted proj-note">Mobile view of the whole home page. The new site isn't live yet; vytahykvadro.cz still runs the old one.</p>
+        </div>
+      </article>
+      </div>
+
+      <p class="muted">More projects soon.</p>
+
+      <h2 id="approach">Approach</h2>
+      <p>It starts with what the thing is for. A website, a tool for the browser or an app I want to have myself: first I work out who's going to use it and what it has to do, and I write it down, so it's clear what I'm building. If something isn't clear, I ask instead of guessing.</p>
+      <p>Then I design it: what goes where, how it looks and what happens when you click. On a website that means the layout, the colours and the type. In an extension it also means how it behaves in your browser and how it stays out of your way. Nothing is final until it works the way it should, and I change what needs changing, as many times as it takes.</p>
+      <p>AI turns it into code. It's fast, so I can try three versions of something and keep the one that works best, without weeks of typing it all out by hand. It also gets things wrong, so nothing goes out without me checking it.</p>
+      <p>Then I test, a lot: whether it does everything it should, how it looks, how fast it is, and whether it works on a phone, on an old laptop and in different browsers. And when it's out, I keep fixing what people run into. If something breaks, I fix it.</p>
     </div>
   </div>
 </main>

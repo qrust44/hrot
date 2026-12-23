@@ -3,8 +3,8 @@
    hrot.org itself takes SITE_VER from symbol.js, the same version that's in every footer, and is always live. */
 (function () {
   const box = document.querySelector(".pjs"); if (!box) return;
-  const STATES = { live: "Live", "in-store": "In the stores", "store-pending": "On its way to the stores", prep: "In preparation" };
-  const CLS = { live: "live", "in-store": "store", "store-pending": "pending", prep: "prep" };
+  const STATES = { live: "Live", "in-store": "In the stores", "store-pending": "On its way to the stores", prep: "In preparation", "in-development": "In development" };
+  const CLS = { live: "live", "in-store": "store", "store-pending": "pending", prep: "prep", "in-development": "prep" };
   const date = s => { const d = new Date(s + "T12:00:00"); return isNaN(d) ? s : d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }); };
   function fill(card, v, state, upd, note) {
     card.querySelector(".pj-v").textContent = v || "?";
