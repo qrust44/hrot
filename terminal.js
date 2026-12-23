@@ -43,6 +43,7 @@
       ["letter-for-heirs", "inheritance.html", "So your family can get to your coins if something happens to you."],
       ["seed-from-dice", "seed-dice.html", "How recovery words come from dice rolls. For learning."],
       ["tax-freedom-day", "tax-day.html", "The day you stop working for the state, from your own pay."],
+      ["halving", "halving.html", "How far the next halving is, from the rules."],
       ["inflation", "inflation.html", "What inflation did to your korunas since 2000."]]],
     ["development", "web-development.html", "What I build and how: website designs, phone apps and browser extensions. I design and test, AI writes the code.", [
       ["approach", "web-development.html#approach", "What it's for first, then the design, the code and a lot of testing."],

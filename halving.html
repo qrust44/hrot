@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Halving calculator — Hrot</title>
+  <meta name="description" content="How far the next Bitcoin halving is, how many new coins a block brings and how much of the 21 million is already mined. Straight from the rules.">
+  <!-- share preview -->
+  <link rel="canonical" href="https://hrot.org/halving.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/atom+xml" title="Hrot: what's new" href="feed.xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="assets/ui/hrot-star-180.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/ui/hrot-star-192.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Hrot">
+  <meta property="og:title" content="Halving calculator — Hrot">
+  <meta property="og:description" content="How far the next Bitcoin halving is, how many new coins a block brings and how much of the 21 million is already mined. Straight from the rules.">
+  <meta property="og:url" content="https://hrot.org/halving.html">
+  <meta property="og:image" content="https://hrot.org/og/halving.jpg?v=mxzmo7cm">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Halving calculator, on Hrot's site">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- /share preview -->
+  <meta name="author" content="Hrot">
+  <meta name="theme-color" content="#0b0b0b">
+  <script src="symbol.js"></script>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="refresh.css">
+  <link rel="stylesheet" href="bit.css">
+  <link rel="stylesheet" href="mono.css">
+</head>
+<body class="has-toc" data-sec="btc">
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html" data-nick>Hrot</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="digital-autonomy.html">Digital Autonomy</a></li>
+        <li><a href="web-development.html">Development</a></li>
+        <li><a href="bitcoin-monero.html" aria-current="page">Bitcoin &amp; Monero</a></li>
+        <li><a href="research.html">Research &amp; Writing</a></li>
+        <li><a href="lab.html">Lab</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap page">
+
+    <div class="content" data-title="Halving calculator">
+      <h1>Halving calculator<span class="dot">.</span></h1>
+      <p class="lead">Every 210,000 blocks, about every four years, the number of new bitcoins per block <b class="hl">halves</b>. Nobody decides it; it's written in the rules every node checks. See how far the next one is.</p>
+      <p class="muted">Counted in your browser from the rules. The block height is estimated from the clock unless you ask for the exact one.</p>
+
+      <h2 id="next">The next halving</h2>
+      <div class="inf-tool hv-tool" id="hv">
+        <div id="hv-out" aria-live="polite"></div>
+        <p><button type="button" class="btn small ghost" id="hv-live">Get the exact height from mempool.space</button></p>
+        <p class="muted">That button asks mempool.space, a public block explorer, for one number. It sees your IP address, like any site you visit, and nothing else.</p>
+      </div>
+
+      <h2 id="eras">Every era</h2>
+      <div class="inf-tw"><table class="inf-tab hv-tab">
+        <caption class="sr-only">The first ten halving eras: blocks, start, new coins per block and how much of all bitcoin exists by the end</caption>
+        <thead><tr><th scope="col">Era</th><th scope="col">Blocks</th><th scope="col">Started</th><th scope="col">BTC per block</th><th scope="col">Mined by the end</th></tr></thead>
+        <tbody id="hv-tab"></tbody>
+      </table></div>
+      <p>The reward started at 50 bitcoin and halves every era: 25, 12.5, 6.25, 3.125 now. After 33 halvings it falls below the smallest unit, one satoshi, and stops. That's why the total ends up just under 21 million, at 20,999,999.9769 bitcoin. Miners will then live on fees alone.</p>
+      <p>Most of it is already here: by the fourth halving in 2024, 93.75 % had been mined, and by the next one it will be 96.9 %. Each halving cuts how many new coins come to market, which is why people watch it. What it does to the price, nobody can promise.</p>
+
+      <div class="sources">
+        <h3 id="sources">Sources</h3>
+        <ul>
+          <li><a href="https://github.com/bitcoin/bitcoin/blob/master/src/validation.cpp" rel="noopener">Bitcoin Core, validation.cpp</a>: GetBlockSubsidy, 50 BTC halved every 210,000 blocks</li>
+          <li><a href="https://bitcoin.org/bitcoin.pdf" rel="noopener">The Bitcoin paper</a>: a block about every 10 minutes</li>
+          <li><a href="https://mempool.space/block/840000" rel="noopener">mempool.space, block 840,000</a>: the fourth halving, 20 April 2024</li>
+          <li><a href="https://en.bitcoin.it/wiki/Controlled_supply" rel="noopener">Bitcoin wiki: controlled supply</a>: the halving dates and the total supply</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span class="foot-me"><img class="foot-av" src="assets/px/me.png" width="48" height="48" alt=""><span>Built by <span data-nick>Hrot</span> and Claude · No rights reserved</span></span>
+    <nav class="foot-nav" aria-label="This site"><a href="site.html">This site</a><a href="colophon.html">How it's made</a><a href="projects.html">Projects</a><a href="changelog.html">Changelog</a><a href="mirrors.html">Mirrors</a><a href="glossary.html">Glossary</a></nav>
+    <p class="colophon"><span class="kbd-hint">Press <kbd>?</kbd> for shortcuts.</span></p>
+  </div>
+</footer>
+
+<script src="i18n.js"></script>
+<script src="i18n-run.js"></script>
+<script src="script.js"></script>
+<script src="deco.js"></script>
+  <script src="yarn.js"></script>
+<script src="tree.js"></script>
+<script src="go.js"></script>
+<script src="side.js"></script>
+<script src="fx.js"></script>
+<script src="nav.js"></script>
+<script src="terminal.js"></script>
+<script src="eggs.js"></script>
+<script src="glossary.js"></script>
+<script src="download.js"></script>
+<script src="keys.js"></script>
+<script src="seasonal.js"></script>
+<script src="achievements.js"></script>
+<script src="prefs.js"></script>
+<script src="ends.js"></script>
+<script src="export.js"></script>
+<script src="halving.js"></script>
+</body>
+</html>

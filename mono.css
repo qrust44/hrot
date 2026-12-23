@@ -2083,3 +2083,8 @@ html body .pwt-why { margin: 8px 0 0; padding-left: 18px; color: #cfcfcf; }
 /* small source lines under a claim */
 html body .content p.src { margin: -6px 0 14px !important; font: 12px/1.5 var(--dm); color: #8a8a8a; }
 html body .content p.src a { color: #a8a8a8; }
+/* halving */
+html body .hv-bar { height: 14px; background: #1a1a1a; border: 1px solid #2a2a2a; margin: 14px 0 6px; }
+html body .hv-bar i { display: block; height: 100%; background: rgb(var(--grp)); }
+html body .hv-tab tr.now td { color: rgb(var(--grp)); }
+html body .hv-tab td:first-child { text-align: left; }

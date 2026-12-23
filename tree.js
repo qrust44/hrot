@@ -73,6 +73,7 @@
         T("A letter for my heirs", "inheritance", "inheritance.html", "So your family can get to your coins if something happens to you."),
         T("Seed from dice", "seed-dice", "seed-dice.html", "How recovery words come from dice rolls. For learning."),
         T("Tax freedom day", "tax-day", "tax-day.html", "The day you stop working for the state, from your own pay."),
+        T("Halving calculator", "halving", "halving.html", "How far the next halving is, from the rules."),
         T("Inflation", "inflation", "inflation.html", "What inflation did to your korunas since 2000."),
       ]),
     ], "btc"),
