@@ -5,9 +5,17 @@
   <id>https://hrot.org/</id>
   <link rel="alternate" type="text/html" href="https://hrot.org/changelog.html"/>
   <link rel="self" type="application/atom+xml" href="https://hrot.org/feed.xml"/>
-  <updated>2026-12-23T03:26:00+01:00</updated>
+  <updated>2026-12-23T05:01:00+01:00</updated>
   <author><name>Hrot</name><uri>https://hrot.org/</uri></author>
   <icon>https://hrot.org/assets/ui/hrot-star-192.png</icon>
+  <entry>
+    <title>Three new tools. Tax freedom day shows the day you stop working for the state, from your gross pay and the…</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-23T05:01/0</id>
+    <link href="https://hrot.org/tax-day.html"/>
+    <updated>2026-12-23T05:01:00+01:00</updated>
+    <category term="new"/>
+    <content type="html">Three new tools. &lt;a href="https://hrot.org/tax-day.html"&gt;Tax freedom day&lt;/a&gt; shows the day you stop working for the state, from your gross pay and the 2026 Czech rules. &lt;a href="https://hrot.org/inflation.html"&gt;What inflation did to your korunas&lt;/a&gt; shows how much of an amount is left in what it buys since 2000, from the official ČSÚ figures, with a savings account to compare. Both are in the Bitcoin &amp;amp; Monero tools. And in the Lab, a &lt;a href="https://hrot.org/cipher.html"&gt;daily cipher&lt;/a&gt;: one short message a day, hidden with an old cipher, Monday easy, weekend harder. Four new achievements to go with them.</content>
+  </entry>
   <entry>
     <title>Projects: accessibility pass over Sousto, Panev and Hraz. Faint text and a few buttons now have enough…</title>
     <id>tag:hrot.org,2026:changelog/2026-12-23T03:26/0</id>
@@ -479,13 +487,5 @@
     <updated>2026-12-08T22:54:00+01:00</updated>
     <category term="new"/>
     <content type="html">Support: you can now also tip by card through Buy Me a Coffee, next to Liberapay in the tip window.</content>
-  </entry>
-  <entry>
-    <title>The gold star icon has a transparent background now, in bookmarks, on the home screen and as the favicon.</title>
-    <id>tag:hrot.org,2026:changelog/2026-12-08T14:54/0</id>
-    <link href="https://hrot.org/changelog.html"/>
-    <updated>2026-12-08T14:54:00+01:00</updated>
-    <category term="fix"/>
-    <content type="html">The gold star icon has a transparent background now, in bookmarks, on the home screen and as the favicon.</content>
   </entry>
 </feed>

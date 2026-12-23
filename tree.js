@@ -72,6 +72,8 @@
         T("Time-test planner", "planner", "planner.html", "Which of your coins are tax-free, and when."),
         T("A letter for my heirs", "inheritance", "inheritance.html", "So your family can get to your coins if something happens to you."),
         T("Seed from dice", "seed-dice", "seed-dice.html", "How recovery words come from dice rolls. For learning."),
+        T("Tax freedom day", "tax-day", "tax-day.html", "The day you stop working for the state, from your own pay."),
+        T("Inflation", "inflation", "inflation.html", "What inflation did to your korunas since 2000."),
       ]),
     ], "btc"),
     T("Research & Writing", "research/", "research.html", "Practical guides, books, and my bachelor's thesis on the way.", [
@@ -96,6 +98,7 @@
       T("Toys", "toys/", "lab.html#toys", "Little things that are just fun.", [
         T("Music", "music", "music.html", "Make your own 8-bit beat, or let the radio play."),
         T("Game of Life", "life", "life.html", "Four rules, nobody in charge, and order shows up on its own."),
+        T("Daily cipher", "cipher", "cipher.html", "One short message a day, hidden with an old cipher."),
         X(T("Achievements", "achievements", "achievements.html", "Little things to find on this site. Some are secret.")),
         X(T("Terminal", "terminal", "#", "Walk the site like a file system. Type help to start."), { act: "terminal" }),
       ]),

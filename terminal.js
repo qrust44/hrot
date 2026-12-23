@@ -41,7 +41,9 @@
       ["czech-tax-rules", "bitcoin-monero.html#tax", "The time test and the value test, as of November 2026."],
       ["time-test-planner", "planner.html", "Which of your coins are tax-free, and when."],
       ["letter-for-heirs", "inheritance.html", "So your family can get to your coins if something happens to you."],
-      ["seed-from-dice", "seed-dice.html", "How recovery words come from dice rolls. For learning."]]],
+      ["seed-from-dice", "seed-dice.html", "How recovery words come from dice rolls. For learning."],
+      ["tax-freedom-day", "tax-day.html", "The day you stop working for the state, from your own pay."],
+      ["inflation", "inflation.html", "What inflation did to your korunas since 2000."]]],
     ["development", "web-development.html", "What I build and how: website designs, phone apps and browser extensions. I design and test, AI writes the code.", [
       ["approach", "web-development.html#approach", "What it's for first, then the design, the code and a lot of testing."],
       ["websites", "web-development.html#websites", "Website design: before / after redesigns.", [
@@ -69,6 +71,7 @@
       ["toys", "lab.html#toys", "Little things that are just fun.", [
         ["music", "music.html", "Make your own 8-bit beat, or let the radio play."],
         ["game-of-life", "life.html", "Four rules, nobody in charge, and order shows up on its own."],
+        ["daily-cipher", "cipher.html", "One short message a day, hidden with an old cipher."],
         ["achievements", "achievements.html", "Little things to find on this site. Some are secret."]]],
       ["free-downloads", "lab.html#downloads", "My avatars, landscapes, banners and logos, free to use.", [
         ["avatars", "lab.html#avatars", "47 profile pictures: the cross with the eye, and the old cat."],
