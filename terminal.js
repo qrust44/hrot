@@ -54,7 +54,7 @@
       ["apps", "web-development.html#apps", "Apps that open from the web.", [
         ["sousto", "https://sousto.hrot.org/", "A calorie tracker for your phone with meal ideas that fit how you eat. Free forever, no account, works offline."],
         ["panev", "https://panev.hrot.org/", "Recipes and cooking for your phone: 523 recipes that fit how you eat, cooked step by step with timers. Free forever, no account, works offline."],
-        ["kujon", "https://kujon.hrot.org/", "Exam prep from your own notes: a plan up to the exam, flashcards, practice tests and the points you still need. In Czech, still in the works."]]],
+        ["kujon", "https://kujon.hrot.org/", "Exam prep from your own notes: a plan up to the exam, flashcards, practice tests and the points you still need. In Czech."]]],
       ["games", "web-development.html#games", "Games for the browser.", [
         ["unruled", "https://unruled.hrot.org/", "A pixel-art sandbox: a settlement where nobody rules and you are one of the people. In English and Czech, still in development."]]],
       ["extensions", "web-development.html#extensions", "Browser extensions.", [
