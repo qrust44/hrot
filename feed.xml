@@ -5,9 +5,17 @@
   <id>https://hrot.org/</id>
   <link rel="alternate" type="text/html" href="https://hrot.org/changelog.html"/>
   <link rel="self" type="application/atom+xml" href="https://hrot.org/feed.xml"/>
-  <updated>2026-12-23T15:51:00+01:00</updated>
+  <updated>2026-12-23T16:28:00+01:00</updated>
   <author><name>Hrot</name><uri>https://hrot.org/</uri></author>
   <icon>https://hrot.org/assets/ui/hrot-star-192.png</icon>
+  <entry>
+    <title>Sousto 1.23.0 knows 857 dishes and drinks from restaurant chains: McDonald's, KFC, Burger King, Pizza Hut,…</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-23T16:28/0</id>
+    <link href="https://sousto.hrot.org/kalorie/restaurace/"/>
+    <updated>2026-12-23T16:28:00+01:00</updated>
+    <category term="new"/>
+    <content type="html">Sousto 1.23.0 knows &lt;a href="https://sousto.hrot.org/kalorie/restaurace/" lang="cs"&gt;857 dishes and drinks from restaurant chains&lt;/a&gt;: McDonald's, KFC, Burger King, Pizza Hut, Starbucks, UGO and the IKEA restaurant, taken only from the chains' own nutrition tables, with every row checked and the ones with errors in the table left out. Search finds them even offline, with the real sizes (small to large fries, Tall to Venti, 4 to 20 nuggets), and each has its own calorie page. Sousto also has a shareable picture of your month or year, and a way to report a wrong food that other people saved.</content>
+  </entry>
   <entry>
     <title>Signal on the contact page now has an Open in Signal link and a QR code to scan with your phone.</title>
     <id>tag:hrot.org,2026:changelog/2026-12-23T15:51/0</id>
@@ -479,13 +487,5 @@
     <updated>2026-12-10T14:43:00+01:00</updated>
     <category term="fix"/>
     <content type="html">Section pages measure their opening picture again when the window changes or the page comes back, so it can't end up too tall, and the side list stays hidden over it</content>
-  </entry>
-  <entry>
-    <title>Sites I use page without the extra line under the title</title>
-    <id>tag:hrot.org,2026:changelog/2026-12-10T14:35/0</id>
-    <link href="https://hrot.org/changelog.html"/>
-    <updated>2026-12-10T14:35:00+01:00</updated>
-    <category term="fix"/>
-    <content type="html">Sites I use page without the extra line under the title</content>
   </entry>
 </feed>
