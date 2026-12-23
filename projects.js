@@ -1,6 +1,6 @@
 /* Projects: every card asks its project's own site for version.json (version, state, date) and fills itself in.
    What's written in the page is the last known state, shown if a site can't be reached.
-   hrot.org itself takes SITE_VER and SITE_STATE from symbol.js, the same line that's in every footer. */
+   hrot.org itself takes SITE_VER from symbol.js, the same version that's in every footer, and is always live. */
 (function () {
   const box = document.querySelector(".pjs"); if (!box) return;
   const STATES = { live: "Live", "in-store": "In the stores", "store-pending": "On its way to the stores", prep: "In preparation" };

@@ -284,7 +284,7 @@
     if (!window.qrHalving) return print("halving: not available here", "t-err");
     const h = qrHalving();
     print(`Next halving: block <span class="t-g">${h.next.toLocaleString("en-US")}</span>, ≈ <span class="t-g">${h.when.toLocaleDateString("en-GB", { month: "long", year: "numeric" })}</span>, in about ${h.days} days.`);
-    print(`<span class="t-dim">Estimated height now ~${h.height.toLocaleString("en-US")} (~${h.left.toLocaleString("en-US")} blocks to go). Worked out from the 2024 halving and the 10-minute target; nothing fetched.</span>`);
+    print(`<span class="t-dim">Estimated height now ~${h.height.toLocaleString("en-US")} (~${h.left.toLocaleString("en-US")} blocks to go). Worked out from the 2024 halving and the 10-minute target; nothing fetched. More: <a href="halving.html">halving.html</a></span>`);
   };
   C.pgp = () => {
     print(`<span class="t-g">PGP</span>: EFBB B165 E2D0 9BF0 A0CE  702F 5F9E 69B0 55BB AC9F <span class="t-dim">(qrust44@proton.me)</span>`);

@@ -6,8 +6,8 @@
   root.classList.add("on");
   const years = [...new Set(items.map(li => li.dataset.y))];
   track.innerHTML = years.map(y => `<button type="button" tabindex="-1" data-y="${y}">${y}</button>`).join("");
-  let i = Math.max(0, items.findIndex(li => "#" + li.id === location.hash));
   items.forEach((li, k) => { li.id = li.id || "e" + (k + 1); });
+  let i = Math.max(0, items.findIndex(li => "#" + li.id === location.hash));
   let seen = new Set();
   function go(k, dir) {
     i = Math.max(0, Math.min(items.length - 1, k));

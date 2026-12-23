@@ -511,15 +511,15 @@ document.querySelectorAll("[data-halving]").forEach(el => {
   el.dataset.no18n = "1"; el.setAttribute("data-no-i18n", "");
   el.innerHTML = cs
     ? `<span class="hv-k">Další halving</span><span>≈ <b>${month}</b>, zhruba za ${h.days.toLocaleString(loc)} dní</span><span class="hv-n">blok ${h.next.toLocaleString(loc)} · zbývá ~${h.left.toLocaleString(loc)} bloků · odhad z tvého prohlížeče, nic se nestahuje</span>`
-    : `<span class="hv-k">Next halving</span><span>≈ <b>${month}</b>, in about ${h.days.toLocaleString("en-US")} days</span><span class="hv-n">block ${h.next.toLocaleString("en-US")} · ~${h.left.toLocaleString("en-US")} blocks to go · estimated in your browser, nothing fetched</span>`;
+    : `<span class="hv-k">Next halving</span><span>≈ <b>${month}</b>, in about ${h.days.toLocaleString("en-US")} days</span><span class="hv-n">block ${h.next.toLocaleString("en-US")} · ~${h.left.toLocaleString("en-US")} blocks to go · estimated in your browser, nothing fetched · <a href="halving.html">every era and the countdown →</a></span>`;
 });
 
 /* --- cypherpunk bits: block height in the header, signature line in the footer, h1 "decrypt" on hover --- */
 (function () {
   const hw = document.querySelector(".site-header .wrap");
   if (hw && window.qrHalving) {
-    const s = document.createElement("span"); s.className = "hdr-blk";
-    s.title = "Estimated Bitcoin block height, worked out from the clock in your browser. Nothing is fetched.";
+    const s = document.createElement("a"); s.className = "hdr-blk"; s.href = "halving.html";
+    s.title = "Estimated Bitcoin block height, worked out from the clock in your browser. Nothing is fetched. Click for the halving calculator.";
     const put = () => { s.innerHTML = (window.qrLang === "cs" ? "≈ blok <b>" : "≈ block <b>") + qrHalving().height.toLocaleString(window.qrLang === "cs" ? "cs-CZ" : "en-US") + "</b>"; };
     put(); setInterval(put, 60000);
     const nav = hw.querySelector("nav"); nav ? nav.after(s) : hw.append(s);

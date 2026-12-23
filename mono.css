@@ -2122,3 +2122,4 @@ html body .sub-row { display: flex; gap: 8px; align-items: flex-end; margin: 0 0
 html body .sub-row .td-in:first-child { flex: 2; min-width: 150px; }
 html body .sub-row .td-in:nth-child(2) { flex: 1; min-width: 110px; }
 html body .sub-x { min-width: 40px; }
+html body .gl-see { font-size: 13px; white-space: nowrap; }

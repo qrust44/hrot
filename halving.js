@@ -58,5 +58,5 @@
   render();
   setInterval(() => { if (!live) render(); }, 60000);
   if (window.qrAch) setTimeout(() => qrAch.unlock("halving"), 8000);   // for staying a while with the numbers
-  window.qrHalving = { reward, minedBy, TOTAL };   // for the check script
+  window.qrHalvingRules = { reward, minedBy, TOTAL };   // for the check script
 })();
