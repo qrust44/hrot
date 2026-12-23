@@ -114,7 +114,7 @@
         T("Avatars", "avatars", "lab.html#avatars", "57 profile pictures: the cross with the eye, and the old cat."),
         T("Landscapes", "landscapes", "lab.html#landscapes", "The eight places at dusk and at night, and a desert under the stars, still and animated."),
         T("Banners", "banners", "lab.html#banners", "31 headers for X, Nostr and YouTube."),
-        T("Logos", "logos", "lab.html#logos", "Peace, love, anarchy, on black or see-through."),
+        T("Logos", "logos", "lab.html#logos", "Peace, love, anarchy: ten of them, on black or see-through."),
       ]),
       T("Sites I use", "sites", "lab.html#sites", "Other people's sites I keep going back to: Jellykit, cobalt, Cheat Sheets and Excalidraw."),
     ], "lab"),

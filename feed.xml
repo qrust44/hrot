@@ -5,9 +5,17 @@
   <id>https://hrot.org/</id>
   <link rel="alternate" type="text/html" href="https://hrot.org/changelog.html"/>
   <link rel="self" type="application/atom+xml" href="https://hrot.org/feed.xml"/>
-  <updated>2026-12-23T19:43:00+01:00</updated>
+  <updated>2026-12-23T19:49:00+01:00</updated>
   <author><name>Hrot</name><uri>https://hrot.org/</uri></author>
   <icon>https://hrot.org/assets/ui/hrot-star-192.png</icon>
+  <entry>
+    <title>Five more logos: a round stamp with a ribbon, one mark made of all three, three keyboard keys, a sprayed…</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-23T19:49/0</id>
+    <link href="https://hrot.org/lab.html#lg-marks"/>
+    <updated>2026-12-23T19:49:00+01:00</updated>
+    <category term="new"/>
+    <content type="html">Five more &lt;a href="https://hrot.org/lab.html#lg-marks"&gt;logos&lt;/a&gt;: a round stamp with a ribbon, one mark made of all three, three keyboard keys, a sprayed stencil and a tall totem. With the first five they're now in two sets, each on black or see-through.</content>
+  </entry>
   <entry>
     <title>A new project in preparation, now on Projects: Kujon gets you ready for an exam from your own notes, with…</title>
     <id>tag:hrot.org,2026:changelog/2026-12-23T19:43/0</id>
@@ -479,13 +487,5 @@
     <updated>2026-12-15T10:02:00+01:00</updated>
     <category term="new"/>
     <content type="html">Development: Hraz is on &lt;a href="https://addons.mozilla.org/firefox/addon/hraz-stop-distractions/"&gt;Firefox Add-ons&lt;/a&gt; too, so the Add to Firefox button works.</content>
-  </entry>
-  <entry>
-    <title>Development: a new app, Panev. Recipes and cooking for your phone: 193 recipes that fit how you eat,…</title>
-    <id>tag:hrot.org,2026:changelog/2026-12-15T08:52/0</id>
-    <link href="https://panev.hrot.org/"/>
-    <updated>2026-12-15T08:52:00+01:00</updated>
-    <category term="new"/>
-    <content type="html">Development: a new app, &lt;a href="https://panev.hrot.org/"&gt;Panev&lt;/a&gt;. Recipes and cooking for your phone: 193 recipes that fit how you eat, cooked step by step with timers, and an optional link to Sousto.</content>
   </entry>
 </feed>
