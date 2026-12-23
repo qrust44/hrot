@@ -22,3 +22,4 @@
     btn.textContent = label; delete btn.dataset.busy;
   }));
 })();
+

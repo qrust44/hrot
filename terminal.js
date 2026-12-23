@@ -80,7 +80,7 @@
         ["daily-cipher", "cipher.html", "One short message a day, hidden with an old cipher."],
         ["achievements", "achievements.html", "Little things to find on this site. Some are secret."]]],
       ["free-downloads", "lab.html#downloads", "My avatars, landscapes, banners and logos, free to use.", [
-        ["avatars", "lab.html#avatars", "47 profile pictures: the cross with the eye, and the old cat."],
+        ["avatars", "lab.html#avatars", "57 profile pictures: the cross with the eye, and the old cat."],
         ["landscapes", "lab.html#landscapes", "The little world from the top of these pages, at dusk and at night."],
         ["banners", "lab.html#banners", "31 headers for X, Nostr and YouTube."],
         ["logos", "lab.html#logos", "Peace, love, anarchy."]]],

@@ -5,9 +5,17 @@
   <id>https://hrot.org/</id>
   <link rel="alternate" type="text/html" href="https://hrot.org/changelog.html"/>
   <link rel="self" type="application/atom+xml" href="https://hrot.org/feed.xml"/>
-  <updated>2026-12-23T18:52:00+01:00</updated>
+  <updated>2026-12-23T19:36:00+01:00</updated>
   <author><name>Hrot</name><uri>https://hrot.org/</uri></author>
   <icon>https://hrot.org/assets/ui/hrot-star-192.png</icon>
+  <entry>
+    <title>Ten darker avatars: black backgrounds, one or two colours, three of them after Hotline Miami, plus HAL,…</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-23T19:36/0</id>
+    <link href="https://hrot.org/lab.html#av-neon"/>
+    <updated>2026-12-23T19:36:00+01:00</updated>
+    <category term="new"/>
+    <content type="html">Ten darker &lt;a href="https://hrot.org/lab.html#av-neon"&gt;avatars&lt;/a&gt;: black backgrounds, one or two colours, three of them after Hotline Miami, plus HAL, timefall, code rain, a rune ring, a night drive, fog and embers. And the &lt;a href="https://hrot.org/downloads.html"&gt;free downloads&lt;/a&gt; and &lt;a href="https://hrot.org/wallpaper.html#pairs"&gt;wallpapers&lt;/a&gt; are now sorted into sets: pick one, and only that set opens; in full size the arrows step through it.</content>
+  </entry>
   <entry>
     <title>The Hraz demo no longer opens over Development: the button takes you to the demo on hraz.hrot.org, where…</title>
     <id>tag:hrot.org,2026:changelog/2026-12-23T18:52/0</id>
@@ -479,13 +487,5 @@
     <updated>2026-12-10T19:08:00+01:00</updated>
     <category term="new"/>
     <content type="html">The Lab balloon no longer just pops at the top. It blows up: a flash, a fireball, sparks, a shaking screen and a big BOOM.</content>
-  </entry>
-  <entry>
-    <title>The Lab balloon no longer climbs half off the edge of the screen, where clicks could miss it. Every click…</title>
-    <id>tag:hrot.org,2026:changelog/2026-12-10T18:53/0</id>
-    <link href="https://hrot.org/changelog.html"/>
-    <updated>2026-12-10T18:53:00+01:00</updated>
-    <category term="fix"/>
-    <content type="html">The Lab balloon no longer climbs half off the edge of the screen, where clicks could miss it. Every click now counts.</content>
   </entry>
 </feed>

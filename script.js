@@ -318,7 +318,8 @@ if (form) {
     dlg.scrollTop = 0;
     const many = set.length > 1;
     prev.hidden = next.hidden = count.hidden = !many;
-    count.textContent = (at + 1) + " / " + set.length;
+    const col = set[at].closest("[data-col]");   // a named set (the Lab's downloads) shows its name with the count
+    count.textContent = (col ? col.dataset.col + " · " : "") + (at + 1) + " / " + set.length;
   };
   const step = d => { if (set.length > 1) show(at + d); };
   // one listener for the whole page, so pictures added later (by a script, or in a new section) work too
@@ -597,4 +598,24 @@ document.querySelectorAll("[data-halving]").forEach(el => {
     if (el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1) { el.tabIndex = 0; if (!el.getAttribute("aria-label")) el.setAttribute("role", "region"), el.setAttribute("aria-label", el.id === "pgp-fp" ? "Key fingerprint" : "Scrollable text"); }
   });
   addEventListener("load", mark); addEventListener("resize", () => setTimeout(mark, 200));
+})();
+
+/* Downloads in sets (Lab, wallpapers): a row of small tiles (picture, name, how many), one set open at a time.
+   Without this script every set simply shows, one after another. A link to #<set id> opens that set. */
+(function () {
+  document.querySelectorAll(".cols").forEach(row => {
+    const tiles = [...row.querySelectorAll(".col-t")];
+    const panel = t => document.getElementById(t.getAttribute("aria-controls"));
+    const open = (t, scroll) => {
+      tiles.forEach(o => { const on = o === t && o.getAttribute("aria-expanded") !== "true"; o.setAttribute("aria-expanded", on); panel(o).hidden = !on; });
+      if (scroll && t.getAttribute("aria-expanded") === "true") {
+        const r = panel(t).getBoundingClientRect();
+        if (r.top > innerHeight - 120) panel(t).scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "nearest" });
+      }
+    };
+    tiles.forEach(t => t.addEventListener("click", () => open(t, true)));
+    const hashed = tiles.find(t => location.hash === "#" + t.getAttribute("aria-controls"));
+    open(hashed || tiles[0], false);
+    if (hashed) panel(hashed).scrollIntoView();
+  });
 })();

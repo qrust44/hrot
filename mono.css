@@ -2148,3 +2148,29 @@ html body .reach .sig-row { display: flex; flex-wrap: wrap; align-items: center;
 html body .reach .sig-qr { display: block; line-height: 0; background: #fff; padding: 6px; }
 html body .reach .sig-qr img { width: 120px; height: 120px; image-rendering: pixelated; }
 html body .reach .sig-go { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; max-width: 30ch; }
+
+/* Lab downloads in sets: a row of tiles, one set open below it */
+html body .cols { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(230px, 100%), 1fr)); gap: 8px; margin: 0 0 14px; }
+html body .col-t { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 60px; padding: 6px 10px 6px 6px; text-align: left; cursor: pointer; color: inherit; font: inherit; background: rgba(var(--accent-rgb), .04); border: 1px solid rgba(var(--accent-rgb), .22); border-radius: var(--r, 0); }
+html body .col-t img { flex: none; width: 48px; height: 48px; object-fit: cover; image-rendering: pixelated; border-radius: 2px; }
+html body .col-t.col-w img { width: 84px; height: 42px; }
+html body .col-tx { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; line-height: 1.25; }
+html body .col-tx b { font-weight: 600; color: var(--white, #fff); }
+html body .col-s { font-size: .78rem; opacity: .7; }
+html body .col-n { flex: none; font: .75rem var(--dm); opacity: .75; padding: 1px 6px; border: 1px solid rgba(var(--accent-rgb), .3); }
+html body .col-t:hover { border-color: rgba(var(--accent-rgb), .55); }
+html body .col-t[aria-expanded="true"] { background: rgba(var(--accent-rgb), .14); border-color: var(--accent); }
+html body .col-t[aria-expanded="true"] .col-n { background: var(--accent); color: var(--ink, #000); border-color: var(--accent); }
+html body .col-t:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+html body .col-p { margin: 0 0 1.6rem; }
+html body .col-p .avs, html body .col-p .bns { margin-bottom: 0; }
+@media (max-width: 560px) {
+  html body .cols { grid-template-columns: 1fr 1fr; gap: 6px; }
+  html body .col-t { min-height: 50px; gap: 8px; padding: 5px 7px 5px 5px; }
+  html body .col-t img { width: 38px; height: 38px; }
+  html body .col-t.col-w img { width: 54px; height: 27px; }
+  html body .col-s { display: none; }
+  html body .col-tx b { font-size: .9rem; }
+}
+html body .col-t.col-tall img { width: 30px; height: 48px; object-position: top; }
+@media (max-width: 560px) { html body .col-t.col-tall img { width: 24px; height: 38px; } }
