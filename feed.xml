@@ -25,6 +25,14 @@
     <content type="html">Hraz 1.0.12 is in the Chrome and Firefox stores; &lt;a href="https://hrot.org/projects.html"&gt;Projects&lt;/a&gt; says so too.</content>
   </entry>
   <entry>
+    <title>Sousto's opening screen has a line under the logo, like Panev's: „Každé sousto se počítá. Bez stresu.“…</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-23T18:35/0</id>
+    <link href="https://hrot.org/changelog.html"/>
+    <updated>2026-12-23T18:35:00+01:00</updated>
+    <category term="fix"/>
+    <content type="html">Sousto's opening screen has a line under the logo, like Panev's: &lt;span lang="cs"&gt;„Každé sousto se počítá. Bez stresu.“&lt;/span&gt; (Every bite counts. No stress.), in the app's own free Figtree font.</content>
+  </entry>
+  <entry>
     <title>Up-to-date check: Projects shows Panev 1.10.0 even before the live version loads, the home page and the…</title>
     <id>tag:hrot.org,2026:changelog/2026-12-23T18:17/0</id>
     <link href="https://hrot.org/projects.html"/>
@@ -479,13 +487,5 @@
     <updated>2026-12-10T18:53:00+01:00</updated>
     <category term="fix"/>
     <content type="html">The Lab balloon no longer climbs half off the edge of the screen, where clicks could miss it. Every click now counts.</content>
-  </entry>
-  <entry>
-    <title>On the Lab page, the balloon in the night picture at the bottom keeps climbing as you click it, out of the…</title>
-    <id>tag:hrot.org,2026:changelog/2026-12-10T17:39/0</id>
-    <link href="https://hrot.org/changelog.html"/>
-    <updated>2026-12-10T17:39:00+01:00</updated>
-    <category term="new"/>
-    <content type="html">On the Lab page, the balloon in the night picture at the bottom keeps climbing as you click it, out of the picture and up the whole page. Just under the top, one click too many and it pops.</content>
   </entry>
 </feed>
