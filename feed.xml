@@ -5,9 +5,25 @@
   <id>https://hrot.org/</id>
   <link rel="alternate" type="text/html" href="https://hrot.org/changelog.html"/>
   <link rel="self" type="application/atom+xml" href="https://hrot.org/feed.xml"/>
-  <updated>2026-12-24T00:24:00+01:00</updated>
+  <updated>2026-12-24T00:27:00+01:00</updated>
   <author><name>Hrot</name><uri>https://hrot.org/</uri></author>
   <icon>https://hrot.org/assets/ui/hrot-star-192.png</icon>
+  <entry>
+    <title>Unruled 0.8.0 on Development and Projects: its new look with the stone title on a dark panel, new…</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-24T00:27/0</id>
+    <link href="https://hrot.org/web-development.html#unruled"/>
+    <updated>2026-12-24T00:27:00+01:00</updated>
+    <category term="new"/>
+    <content type="html">&lt;a href="https://hrot.org/web-development.html#unruled"&gt;Unruled&lt;/a&gt; 0.8.0 on Development and Projects: its new look with the stone title on a dark panel, new screenshots, and what's new in the game, from heads like a fox or a television to interventions and ready-made worlds.</content>
+  </entry>
+  <entry>
+    <title>Development: opening “More about” on an app, game or extension now shows all its screenshots, not just the…</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-24T00:27/1</id>
+    <link href="https://hrot.org/changelog.html"/>
+    <updated>2026-12-24T00:27:00+01:00</updated>
+    <category term="new"/>
+    <content type="html">Development: opening “More about” on an app, game or extension now shows all its screenshots, not just the first two. Approach is back at the top of the page.</content>
+  </entry>
   <entry>
     <title>Kujon 1.0 is out: exam prep from your own notes, with a study plan, flashcards, practice tests, picture…</title>
     <id>tag:hrot.org,2026:changelog/2026-12-24T00:24/0</id>
@@ -471,21 +487,5 @@
     <updated>2026-12-16T11:07:00+01:00</updated>
     <category term="new"/>
     <content type="html">A new &lt;a href="https://hrot.org/lab.html#landscapes"&gt;landscape&lt;/a&gt; to download: a desert at night, a van with a solar panel and a campfire under the stars. Still or animated, for X, Mastodon, Nostr and YouTube.</content>
-  </entry>
-  <entry>
-    <title>The two GitHub avatars are now simpler coding ones: the star's stem between a pair of angle brackets, &lt;|&gt;.…</title>
-    <id>tag:hrot.org,2026:changelog/2026-12-16T10:51/0</id>
-    <link href="https://hrot.org/changelog.html"/>
-    <updated>2026-12-16T10:51:00+01:00</updated>
-    <category term="fix"/>
-    <content type="html">The two GitHub avatars are now simpler coding ones: the star's stem between a pair of angle brackets, &amp;lt;|&amp;gt;. They fit a round crop and still read when they're tiny.</content>
-  </entry>
-  <entry>
-    <title>Two new avatars: the star with the eye on a GitHub-style contribution graph, dark and light.</title>
-    <id>tag:hrot.org,2026:changelog/2026-12-16T10:49/0</id>
-    <link href="https://hrot.org/lab.html#avatars"/>
-    <updated>2026-12-16T10:49:00+01:00</updated>
-    <category term="new"/>
-    <content type="html">Two new &lt;a href="https://hrot.org/lab.html#avatars"&gt;avatars&lt;/a&gt;: the star with the eye on a GitHub-style contribution graph, dark and light.</content>
   </entry>
 </feed>

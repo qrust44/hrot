@@ -52,11 +52,11 @@
       ]),
     ], "da"),
     T("Development", "development/", "web-development.html", "What I build and how: apps, a game, browser extensions and website designs. I design and test, AI writes the code.", [
+      T("Approach", "approach", "web-development.html#approach", "How I work: what it's for first, then the design, the code and a lot of testing."),
       T("Apps", "apps", "web-development.html#apps", "Sousto, a calorie tracker with meal ideas, Panev, recipes cooked step by step, and Kujon, exam prep from your notes. No account."),
       T("Games", "games", "web-development.html#games", "Unruled, a pixel settlement where nobody rules. In development."),
       T("Browser extensions", "extensions", "web-development.html#extensions", "Hraz, a dam against distracting sites, for Chrome and Firefox."),
       T("Website design", "websites", "web-development.html#websites", "Before / after redesigns."),
-      T("Approach", "approach", "web-development.html#approach", "How I work: what it's for first, then the design, the code and a lot of testing."),
     ], "web"),
     T("Bitcoin & Monero", "bitcoin-monero/", "bitcoin-monero.html", "Why Bitcoin and Monero, how to keep your own coins, and Czech tax rules.", [
       T("Why Bitcoin and Monero", "why-btc", "bitcoin-monero.html#why", "Money nobody can print or freeze, and money nobody can watch."),

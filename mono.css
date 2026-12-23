@@ -2198,5 +2198,8 @@ html body .chip.chip-prep { border-color: #ffd23f; color: #ffd23f; }
   html body .proj.ext .proj-info { order: 0; }
 }
 
-html body .proj-wm.proj-plate { height: 3.2rem; }
-html body .pj-name img.pj-plate { height: 34px; width: auto; }
+html body .proj-wm.proj-stone { height: 3.4rem; }
+html body .pj-name img.pj-stone { height: 38px; width: auto; }
+/* Opening "More about" shows the rest of the screenshots too, and the "+N more" tag goes away. */
+html body .proj:has(.proj-more[open]) .proj-shot.ps-more { display: block; }
+html body .proj:has(.proj-more[open]) .proj-shot[data-more]::after { display: none; }
