@@ -54,9 +54,10 @@
       ["approach", "web-development.html#approach", "What it's for first, then the design, the code and a lot of testing."],
       ["websites", "web-development.html#websites", "Website design: before / after redesigns.", [
         ["vytahy-kvadro", "web-development.html#websites", "Concept redesign of a Czech lift manufacturer's website (before / after). Not live yet."]]],
-      ["apps", "web-development.html#apps", "Phone apps.", [
+      ["apps", "web-development.html#apps", "Apps that open from the web.", [
         ["sousto", "https://sousto.hrot.org/", "A calorie tracker for your phone with meal ideas that fit how you eat. Free forever, no account, works offline."],
-        ["panev", "https://panev.hrot.org/", "Recipes and cooking for your phone: 306 recipes that fit how you eat, cooked step by step with timers. Free forever, no account, works offline."]]],
+        ["panev", "https://panev.hrot.org/", "Recipes and cooking for your phone: 523 recipes that fit how you eat, cooked step by step with timers. Free forever, no account, works offline."],
+        ["kujon", "https://kujon.hrot.org/", "Exam prep from your own notes: a plan up to the exam, flashcards, practice tests and the points you still need. In Czech, still in the works."]]],
       ["extensions", "web-development.html#extensions", "Browser extensions.", [
         ["hraz", "https://hraz.hrot.org/", "A dam against distraction: nudges, breathing, limits and blocks, plus a pixel dam that grows while you focus."]]]]],
     ["research-and-writing", "research.html", "Practical guides, books, and my bachelor's thesis on the way.", [

@@ -5,9 +5,17 @@
   <id>https://hrot.org/</id>
   <link rel="alternate" type="text/html" href="https://hrot.org/changelog.html"/>
   <link rel="self" type="application/atom+xml" href="https://hrot.org/feed.xml"/>
-  <updated>2026-12-23T19:49:00+01:00</updated>
+  <updated>2026-12-23T19:56:00+01:00</updated>
   <author><name>Hrot</name><uri>https://hrot.org/</uri></author>
   <icon>https://hrot.org/assets/ui/hrot-star-192.png</icon>
+  <entry>
+    <title>Development: Kujon, exam prep from your own notes, joins the apps. Each app and extension is now short:…</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-23T19:56/0</id>
+    <link href="https://hrot.org/changelog.html"/>
+    <updated>2026-12-23T19:56:00+01:00</updated>
+    <category term="new"/>
+    <content type="html">Development: Kujon, exam prep from your own notes, joins the apps. Each app and extension is now short: two screenshots, what it does in four points and the buttons, with the full details under “More about”.</content>
+  </entry>
   <entry>
     <title>Five more logos: a round stamp with a ribbon, one mark made of all three, three keyboard keys, a sprayed…</title>
     <id>tag:hrot.org,2026:changelog/2026-12-23T19:49/0</id>
@@ -479,13 +487,5 @@
     <updated>2026-12-15T23:03:00+01:00</updated>
     <category term="fix"/>
     <content type="html">The repository is now called &lt;a href="https://github.com/qrust44/hrot"&gt;qrust44/hrot&lt;/a&gt;, and every link points there. The old Sousto page at hrot.org/sousto is gone: Sousto lives only at &lt;a href="https://sousto.hrot.org/"&gt;sousto.hrot.org&lt;/a&gt;. The terminal's rm -rf answer no longer claims copies that don't exist yet.</content>
-  </entry>
-  <entry>
-    <title>Development: Hraz is on Firefox Add-ons too, so the Add to Firefox button works.</title>
-    <id>tag:hrot.org,2026:changelog/2026-12-15T10:02/0</id>
-    <link href="https://addons.mozilla.org/firefox/addon/hraz-stop-distractions/"/>
-    <updated>2026-12-15T10:02:00+01:00</updated>
-    <category term="new"/>
-    <content type="html">Development: Hraz is on &lt;a href="https://addons.mozilla.org/firefox/addon/hraz-stop-distractions/"&gt;Firefox Add-ons&lt;/a&gt; too, so the Add to Firefox button works.</content>
   </entry>
 </feed>

@@ -2174,3 +2174,26 @@ html body .col-p .avs, html body .col-p .bns { margin-bottom: 0; }
 }
 html body .col-t.col-tall img { width: 30px; height: 48px; object-position: top; }
 @media (max-width: 560px) { html body .col-t.col-tall img { width: 24px; height: 38px; } }
+
+/* Development: each app or extension fits about one screen. Two screenshots show (the rest open in the
+   lightbox with its arrows), a lead and four key points, the buttons, and the details fold under "More about". */
+html body .proj { align-items: start; }
+html body .proj.app { grid-template-columns: 250px minmax(0, 1fr); }
+html body .proj.ext { grid-template-columns: 300px minmax(0, 1fr); gap: 22px; }
+html body .proj.ext .proj-info { position: static; }
+html body .proj .proj-shot.ps-more { display: none; }
+html body .proj.ext .proj-shots { grid-template-columns: 1fr; gap: 8px; }
+html body .proj-shot[data-more]::after { content: attr(data-more); position: absolute; right: 6px; bottom: 6px; padding: 1px 7px; background: rgba(0, 0, 0, .78); border: 1px solid rgba(255, 255, 255, .5); color: #fff; font: .78rem var(--dm); pointer-events: none; }
+html body .proj-keys { margin: .2rem 0 .4rem; padding: 0; list-style: none; display: grid; gap: 4px; }
+html body .proj-keys li { position: relative; padding-left: 18px; font-size: .95rem; line-height: 1.45; }
+html body .proj-keys li::before { content: "▸"; position: absolute; left: 2px; top: 0; opacity: .7; }
+html body .proj-more > summary:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+html body .proj-more { margin-top: 14px; }
+html body .proj-more[open] > .proj-dl { margin-top: 12px; }
+html body .chip.chip-prep { border-color: #ffd23f; color: #ffd23f; }
+@media (max-width: 760px) {
+  html body .proj.app, html body .proj.ext { grid-template-columns: 1fr; gap: 14px; }
+  html body .proj.app .proj-shots { grid-template-columns: repeat(2, 96px); }
+  html body .proj.ext .proj-shots { grid-template-columns: 1fr 1fr; }
+  html body .proj.ext .proj-info { order: 0; }
+}
