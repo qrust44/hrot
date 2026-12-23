@@ -2144,3 +2144,7 @@ html body .egg-toast a.toast-go:hover, html body .egg-toast a.toast-go:focus-vis
 html body .reach .sig-u { font-family: var(--dm); overflow-wrap: anywhere; }
 html body .reach .sig-copy { margin-left: 6px; vertical-align: 2px; }
 html body .reach .sig-pref { display: inline-block; margin-left: 6px; padding: 0 7px; border: 1px solid currentColor; font: 11px/1.7 var(--dm); text-transform: uppercase; letter-spacing: .06em; color: rgb(95, 224, 138); vertical-align: 2px; }
+html body .reach .sig-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 18px; margin-top: 12px; }
+html body .reach .sig-qr { display: block; line-height: 0; background: #fff; padding: 6px; }
+html body .reach .sig-qr img { width: 120px; height: 120px; image-rendering: pixelated; }
+html body .reach .sig-go { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; max-width: 30ch; }
