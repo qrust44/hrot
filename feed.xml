@@ -25,6 +25,14 @@
     <content type="html">The Hraz demo no longer opens over &lt;a href="https://hrot.org/web-development.html"&gt;Development&lt;/a&gt;: the button takes you to the demo on &lt;a href="https://hraz.hrot.org/demo/"&gt;hraz.hrot.org&lt;/a&gt;, where Hraz has its own home.</content>
   </entry>
   <entry>
+    <title>Sousto on a computer is tidy again: the front page was all centred, with oversized labels, because a style…</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-23T18:41/0</id>
+    <link href="https://sousto.hrot.org/"/>
+    <updated>2026-12-23T18:41:00+01:00</updated>
+    <category term="fix"/>
+    <content type="html">&lt;a href="https://sousto.hrot.org/"&gt;Sousto&lt;/a&gt; on a computer is tidy again: the front page was all centred, with oversized labels, because a style meant for the drink buttons leaked onto the whole page.</content>
+  </entry>
+  <entry>
     <title>Hraz 1.0.12 is in the Chrome and Firefox stores; Projects says so too.</title>
     <id>tag:hrot.org,2026:changelog/2026-12-23T18:37/0</id>
     <link href="https://hrot.org/projects.html"/>
@@ -479,13 +487,5 @@
     <updated>2026-12-10T19:14:00+01:00</updated>
     <category term="new"/>
     <content type="html">The Lab balloon now goes out with a completely unnecessary bang: a white-out, shock rings and a mushroom cloud that fills the whole screen.</content>
-  </entry>
-  <entry>
-    <title>The Lab balloon no longer just pops at the top. It blows up: a flash, a fireball, sparks, a shaking screen…</title>
-    <id>tag:hrot.org,2026:changelog/2026-12-10T19:08/0</id>
-    <link href="https://hrot.org/changelog.html"/>
-    <updated>2026-12-10T19:08:00+01:00</updated>
-    <category term="new"/>
-    <content type="html">The Lab balloon no longer just pops at the top. It blows up: a flash, a fireball, sparks, a shaking screen and a big BOOM.</content>
   </entry>
 </feed>
