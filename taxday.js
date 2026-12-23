@@ -1,10 +1,14 @@
 /* Tax freedom day: the share of what your work costs that goes to the state, as a date.
-   Czech rules for employees in 2026. Everything is counted here in the browser; nothing is saved or sent. */
+   Czech rules for employees in 2026 and 2027. Everything is counted here in the browser; nothing is saved or sent. */
 (function () {
   const root = document.getElementById("td"); if (!root) return;
-  // 2026 numbers, each from the law or the official announcement linked under Sources on the page
-  const Y = 2026, AVG = 48967, MINW = 22400;                  // average wage and minimum wage for 2026, Kč a month
-  const R = {
+  // the numbers that change every year: the average wage (nařízení vlády) and the minimum wage (sdělení MPSV), Kč a month.
+  // Everything else below is the same in both years (checked in the law as it reads from 1 January 2027).
+  const YEARS = { 2026: { avg: 48967, minw: 22400 }, 2027: { avg: 51663, minw: 24900 } };
+  const now = new Date().getFullYear();
+  let Y = YEARS[now] ? now : now > 2027 ? 2027 : 2026, AVG, MINW, R;
+  const setYear = y => { Y = y; AVG = YEARS[y].avg; MINW = YEARS[y].minw; R = rules(); };
+  const rules = () => ({
     erSoc: 0.248, eeSoc: 0.071,                                // Act 589/1992 § 7
     hi: 0.135, erHiPart: 2 / 3,                                // Act 592/1992 § 2, Act 48/1997 § 9
     t1: 0.15, t2: 0.23, t2From: 36 * AVG,                      // Act 586/1992 § 16
@@ -13,7 +17,8 @@
     socCap: 48 * AVG,                                          // Act 589/1992 § 15a
     vat: 0.21, vatLow: 0.12,                                   // Act 235/2004 § 47
     fuel: { petrol: 12.84, diesel: 9.95 },                     // Act 353/2003 § 48, Kč a litre
-  };
+  });
+  setYear(Y);
   const $ = id => document.getElementById(id);
   const out = $("td-out");
   let fuelKind = "petrol";
@@ -87,13 +92,17 @@
 
   root.addEventListener("input", render);
   root.addEventListener("change", render);
-  root.querySelector(".seg").addEventListener("click", e => {
+  root.querySelector(".seg[data-fuelseg]").addEventListener("click", e => {
     const b = e.target.closest("button[data-fuel]"); if (!b) return;
     fuelKind = b.dataset.fuel;
-    root.querySelectorAll(".seg button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    root.querySelectorAll("[data-fuel]").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
     render(e);
   });
+  const yseg = root.querySelector(".seg[data-yearseg]");
+  const paintYear = () => { yseg.querySelectorAll("[data-y]").forEach(x => x.setAttribute("aria-pressed", String(+x.dataset.y === Y))); document.querySelectorAll("[data-td-year]").forEach(x => x.textContent = Y); };
+  yseg.addEventListener("click", e => { const b = e.target.closest("button[data-y]"); if (!b) return; setYear(+b.dataset.y); paintYear(); render(e); });
+  paintYear();
   // the numbers on the page come from here, so they can't drift apart
   render();
-  window.qrTaxDay = calc;   // for the check script
+  window.qrTaxDay = (y, ...a) => { const was = Y; setYear(y); const r = calc(...a); setYear(was); return r; };   // for the check script
 })();

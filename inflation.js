@@ -155,11 +155,14 @@
   // zákon 155/1995 Sb.: § 15 (3) how much of the pay below the first reduction limit counts, § 34 (1) the percentage per year
   const share1 = y => y <= 2025 ? 1 : y >= 2035 ? 0.9 : 1 - (y - 2025) / 100;
   const perYear = y => y <= 2025 ? 0.015 : y >= 2035 ? 0.0145 : 0.015 - (y - 2025) * 0.00005;
-  const AVG = 48967;                      // average wage for 2026, as in the tax freedom day tool
-  function statePension(gross, years, year) {
-    const r1 = Math.ceil(0.44 * AVG), r2 = Math.ceil(4 * AVG);            // § 15 (4): the reduction limits
+  // the numbers of each year straight from the government regulation: average wage, reduction limits (§ 15 (4)),
+  // basic amount (§ 33 (1): 10 % of the average wage, rounded up to tens). NV 365/2025 Sb. for 2026, NV 177/2026 Sb. for 2027.
+  const PY = { 2026: { avg: 48967, r1: 21546, r2: 195868, basic: 4900 }, 2027: { avg: 51663, r1: 22732, r2: 206652, basic: 5170 } };
+  const thisYear = new Date().getFullYear();
+  let penY = PY[thisYear] ? thisYear : thisYear > 2027 ? 2027 : 2026;
+  function statePension(gross, years, year, y = penY) {
+    const { r1, r2, basic } = PY[y];
     const base = Math.min(gross, r1) * share1(year) + Math.max(0, Math.min(gross, r2) - r1) * 0.26;
-    const basic = Math.ceil(0.10 * AVG);                                  // § 33 (1): 10 % of the average wage
     const pct = Math.max(basic, base * Math.floor(years) * perYear(year)); // § 33 (2): at least the basic part
     return { basic, pct, total: basic + pct, base };
   }
@@ -186,7 +189,7 @@
       <div class="inf-res">
         <p class="inf-k">Každý měsíc za tebe ty a zaměstnavatel zaplatíte na důchody</p>
         <b class="inf-big">${kc(gross * 0.28)}</b>
-        <p class="inf-sub">28 % z hrubé mzdy, ${n} ${let_(n)}. To je <b>${kc(flat)}</b> v dnešních penězích.</p>
+        <p class="inf-sub">28 % z hrubé mzdy, ${n} ${let_(n)}. To je <b>${kc(flat)}</b> v dnešních penězích (čísla pro rok ${penY}).</p>
       </div>
       <dl class="inf-sum">
         <div><dt>Státní důchod, zhruba</dt><dd>${kc(sp.total)} měsíčně</dd></div>
@@ -209,7 +212,13 @@
       <p class="muted">Všechno v dnešních penězích. Naspořená částka je rozložená rovnoměrně na ${live} ${let_(live)} a od ${ret} let už jen drží krok s cenami. Když budeš žít déle, dojde; státní důchod ne. Když zemřeš dřív, zbytek dostane rodina; státní důchod ne.</p>`;
     if (e && window.qrAch) qrAch.unlock("inflation");
   }
-  if (pen) { pen.addEventListener("input", renderPen); pen.addEventListener("change", renderPen); renderPen(); }
+  if (pen) {
+    const seg = pen.querySelector("[data-yearseg]");
+    const paint = () => { seg.querySelectorAll("[data-y]").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.y === penY))); };
+    seg.addEventListener("click", e => { const b = e.target.closest("[data-y]"); if (!b) return; penY = +b.dataset.y; paint(); renderPen(e); });
+    paint();
+    pen.addEventListener("input", renderPen); pen.addEventListener("change", renderPen); renderPen();
+  }
 
   // what monthly subscriptions add up to, and the same money in the S&P 500 (after inflation, 0.2 % fee)
   const sub = $("sub");
