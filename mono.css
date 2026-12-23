@@ -2080,3 +2080,6 @@ html body .ph-story { margin: 6px 0 10px !important; padding-left: 10px; border-
 html body .pwt-in input { width: 100%; min-height: 48px; padding: 10px 14px; font: 1.1rem var(--code, var(--dm)); }
 html body .pwt .pw-chk { margin: 10px 0 4px; display: inline-flex; gap: 8px; align-items: center; }
 html body .pwt-why { margin: 8px 0 0; padding-left: 18px; color: #cfcfcf; }
+/* small source lines under a claim */
+html body .content p.src { margin: -6px 0 14px !important; font: 12px/1.5 var(--dm); color: #8a8a8a; }
+html body .content p.src a { color: #a8a8a8; }

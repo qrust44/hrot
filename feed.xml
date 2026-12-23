@@ -5,9 +5,17 @@
   <id>https://hrot.org/</id>
   <link rel="alternate" type="text/html" href="https://hrot.org/changelog.html"/>
   <link rel="self" type="application/atom+xml" href="https://hrot.org/feed.xml"/>
-  <updated>2026-12-23T05:19:00+01:00</updated>
+  <updated>2026-12-23T05:22:00+01:00</updated>
   <author><name>Hrot</name><uri>https://hrot.org/</uri></author>
   <icon>https://hrot.org/assets/ui/hrot-star-192.png</icon>
+  <entry>
+    <title>Small source lines under claims that didn't have one yet: the 21 million limit, how Monero hides payments,…</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-23T05:22/0</id>
+    <link href="https://hrot.org/changelog.html"/>
+    <updated>2026-12-23T05:22:00+01:00</updated>
+    <category term="fix"/>
+    <content type="html">Small source lines under claims that didn't have one yet: the 21 million limit, how Monero hides payments, exchanges dropping Monero, Trezor's open firmware, the CoMaps fork, the Syncthing apps, the time-test planner and the word list behind the password generator. Two dates I couldn't confirm are gone instead.</content>
+  </entry>
   <entry>
     <title>Test your own password: type one you use and see roughly how fast it falls, with the reasons (dictionary…</title>
     <id>tag:hrot.org,2026:changelog/2026-12-23T05:19/0</id>
@@ -479,13 +487,5 @@
     <updated>2026-12-08T23:21:00+01:00</updated>
     <category term="new"/>
     <content type="html">My stack: phone screenshots for Ente Auth, CoMaps and LocalSend, with emails, my position and the device number covered.</content>
-  </entry>
-  <entry>
-    <title>Web Development is now just Development, because it's not only websites anymore. New section: Browser…</title>
-    <id>tag:hrot.org,2026:changelog/2026-12-08T23:15/0</id>
-    <link href="https://hrot.org/hraz/"/>
-    <updated>2026-12-08T23:15:00+01:00</updated>
-    <category term="new"/>
-    <content type="html">Web Development is now just Development, because it's not only websites anymore. New section: Browser extensions, starting with &lt;a href="https://hrot.org/hraz/"&gt;Hraz&lt;/a&gt;, a dam against distracting sites. The share preview says Development too.</content>
   </entry>
 </feed>

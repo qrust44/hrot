@@ -62,10 +62,12 @@
       <h2 id="why">Why Bitcoin and Monero</h2>
       <h3 class="btc-h" id="btc">Bitcoin</h3>
       <p>A bank account is a promise: the bank owes you money and lets you use it, until it doesn't. Bitcoin is different. Whoever has the keys has the coins, and there's no one to call, no one who can say no, and no one who can quietly make more of it. There will only ever be 21 million, and you can hold them yourself, without a bank.</p>
+      <p class="src">Sources: <a href="https://bitcoin.org/bitcoin.pdf" rel="noopener">the Bitcoin paper</a> · <a href="https://github.com/bitcoin/bitcoin/blob/master/src/consensus/amount.h" rel="noopener">the 21 million limit in Bitcoin Core</a></p>
       <p>The ledger is public, though. Every payment stays visible to anyone, forever. With bitcoin, privacy takes effort.</p>
       <p class="halving btc-now" data-halving aria-live="off"></p>
       <h3 class="btc-h" id="xmr">Monero</h3>
       <p>Monero is private by default. Nobody outside a payment can see who sent it, who got it or how much. Because of that, every coin is equal to every other one, which is what money should be like. It's what cash used to be, only online.</p>
+      <p class="src">Sources: <a href="https://www.getmonero.org/get-started/what-is-monero/" rel="noopener">Monero: about</a></p>
       <p class="pull">That's why both: Bitcoin for saving, Monero for paying in private.</p>
       <p>The rest of my digital life is in <a href="digital-autonomy.html">Digital Autonomy</a>.</p>
 
@@ -76,7 +78,7 @@
       <h3 class="btc-h" id="btc-keys">Your own keys, step by step</h3>
       <ol class="btc-steps">
         <li><b>Buy on an exchange, then withdraw</b> to your own wallet. In Czechia, for example on <a href="https://coinmate.io/" rel="noopener">Coinmate</a>, or through <a href="https://invity.io/" rel="noopener">Invity</a>, which compares offers from several exchanges. Don't leave the coins there: exchanges get hacked, go bankrupt and freeze accounts.</li>
-        <li><b>Use a hardware wallet</b>, bought straight from the maker, never second-hand. The private keys never leave the device, so even a computer full of malware can't take them. I recommend a <a href="digital-autonomy.html#t-trezor">Trezor</a> over a Ledger: Trezor's firmware is open source, so anyone can check what the device does with your keys. Ledger's isn't, and in 2023 Ledger itself showed (with <a href="https://www.ledger.com/blog/ledger-recover-a-message-from-pascal-gauthier-chairman-ceo-at-ledger" rel="noopener">Ledger Recover</a>) that its devices can be updated to send your keys out.</li>
+        <li><b>Use a hardware wallet</b>, bought straight from the maker, never second-hand. The private keys never leave the device, so even a computer full of malware can't take them. I recommend a <a href="digital-autonomy.html#t-trezor">Trezor</a> over a Ledger: Trezor's <a href="https://github.com/trezor/trezor-firmware" rel="noopener">firmware is open source</a>, so anyone can check what the device does with your keys. Ledger's isn't, and in 2023 Ledger itself showed (with <a href="https://www.ledger.com/blog/ledger-recover-a-message-from-pascal-gauthier-chairman-ceo-at-ledger" rel="noopener">Ledger Recover</a>) that its devices can be updated to send your keys out.</li>
         <li><b>Write down the recovery words</b>, the seed (12 or 24 words), on paper, or stamp them into metal. Never digitally: no photo, no cloud, no password manager. Anyone with these words has your coins.</li>
         <li><b>Add a passphrase if you want</b>, a “25th word”. It turns your words into a different, hidden wallet, so whoever finds the words alone finds nothing. But if you forget the passphrase, the coins are gone. Nobody can reset it.</li>
         <li><b>Test the recovery</b> before you put anything significant on it. Wipe the device, restore it from your words (and passphrase), and check you get the same addresses.</li>
@@ -97,6 +99,7 @@
         <div><dt>Who sends</dt><dd>Your payment is mixed with decoys (ring signatures), so an outsider can't tell which of them really paid.</dd></div>
         <div><dt>How much</dt><dd>Amounts are encrypted (RingCT). The network checks that nobody made money out of thin air without ever seeing the numbers.</dd></div>
       </dl>
+      <p class="src">Sources: <a href="https://www.getmonero.org/resources/moneropedia/stealthaddress.html" rel="noopener">stealth addresses</a> · <a href="https://www.getmonero.org/resources/moneropedia/ringsignatures.html" rel="noopener">ring signatures</a> · <a href="https://www.getmonero.org/resources/moneropedia/ringCT.html" rel="noopener">RingCT</a></p>
       <ol class="btc-steps">
         <li><b>Pick a wallet.</b> I recommend <a href="digital-autonomy.html#t-feather">Feather</a> on the computer and <a href="digital-autonomy.html#t-cake">Cake Wallet</a> on the phone, which does bitcoin too. <a href="digital-autonomy.html#t-monero-one">Monero One</a> is a good one for the iPhone. Same rule as with bitcoin: write the recovery words on paper.</li>
         <li><b>Get some.</b> The easy way is to swap a little bitcoin inside <a href="digital-autonomy.html#t-cake">Cake Wallet</a>. You can also buy it person to person, for example through <a href="digital-autonomy.html#t-vexl">Vexl</a>.</li>
@@ -104,7 +107,9 @@
         <li><b>Later, if you want:</b> run your own node, or connect through <a href="digital-autonomy.html#t-tor">Tor</a>, so not even the node you use sees your IP.</li>
       </ol>
       <p>Every Monero wallet also has a view key. Whoever has it can see the payments coming in, but can never spend anything. It's for an accountant, or for watching a donation address from a second device.</p>
+      <p class="src">Sources: <a href="https://www.getmonero.org/resources/moneropedia/viewkey.html" rel="noopener">view key</a></p>
       <p class="muted">The flip side of privacy: some exchanges dropped Monero, because they can't see what's going on.</p>
+      <p class="src">Sources: <a href="https://www.binance.com/en/support/articles/f73b083ba6834771b07dbe5319917ae5" rel="noopener">Binance delisting Monero, 2024</a></p>
 
       <h3 class="btc-h" id="btc-lightning">Lightning</h3>
       <p>On-chain transactions are for saving: safe, final, and sometimes slow and expensive. For everyday amounts there's Lightning: payments that settle in a second and cost almost nothing.</p>
