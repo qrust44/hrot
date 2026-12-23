@@ -5,9 +5,17 @@
   <id>https://hrot.org/</id>
   <link rel="alternate" type="text/html" href="https://hrot.org/changelog.html"/>
   <link rel="self" type="application/atom+xml" href="https://hrot.org/feed.xml"/>
-  <updated>2026-12-24T00:27:00+01:00</updated>
+  <updated>2026-12-24T00:37:00+01:00</updated>
   <author><name>Hrot</name><uri>https://hrot.org/</uri></author>
   <icon>https://hrot.org/assets/ui/hrot-star-192.png</icon>
+  <entry>
+    <title>Kujon 1.1 speaks English: the whole app is in English and Czech, with a switch in its settings, and it…</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-24T00:37/0</id>
+    <link href="https://kujon.hrot.org/"/>
+    <updated>2026-12-24T00:37:00+01:00</updated>
+    <category term="new"/>
+    <content type="html">&lt;a href="https://kujon.hrot.org/"&gt;Kujon&lt;/a&gt; 1.1 speaks English: the whole app is in English and Czech, with a switch in its settings, and it reads English notes and course outlines too.</content>
+  </entry>
   <entry>
     <title>Unruled 0.8.0 on Development and Projects: its new look with the stone title on a dark panel, new…</title>
     <id>tag:hrot.org,2026:changelog/2026-12-24T00:27/0</id>
@@ -479,13 +487,5 @@
     <updated>2026-12-16T11:09:00+01:00</updated>
     <category term="fix"/>
     <content type="html">The desert landscape: the van no longer sits in a purple box of sky, and the moon catches its roof.</content>
-  </entry>
-  <entry>
-    <title>A new landscape to download: a desert at night, a van with a solar panel and a campfire under the stars.…</title>
-    <id>tag:hrot.org,2026:changelog/2026-12-16T11:07/0</id>
-    <link href="https://hrot.org/lab.html#landscapes"/>
-    <updated>2026-12-16T11:07:00+01:00</updated>
-    <category term="new"/>
-    <content type="html">A new &lt;a href="https://hrot.org/lab.html#landscapes"&gt;landscape&lt;/a&gt; to download: a desert at night, a van with a solar panel and a campfire under the stars. Still or animated, for X, Mastodon, Nostr and YouTube.</content>
   </entry>
 </feed>
