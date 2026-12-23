@@ -1,5 +1,6 @@
-# Checks the site on every push: links, files, sitemap, feed, version line, Bitcoin address.
-# Once a week it also tries every outside link and lists the dead ones in the run summary (that part never fails).
+# Checks the site on every push: links, files, sitemap, feed, version line, Bitcoin address,
+# and every page in a real browser (script errors, missing files, sideways scrolling, accessibility).
+# Once a week it also tries every outside link; a link that is still dead a few minutes later turns the run red.
 name: Check the site
 on:
   push:
@@ -10,15 +11,37 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: check-${{ github.ref }}-${{ github.event_name }}
+  cancel-in-progress: true
 jobs:
   check:
+    if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
       - name: Links and files
-        if: github.event_name != 'schedule'
         run: python3 tools/check/check.py
+
+  browser:
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Install Chromium and axe-core
+        run: |
+          npm install --no-save --no-package-lock playwright@1 axe-core@4
+          npx playwright install --with-deps chromium
+      - name: Every page in a browser
+        run: node tools/check/browser.js
+
+  outside-links:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
       - name: Outside links
-        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
-        run: python3 tools/check/check.py --external | tee -a "$GITHUB_STEP_SUMMARY"
-        continue-on-error: true
+        run: python3 tools/check/check.py --external | tee -a "$GITHUB_STEP_SUMMARY"; exit "${PIPESTATUS[0]}"

@@ -10,7 +10,7 @@ What it checks:
   - feed.xml and the month headings match the changelog (tools/feed/make.py was run)
   - SITE_VER in symbol.js is the date of the newest changelog entry
   - the only Bitcoin address anywhere is the one in CLAUDE.md
-With --external it also tries every outside link (slow; only reported, never fails)."""
+With --external it also tries every outside link (slow). Links that fail twice, a few minutes apart, make it fail."""
 import glob, html, os, re, subprocess, sys, urllib.parse, urllib.request, urllib.error
 from concurrent.futures import ThreadPoolExecutor
 
@@ -111,7 +111,7 @@ for t in tracked:
     for a in set(re.findall(r"\b(bc1[ac-hj-np-z02-9]{25,87})\b", s)):
         if a != allowed: bad(f"{t}: a Bitcoin address other than the one in CLAUDE.md")
 
-# outside links (only with --external, never fails)
+# outside links (only with --external): a link is dead only if it fails again after a pause, so a site that hiccups once is not reported
 if "--external" in sys.argv:
     def probe(u):
         u2 = "https:" + u if u.startswith("//") else u
@@ -128,8 +128,13 @@ if "--external" in sys.argv:
         return None
     with ThreadPoolExecutor(12) as ex:
         dead = [r for r in ex.map(probe, sorted(external)) if r]
+    if dead:
+        import time; time.sleep(int(os.environ.get("RECHECK_AFTER", "180")))
+        with ThreadPoolExecutor(12) as ex:
+            dead = [r for r in ex.map(probe, [d.rsplit(" ", 1)[1] for d in dead]) if r]
     print(f"Outside links: {len(external)} checked, {len(dead)} look dead")
     for d in dead: print("  ", d)
+    for d in dead: problems.append("dead outside link: " + d)
 
 if problems:
     print(f"{len(problems)} problem(s):")
