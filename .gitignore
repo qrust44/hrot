@@ -6,3 +6,6 @@ tools/fialova/blocks.json
 tools/manual/jak-jednat-s-policii-bily.docx
 tools/fialova/fialova-vlada-bily.docx
 __pycache__/
+
+# test screenshots that land in the root by mistake
+/*.png

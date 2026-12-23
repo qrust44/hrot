@@ -1,0 +1,39 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face { font-family: R35; src: url("../../fonts/redaction-35-latin-400-normal.woff2"); }
+@font-face { font-family: R35; src: url("../../fonts/redaction-35-latin-ext-400-normal.woff2"); unicode-range: U+0100-024F, U+1E00-1EFF; }
+@font-face { font-family: R10; src: url("../../fonts/redaction-10-latin-400-normal.woff2"); }
+@font-face { font-family: R10; src: url("../../fonts/redaction-10-latin-ext-400-normal.woff2"); unicode-range: U+0100-024F, U+1E00-1EFF; }
+@font-face { font-family: DM; src: url("../../fonts/departure-mono-400.woff2"); }
+html,body{margin:0;width:1200px;height:630px;background:#000;overflow:hidden;color:#fff}
+.desk{position:absolute;left:0;right:0;bottom:0;height:200px;background:url(../../assets/px/desk.png) center bottom/1200px auto no-repeat;image-rendering:pixelated;opacity:.55}
+.desk::before{content:"";position:absolute;inset:0;background:linear-gradient(#000 0%,rgba(0,0,0,.35) 45%,rgba(0,0,0,.1) 100%)}
+.top{position:absolute;left:66px;right:66px;top:52px;display:flex;align-items:center;gap:22px;font:24px DM;color:#cfcfcf}
+.brand{font:44px/1 R35;color:#fff}.brand i{color:var(--c);font-style:normal}
+.sec{display:flex;align-items:center;gap:12px}.sec::before{content:"";width:16px;height:16px;background:var(--c)}
+.t{position:absolute;left:64px;right:66px;top:140px;font:var(--ts,96px)/1.02 R35;color:#fff;text-shadow:5px 5px 0 #000}
+.l{position:absolute;left:66px;right:80px;font:32px/1.38 R10;color:#e9e6df;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.u{position:absolute;right:66px;top:60px;font:22px DM;color:#9a9a9a}.u b{color:var(--c);font-weight:400}
+.bar{position:absolute;left:66px;top:118px;width:120px;height:8px;background:repeating-linear-gradient(90deg,var(--c) 0 8px,transparent 8px 12px)}
+</style></head><body>
+<div class="desk"></div>
+<div class="top"><span class="brand">Hrot<i>.</i></span><span class="sec" id="sec"></span></div>
+<div class="bar"></div>
+<div class="t" id="t"></div>
+<div class="l" id="l"></div>
+<div class="u" id="u"></div>
+<script>
+// filled in by make-pages.js: ?t=title&d=description&s=section&c=r,g,b&u=page.html
+const q = new URLSearchParams(location.search);
+document.body.style.setProperty("--c", "rgb(" + q.get("c") + ")");
+document.getElementById("sec").textContent = q.get("s");
+const t = document.getElementById("t"); t.textContent = q.get("t");
+document.getElementById("l").textContent = q.get("d");
+document.getElementById("u").innerHTML = "hrot.org/<b></b>"; document.querySelector("#u b").textContent = q.get("u") === "index.html" ? "" : q.get("u");
+document.fonts.ready.then(() => {
+  // shrink long titles until they fit two lines, then put the description under them
+  let s = 96; while (t.offsetHeight > 2.1 * s * 1.02 && s > 56) { s -= 4; t.style.setProperty("--ts", s + "px"); }
+  const l = document.getElementById("l"); l.style.top = (140 + t.offsetHeight + 26) + "px";
+  document.body.dataset.ready = "1";
+});
+</script>
+</body></html>

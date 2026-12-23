@@ -2,7 +2,7 @@
    so the site opens without internet too. Everything tries the network first, so you see the newest
    version when you're online; the copy is only used when you're not.
    Nothing here talks to any other server. Clear this site's data in your browser to remove the copy. */
-const V = "hrot-465cad6d";
+const V = "hrot-00cb2848";
 const CORE = [
   "./",
   "404.html",
@@ -101,6 +101,16 @@ const CORE = [
   "inheritance.js",
   "seed-dice.html",
   "seeddice.js",
+  "tax-day.html",
+  "taxday.js",
+  "halving.html",
+  "invite.html",
+  "invite.js",
+  "halving.js",
+  "inflation.html",
+  "inflation.js",
+  "cipher.html",
+  "cipher.js",
   "vendor/bip39-english.txt",
   "planner.html",
   "planner.js",
@@ -136,6 +146,9 @@ const CORE = [
   "sites.html",
   "manifest.webmanifest",
   "mirrors.html",
+  "projects.html",
+  "projects.js",
+  "demo-embed.js",
   "mono.css",
   "music.html",
   "music.js",

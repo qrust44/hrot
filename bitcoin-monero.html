@@ -8,6 +8,7 @@
   <!-- share preview -->
   <link rel="canonical" href="https://hrot.org/bitcoin-monero.html">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/atom+xml" title="Hrot: what's new" href="feed.xml">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="assets/ui/hrot-star-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="assets/ui/hrot-star-192.png">
@@ -16,10 +17,10 @@
   <meta property="og:title" content="Bitcoin &amp; Monero — Hrot">
   <meta property="og:description" content="Why Bitcoin and Monero, how to keep your own coins, and the Czech tax rules for selling them.">
   <meta property="og:url" content="https://hrot.org/bitcoin-monero.html">
-  <meta property="og:image" content="https://hrot.org/og.jpg?v=20261208b">
+  <meta property="og:image" content="https://hrot.org/og/bitcoin-monero.jpg?v=mxzmo760">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Hi, I'm Hrot. I don't trust. I verify.">
+  <meta property="og:image:alt" content="Bitcoin & Monero, on Hrot's site">
   <meta name="twitter:card" content="summary_large_image">
   <!-- /share preview -->
   <meta name="theme-color" content="#0b0b0b">
@@ -61,10 +62,12 @@
       <h2 id="why">Why Bitcoin and Monero</h2>
       <h3 class="btc-h" id="btc">Bitcoin</h3>
       <p>A bank account is a promise: the bank owes you money and lets you use it, until it doesn't. Bitcoin is different. Whoever has the keys has the coins, and there's no one to call, no one who can say no, and no one who can quietly make more of it. There will only ever be 21 million, and you can hold them yourself, without a bank.</p>
+      <p class="src">Sources: <a href="https://bitcoin.org/bitcoin.pdf" rel="noopener">the Bitcoin paper</a> · <a href="https://github.com/bitcoin/bitcoin/blob/master/src/consensus/amount.h" rel="noopener">the 21 million limit in Bitcoin Core</a></p>
       <p>The ledger is public, though. Every payment stays visible to anyone, forever. With bitcoin, privacy takes effort.</p>
       <p class="halving btc-now" data-halving aria-live="off"></p>
       <h3 class="btc-h" id="xmr">Monero</h3>
       <p>Monero is private by default. Nobody outside a payment can see who sent it, who got it or how much. Because of that, every coin is equal to every other one, which is what money should be like. It's what cash used to be, only online.</p>
+      <p class="src">Sources: <a href="https://www.getmonero.org/get-started/what-is-monero/" rel="noopener">Monero: about</a></p>
       <p class="pull">That's why both: Bitcoin for saving, Monero for paying in private.</p>
       <p>The rest of my digital life is in <a href="digital-autonomy.html">Digital Autonomy</a>.</p>
 
@@ -75,7 +78,7 @@
       <h3 class="btc-h" id="btc-keys">Your own keys, step by step</h3>
       <ol class="btc-steps">
         <li><b>Buy on an exchange, then withdraw</b> to your own wallet. In Czechia, for example on <a href="https://coinmate.io/" rel="noopener">Coinmate</a>, or through <a href="https://invity.io/" rel="noopener">Invity</a>, which compares offers from several exchanges. Don't leave the coins there: exchanges get hacked, go bankrupt and freeze accounts.</li>
-        <li><b>Use a hardware wallet</b>, bought straight from the maker, never second-hand. The private keys never leave the device, so even a computer full of malware can't take them. I recommend a <a href="digital-autonomy.html#t-trezor">Trezor</a> over a Ledger: Trezor's firmware is open source, so anyone can check what the device does with your keys. Ledger's isn't, and in 2023 Ledger itself showed (with <a href="https://www.ledger.com/blog/ledger-recover-a-message-from-pascal-gauthier-chairman-ceo-at-ledger" rel="noopener">Ledger Recover</a>) that its devices can be updated to send your keys out.</li>
+        <li><b>Use a hardware wallet</b>, bought straight from the maker, never second-hand. The private keys never leave the device, so even a computer full of malware can't take them. I recommend a <a href="digital-autonomy.html#t-trezor">Trezor</a> over a Ledger: Trezor's <a href="https://github.com/trezor/trezor-firmware" rel="noopener">firmware is open source</a>, so anyone can check what the device does with your keys. Ledger's isn't, and in 2023 Ledger itself showed (with <a href="https://www.ledger.com/blog/ledger-recover-a-message-from-pascal-gauthier-chairman-ceo-at-ledger" rel="noopener">Ledger Recover</a>) that its devices can be updated to send your keys out.</li>
         <li><b>Write down the recovery words</b>, the seed (12 or 24 words), on paper, or stamp them into metal. Never digitally: no photo, no cloud, no password manager. Anyone with these words has your coins.</li>
         <li><b>Add a passphrase if you want</b>, a “25th word”. It turns your words into a different, hidden wallet, so whoever finds the words alone finds nothing. But if you forget the passphrase, the coins are gone. Nobody can reset it.</li>
         <li><b>Test the recovery</b> before you put anything significant on it. Wipe the device, restore it from your words (and passphrase), and check you get the same addresses.</li>
@@ -96,6 +99,7 @@
         <div><dt>Who sends</dt><dd>Your payment is mixed with decoys (ring signatures), so an outsider can't tell which of them really paid.</dd></div>
         <div><dt>How much</dt><dd>Amounts are encrypted (RingCT). The network checks that nobody made money out of thin air without ever seeing the numbers.</dd></div>
       </dl>
+      <p class="src">Sources: <a href="https://www.getmonero.org/resources/moneropedia/stealthaddress.html" rel="noopener">stealth addresses</a> · <a href="https://www.getmonero.org/resources/moneropedia/ringsignatures.html" rel="noopener">ring signatures</a> · <a href="https://www.getmonero.org/resources/moneropedia/ringCT.html" rel="noopener">RingCT</a></p>
       <ol class="btc-steps">
         <li><b>Pick a wallet.</b> I recommend <a href="digital-autonomy.html#t-feather">Feather</a> on the computer and <a href="digital-autonomy.html#t-cake">Cake Wallet</a> on the phone, which does bitcoin too. <a href="digital-autonomy.html#t-monero-one">Monero One</a> is a good one for the iPhone. Same rule as with bitcoin: write the recovery words on paper.</li>
         <li><b>Get some.</b> The easy way is to swap a little bitcoin inside <a href="digital-autonomy.html#t-cake">Cake Wallet</a>. You can also buy it person to person, for example through <a href="digital-autonomy.html#t-vexl">Vexl</a>.</li>
@@ -103,7 +107,9 @@
         <li><b>Later, if you want:</b> run your own node, or connect through <a href="digital-autonomy.html#t-tor">Tor</a>, so not even the node you use sees your IP.</li>
       </ol>
       <p>Every Monero wallet also has a view key. Whoever has it can see the payments coming in, but can never spend anything. It's for an accountant, or for watching a donation address from a second device.</p>
+      <p class="src">Sources: <a href="https://www.getmonero.org/resources/moneropedia/viewkey.html" rel="noopener">view key</a></p>
       <p class="muted">The flip side of privacy: some exchanges dropped Monero, because they can't see what's going on.</p>
+      <p class="src">Sources: <a href="https://www.binance.com/en/support/articles/f73b083ba6834771b07dbe5319917ae5" rel="noopener">Binance delisting Monero, 2024</a></p>
 
       <h3 class="btc-h" id="btc-lightning">Lightning</h3>
       <p>On-chain transactions are for saving: safe, final, and sometimes slow and expensive. For everyday amounts there's Lightning: payments that settle in a second and cost almost nothing.</p>
@@ -160,7 +166,7 @@
       <p class="muted">Sources (in Czech): <a href="https://divly.com/cs/guides/zdaneni-kryptomen-v-cesku" rel="noopener">Divly</a> · <a href="https://www.epravo.cz/top/clanky/danove-povinnosti-fyzickych-osob-pri-obchodovani-s-kryptomenami-119274.html" rel="noopener">epravo.cz</a> · <a href="https://advokatnidenik.cz/2026/04/28/kryptomeny-se-letos-poprve-dani-skoro-stejne-jako-akcie-na-co-si-dat-pozor/" rel="noopener">Advokátní deník</a> · <a href="https://www.banky.cz/clanky/jak-se-dani-bitcoin-vse-dulezite-v-otazkach-a-odpovedich/" rel="noopener">Banky.cz</a> · <a href="https://www.zakonyprolidi.cz/cs/1992-586#p4" rel="noopener">§ 4 of the income tax act</a> · <a href="https://financnisprava.gov.cz/cs/dane/dane/dan-z-prijmu/fyzicke-osoby/ostatni" rel="noopener">Finanční správa</a></p>
 
       <h2 id="tools">Tools</h2>
-      <p class="muted">For your own coins. They run in your browser, so nothing you type in gets sent anywhere.</p>
+      <p class="muted">For your own coins, and for the korunas around them. They run in your browser, so nothing you type in gets sent anywhere.</p>
       <h3 id="planner">Time-test planner</h3>
       <p>The planner is for the Czech time test. The first version is out.</p>
       <ul class="lc-list">
@@ -178,6 +184,18 @@
       <p>How recovery words come from plain dice rolls, step by step, so you can see that a seed is just a random number. For learning, not for a real wallet.</p>
       <p class="tool-go"><a class="tool-btn" href="seed-dice.html">Seed from dice</a></p>
 
+      <h3 id="taxday">Tax freedom day</h3>
+      <p>Type in your gross pay and see the day you stop working for the state: income tax, insurance on both sides of your payslip and the VAT in what you buy, from the 2026 Czech rules.</p>
+      <p class="tool-go"><a class="tool-btn" href="tax-day.html">Tax freedom day</a></p>
+
+      <h3 id="halving">Halving calculator</h3>
+      <p>How far the next halving is, how many new coins a block brings and how much of the 21 million is already mined. Straight from the rules.</p>
+      <p class="tool-go"><a class="tool-btn" href="halving.html">Halving calculator</a></p>
+
+      <h3 id="inflation">What inflation did to your korunas</h3>
+      <p>Pick an amount and a year and see how much of it is left in what it buys, from the official Czech inflation figures since 2000. With a savings account to compare.</p>
+      <p class="tool-go"><a class="tool-btn" href="inflation.html">Inflation</a></p>
+
       <p class="muted">Want to support this site? My addresses are on the <a href="contact.html#support">contact page</a>.</p>
     </div>
   </div>
@@ -186,7 +204,7 @@
 <footer class="site-footer">
   <div class="wrap">
     <span class="foot-me"><img class="foot-av" src="assets/px/me.png" width="48" height="48" alt=""><span>Built by <span data-nick>Hrot</span> and Claude · No rights reserved</span></span>
-    <nav class="foot-nav" aria-label="This site"><a href="site.html">This site</a><a href="colophon.html">How it's made</a><a href="changelog.html">Changelog</a><a href="mirrors.html">Mirrors</a><a href="glossary.html">Glossary</a></nav>
+    <nav class="foot-nav" aria-label="This site"><a href="site.html">This site</a><a href="colophon.html">How it's made</a><a href="projects.html">Projects</a><a href="changelog.html">Changelog</a><a href="mirrors.html">Mirrors</a><a href="glossary.html">Glossary</a></nav>
     <p class="colophon"><span class="kbd-hint">Press <kbd>?</kbd> for shortcuts.</span></p>
   </div>
 </footer>

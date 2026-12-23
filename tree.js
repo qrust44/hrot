@@ -72,6 +72,9 @@
         T("Time-test planner", "planner", "planner.html", "Which of your coins are tax-free, and when."),
         T("A letter for my heirs", "inheritance", "inheritance.html", "So your family can get to your coins if something happens to you."),
         T("Seed from dice", "seed-dice", "seed-dice.html", "How recovery words come from dice rolls. For learning."),
+        T("Tax freedom day", "tax-day", "tax-day.html", "The day you stop working for the state, from your own pay."),
+        T("Halving calculator", "halving", "halving.html", "How far the next halving is, from the rules."),
+        T("Inflation", "inflation", "inflation.html", "What inflation did to your korunas since 2000."),
       ]),
     ], "btc"),
     T("Research & Writing", "research/", "research.html", "Practical guides, books, and my bachelor's thesis on the way.", [
@@ -96,6 +99,7 @@
       T("Toys", "toys/", "lab.html#toys", "Little things that are just fun.", [
         T("Music", "music", "music.html", "Make your own 8-bit beat, or let the radio play."),
         T("Game of Life", "life", "life.html", "Four rules, nobody in charge, and order shows up on its own."),
+        T("Daily cipher", "cipher", "cipher.html", "One short message a day, hidden with an old cipher."),
         X(T("Achievements", "achievements", "achievements.html", "Little things to find on this site. Some are secret.")),
         X(T("Terminal", "terminal", "#", "Walk the site like a file system. Type help to start."), { act: "terminal" }),
       ]),
@@ -105,7 +109,7 @@
         T("Banners", "banners", "lab.html#banners", "31 headers for X, Nostr and YouTube."),
         T("Logos", "logos", "lab.html#logos", "Peace, love, anarchy, on black or see-through."),
       ]),
-      T("Sites I use", "sites", "lab.html#sites", "Other people's sites I keep going back to: Jellykit, cobalt and Cheat Sheets."),
+      T("Sites I use", "sites", "lab.html#sites", "Other people's sites I keep going back to: Jellykit, cobalt, Cheat Sheets and Excalidraw."),
     ], "lab"),
     T("Contact", "contact/", "contact.html", "How to reach me, check it's me, or send a tip.", [
       T("Email & profiles", "email", "contact.html#email", "Email, X, Mastodon and Nostr."),
@@ -116,6 +120,7 @@
     ], "con"),
     T("This site", "this-site/", "site.html", "How the site is built, what changed, and how to keep a copy.", [
       X(T("How it's built", "how-its-built", "colophon.html", "What this site is made of, and what it doesn't do.")),
+      X(T("Projects", "projects", "projects.html", "Everything I make, with its version, its state and its code.")),
       X(T("Changelog", "changelog", "changelog.html", "What changed, newest first.")),
       X(T("Mirrors", "mirrors", "mirrors.html", "Where this site lives, and how to keep a copy in case it goes down.")),
       T("Glossary", "glossary", "glossary.html", "The words used on this site, one line each."),
@@ -173,7 +178,7 @@
     "terminal": "terminal command line shell cli game",
     "avatar-maker": "avatar profile picture pfp cat make create pixel draw editor",
     "banner-maker": "banner header twitter x youtube nostr make create cover",
-    "wallpaper": "wallpaper background phone desktop lock screen 4k",
+    "wallpaper": "wallpaper background phone iphone desktop lock screen 4k desert",
     "achievements": "achievements badges trophies secrets game unlock",
     "badge-maker": "badge button 88x31 web retro link make",
     "ascii": "ascii art text picture image convert",

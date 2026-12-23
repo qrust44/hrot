@@ -3,14 +3,14 @@
   const $ = s => document.querySelector(s);
   const cv = $("#bn-cv"); if (!cv) return;
 
-  const SIZES = { x: [1500, 500], yt: [2560, 1440], phone: [1440, 3200], desk: [3840, 2160] };
-  const NAMES = { x: "banner-x-nostr-1500x500", yt: "banner-youtube-2560x1440", phone: "wallpaper-phone-1440x3200", desk: "wallpaper-desktop-3840x2160" };
+  const SIZES = { x: [1500, 500], yt: [2560, 1440], phone: [1440, 3200], iphone: [1170, 2532], desk: [3840, 2160] };
+  const NAMES = { x: "banner-x-nostr-1500x500", yt: "banner-youtube-2560x1440", phone: "wallpaper-phone-1440x3200", iphone: "wallpaper-iphone-1170x2532", desk: "wallpaper-desktop-3840x2160" };
   const WALL = cv.dataset.mode === "wallpaper", KEY = WALL ? "qr:wallpaper" : "qr:banner";
   const S = { fmt: WALL ? "phone" : "x", bg: "aurora", c1: "#5b1fa6", c2: "#0f6b5a", c3: "#0b0b10", layout: "trio", text: "Peace, love, anarchy.", tc: "#f1efe8",
     sym: { peace: true, heart: true, anarchy: true }, size: 100, box: false, safe: true, seed: 44, grain: 5, mark: "trio", own: false, tint: true };
   try { Object.assign(S, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) {}
   if (!Array.isArray(S.els)) S.els = [];
-  if (!SIZES[S.fmt] || (WALL !== ['phone', 'desk'].includes(S.fmt))) S.fmt = WALL ? "phone" : "x";
+  if (!SIZES[S.fmt] || (WALL !== ['phone', 'iphone', 'desk'].includes(S.fmt))) S.fmt = WALL ? "phone" : "x";
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ ...S, els: S.els.filter(e => e.t !== "img") })); } catch (e) {} };
   let bgImg = null, sel = -1;   // your own background picture lives only in memory, it is never stored
 
@@ -40,9 +40,10 @@
     const cg = c.getContext("2d"); cg.drawImage(marks, sx, 0, w, h, 0, 0, w, h); cg.globalCompositeOperation = "source-in"; cg.fillStyle = col; cg.fillRect(0, 0, w, h);
     g.imageSmoothingEnabled = false; g.drawImage(c, Math.round(x), Math.round(y), w * u, h * u);
   }
-  const lockY = (fmt, H) => Math.round(H * (fmt === "phone" ? LOCK_Y : .5));
+  const lockY = (fmt, H) => Math.round(H * (fmt === "phone" || fmt === "iphone" ? LOCK_Y : .5));
   function lock(g, fmt, W, H) {
     const cy = lockY(fmt, H), base = Math.min(W, H * .45);
+    if (S.mark === "none") return;
     if (S.mark === "star") { const u = Math.max(1, Math.round(base * 7 / 1440)); mark(g, "star", W / 2 - Math.floor(79 * u / 2), cy - Math.floor(118 * u / 2), u, S.tc); return; }
     const u = Math.max(1, Math.round(base * 11 / 1440)), ox = Math.round(W / 2 - 46 * u), y = cy - Math.floor(27 * u / 2);
     ["peace", "heart", "anarchy"].filter(k => S.sym[k]).forEach(k => mark(g, k, ox + MK[k][3] * u, y, u, S.own ? OWN[k] : S.tc));
@@ -93,11 +94,121 @@
     // the six stripes of the pride flag (its own colours, whatever the colour pickers say)
     pride: (w, h, set) => { const P = [[228, 3, 3], [255, 140, 0], [255, 237, 0], [0, 128, 38], [0, 77, 255], [117, 7, 135]];
       for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) set(x, y, P[Math.min(5, Math.floor(y * 6 / h))]); },
+    desert: (w, h, set) => desert(w, h, set),
   };
+  /* the desert at night: the Lab's landscape (tools/landscapes/desert.py) as a background, laid out for any size.
+     Its own colours, whatever the colour pickers say, and always the same scene (Reshuffle leaves it be). Tall pictures get more sky and a dark foreground under the dock. */
+  let asleep = false;   // the desert on a lock screen: the camp asleep, lights out, the fire down to embers
+  function desert(W, H, set) {
+    const R = rng(319), tall = H > W * 1.2, k = Math.max(1, Math.min(H / 125, W / 195)), SH = 125 * k, Wd = Math.max(W, 375 * k);
+    const BY = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5], dith = (x, y, v) => v * 16 > BY[(y & 3) * 4 + (x & 3)];
+    const mix = (a, b, t) => [0, 1, 2].map(i => Math.round(a[i] + (b[i] - a[i]) * t)), rd = Math.round;
+    const SKY = [[6, 6, 16], [14, 12, 34], [30, 22, 58], [58, 36, 78], [96, 54, 90]];
+    const DF = [52, 38, 66], DM = [34, 24, 44], DN = [18, 13, 24], RIM = [150, 120, 150], MOON = [250, 240, 215], WARM = [255, 196, 90];
+    const FIRE = [[255, 250, 220], [255, 214, 90], [250, 140, 40], [210, 70, 30]], STAR = [[255, 255, 255], [200, 205, 230], [120, 120, 160]];
+    const px = new Array(W * H), land = new Uint8Array(W * H), at = (x, y) => y * W + x, ok = (x, y) => x >= 0 && y >= 0 && x < W && y < H;
+    const hz = tall ? H * .7 : H * .66;
+    for (let y = 0; y < H; y++) { const f = Math.min(SKY.length - 1.001, Math.pow(y / (hz * 1.09), 1.2) * (SKY.length - 1)), i = Math.floor(f);
+      for (let x = 0; x < W; x++) px[at(x, y)] = dith(x, y, f - i) ? SKY[i + 1] : SKY[i]; }
+    // the Milky Way, from low left to high right
+    const by0 = tall ? hz * .95 : H * .78, drop = tall ? H * .45 : H * .5, bw = tall ? SH * .24 : H * .16;
+    const band = (x, y) => Math.exp(-(((y - (by0 - x / W * drop)) / bw) ** 2));
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      const b = band(x, y) * (.9 + .25 * Math.sin(x * .05 + y * .09) * Math.sin(x * .013));
+      if (b > .05 && dith(x, y, b * .42)) px[at(x, y)] = mix(px[at(x, y)], [120, 110, 170], .55); }
+    const prof = (base, parts) => { const ph = parts.map(() => R() * 6.28); const o = []; for (let x = 0; x < W; x++) o.push(rd(base + parts.reduce((s, [a, f], i) => s + a * SH * Math.sin(x / Wd * f * 6.28 + ph[i]), 0))); return o; };
+    const far = prof(hz, [[.05, 1.3], [.025, 3.1], [.01, 7]]), mid = prof(hz + .1 * SH, [[.045, 1.7], [.02, 4.3]]), near = prof(hz + .22 * SH, [[.03, 1.1], [.015, 3.7]]);
+    const front = tall ? prof(hz + .22 * SH + (H - hz - .22 * SH) * .45, [[.03, .9], [.01, 2.9]]) : null;
+    // the moon and the stars, before the land covers the bottom of the sky
+    const mx = rd(W * (tall ? .76 : .8)), my = rd(H * (tall ? .34 : .22)), mr = Math.max(5, rd(7 * k));
+    const star = (x, y, p, big) => { const v = .5 + .5 * Math.sin(p); if (v < .18) return; px[at(x, y)] = STAR[v > .75 ? 0 : v > .45 ? 1 : 2];
+      if (big && v > .7) [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(([dx, dy]) => { if (ok(x + dx, y + dy)) px[at(x + dx, y + dy)] = STAR[2]; }); };
+    for (let i = 0, n = Math.floor(W * H / 55); i < n; i++) { const x = Math.floor(R() * W), y = Math.floor(R() * H), p = R() * 6.28, big = R() < .12;
+      if (y < far[x] - 3 && Math.hypot(x - mx, y - my) > mr * 2) star(x, y, p, big); }
+    for (let i = 0, n = Math.floor(W * H / 30); i < n; i++) { const x = Math.floor(R() * W), y = Math.floor(R() * hz), p = R() * 6.28;
+      if (band(x, y) > .45 && y < far[x] - 3 && Math.hypot(x - mx, y - my) > mr * 2) star(x, y, p, false); }
+    for (let y = -mr - 3; y <= mr + 3; y++) for (let x = -mr - 3; x <= mr + 3; x++) {
+      const d = Math.hypot(x, y), cut = Math.hypot(x + mr * .45, y - mr * .2), X = mx + x, Y = my + y; if (!ok(X, Y)) continue;
+      if (d <= mr && cut > mr * .82) px[at(X, Y)] = MOON; else if (d <= mr + 3 && d > mr && dith(X, Y, .35 * (mr + 3 - d) / 3)) px[at(X, Y)] = mix(px[at(X, Y)], MOON, .35); }
+    // the land
+    const put = (x, y, c) => { x = rd(x); y = rd(y); if (ok(x, y)) { px[at(x, y)] = c; land[at(x, y)] = 1; } };
+    const rect = (x, y, w, h, c) => { for (let yy = rd(y); yy < rd(y + h); yy++) for (let xx = rd(x); xx < rd(x + w); xx++) put(xx, yy, c); };
+    for (let x = 0; x < W; x++) {
+      for (let y = Math.max(0, far[x]); y < H; y++) put(x, y, y === far[x] ? RIM : dith(x, y, (y - far[x]) / (SH * .12)) ? mix(DF, DM, .5) : DF);
+      for (let y = Math.max(0, mid[x]); y < H; y++) put(x, y, y === mid[x] ? mix(RIM, DM, .5) : dith(x, y, (y - mid[x]) / (SH * .2)) ? DN : DM);
+      for (let y = Math.max(0, near[x]); y < H; y++) put(x, y, DN);
+      if (front) for (let y = Math.max(0, front[x]); y < H; y++) put(x, y, y === front[x] ? mix(DN, RIM, .2) : dith(x, y, Math.min(.8, (y - front[x]) / (SH * .3))) ? [11, 8, 15] : DN);
+    }
+    // cacti on the middle dunes
+    const C = DN, ck = k * 1.6, u = v => Math.max(1, rd(v * ck)), EDGE = mix(DN, RIM, .3);
+    const saguaro = (cx, base, h, arms) => { const tw = u(3); rect(cx, base - u(h), tw, u(h), C);
+      rect(cx + u(1) - Math.floor((u(1) - 1) / 2), base - u(h) - u(1), Math.max(1, tw - 2 * u(1) + 1), u(1), C);
+      arms.forEach(([side, a, up]) => { const ay = base - u(h * a), aw = u(3), ax = side < 0 ? cx - aw : cx + tw;
+        rect(ax, ay - u(2), aw, u(2), C); rect(side < 0 ? ax : ax + aw - u(2), ay - u(2) - u(up), u(2), u(up), C); }); };
+    const barrel = (cx, base) => { const cy = base - u(4), rw = 3.4 * ck, rh = 3.9 * ck, b = new Set(), K = (x, y) => x + "," + y;
+      for (let dy = -u(3.9) - 1; dy <= u(3.9) + 1; dy++) for (let dx = -u(3.4) - 1; dx <= u(3.4) + 1; dx++) if ((dx / rw) ** 2 + (dy / rh) ** 2 <= 1) b.add(K(cx + dx, cy + dy));
+      b.forEach(s => { const [x, y] = s.split(",").map(Number); put(x, y, [34, 50, 54]); });
+      [-u(2.2), -u(.8), u(.7), u(2.1)].forEach(rx => { for (let y = base - u(8); y < base; y++) if (b.has(K(cx + rx, y))) put(cx + rx, y, [50, 74, 74]); });
+      b.forEach(s => { const [x, y] = s.split(",").map(Number); if (!b.has(K(x + 1, y)) || (!b.has(K(x + 1, y - 1)) && x > cx)) put(x, y, [96, 124, 120]); });
+      [[0, -8.4], [-2.1, -7.4], [2.1, -7.6]].forEach(([fx, fy]) => { const x0 = cx + rd(fx * ck), y0 = base + rd(fy * ck), r = Math.max(1.2, ck * .95);
+        for (let dy = -rd(r) - 1; dy <= rd(r) + 1; dy++) for (let dx = -rd(r) - 1; dx <= rd(r) + 1; dx++) { const d = Math.hypot(dx, dy * 1.15);
+          if (d <= r + .3) put(x0 + dx, y0 + dy, d > r * .45 ? [255, 92, 168] : [255, 226, 120]); else if (d <= r + 1.1 && dy > 0) put(x0 + dx, y0 + dy, [196, 52, 120]); } }); };
+    const ocotillo = (cx, base) => [[-.55, 15], [-.3, 19], [-.1, 21], [.12, 18], [.35, 20], [.6, 14]].forEach(([a, h]) => {
+      for (let t = 0; t < u(h); t++) { const f = t / u(h), x = cx + rd(Math.sin(a) * t * (.55 + .4 * f) + Math.sin(f * 6 + a * 9) * ck * .6);
+        put(x, base - t, C); if (t % u(3) === 0 && f > .15) put(x + (a > 0 ? 1 : -1), base - t, C); } });
+    const plants = tall ? [[.05, "s", 20, [[-1, .45, 5], [1, .62, 4]]], [.16, "b"], [.76, "o"], [.92, "s", 22, [[-1, .6, 4], [1, .4, 6]]]]
+      : [[.07, "s", 20, [[-1, .45, 5], [1, .62, 4]]], [.2, "b"], [.58, "s", 16, [[1, .5, 5]]], [.67, "o"], [.79, "s", 13, []], [.92, "s", 22, [[-1, .6, 4], [1, .4, 6]]]];
+    plants.forEach(([f, t, h, arms]) => { const cx = rd(W * f), base = mid[Math.min(W - 1, cx)] + u(1); t === "s" ? saguaro(cx, base, h, arms) : t === "b" ? barrel(cx, base) : ocotillo(cx, base); });
+    // the van: a 46 x 20 sprite scaled up whole
+    const sc = Math.max(1, rd(k)), VW = 46, VH = 20, spr = new Map(), sp = (x, y, c) => spr.set(x + "," + y, c);
+    const sr = (x, y, w, h, c) => { for (let yy = y; yy < y + h; yy++) for (let xx = x; xx < x + w; xx++) sp(xx, yy, c); };
+    const BODY = [132, 120, 138], SHADE = [104, 94, 112], LOW = [86, 54, 74], DARK = [26, 20, 30], GLASS = [70, 92, 134], GLINT = [150, 172, 214], DOOR = [255, 214, 130], LIT = [156, 142, 166];
+    sr(1, 3, 35, 13, BODY); sr(36, 6, 7, 10, BODY); for (let y = 3; y < 6; y++) sr(36, y, 1 + (y - 3) * 2, 1, BODY);
+    sr(1, 12, 42, 4, LOW); sr(1, 10, 42, 1, [204, 132, 84]); sr(1, 11, 42, 1, [156, 92, 66]);
+    for (let y = 4; y < 10; y++) for (let x = 37; x < 42; x++) if (x - 36 <= (y - 3) * 2 + 1) sp(x, y, x - y === 33 || x - y === 34 ? GLINT : GLASS);
+    sr(2, 2, 34, 1, LIT); for (let y = 2; y < 6; y++) { sp(36 + (y - 2) * 2, y, LIT); sp(37 + (y - 2) * 2, y, LIT); }
+    sr(1, 3, 1, 9, [146, 134, 154]); sr(5, 0, 16, 1, [44, 44, 66]); sr(5, 1, 16, 1, [70, 100, 170]);
+    for (let x = 6; x < 21; x += 2) sp(x, 1, [110, 145, 210]); sp(6, 2, [44, 44, 66]); sp(19, 2, [44, 44, 66]);
+    sr(3, 4, 10, 6, SHADE); sr(4, 5, 8, 4, asleep ? [38, 34, 56] : WARM); sr(4, 5, 1, 4, asleep ? [92, 58, 62] : [196, 112, 70]); sr(11, 5, 1, 4, asleep ? [92, 58, 62] : [196, 112, 70]);
+    if (asleep) { sr(17, 4, 6, 11, SHADE); sr(18, 5, 4, 3, [44, 40, 64]); sr(18, 8, 4, 2, BODY); sr(18, 10, 4, 1, [204, 132, 84]); sr(18, 11, 4, 1, [156, 92, 66]); sr(18, 12, 4, 2, LOW); sp(21, 9, [60, 52, 62]); }   // the door shut, its window dark
+    else { sr(17, 4, 6, 11, [64, 46, 54]); sr(18, 5, 4, 9, DOOR); sr(18, 13, 4, 1, [230, 170, 100]); }
+    sr(16, 15, 8, 1, [60, 52, 62]);
+    [13, 14, 15].forEach(y => sp(43, y, [62, 60, 70])); sp(42, 11, asleep ? [150, 144, 150] : [240, 230, 190]); sp(42, 12, asleep ? [150, 144, 150] : [240, 230, 190]);
+    sr(0, 2, 1, 14, [70, 64, 80]); for (let y = 4; y < 15; y += 3) sp(1, y, [70, 64, 80]); sr(2, 16, 41, 1, DARK);
+    [8, 34].forEach(wx => { for (let dy = -4; dy <= 0; dy++) for (let dx = -4; dx <= 4; dx++) if (dx * dx + dy * dy <= 16) sp(wx + dx, 16 + dy, DARK);
+      for (let dy = -3; dy <= 3; dy++) for (let dx = -3; dx <= 3; dx++) { const d = dx * dx + dy * dy; if (d <= 10) sp(wx + dx, 16 + dy, d > 2 ? [14, 11, 18] : [120, 116, 128]); } });
+    const vx = tall ? rd(W * .4) - Math.floor(VW * sc / 2) : rd(W * .3) - Math.floor(VW * sc / 2) + rd(15 * k), vy = near[Math.min(W - 1, Math.max(0, vx + Math.floor(VW * sc / 2)))] + sc;
+    spr.forEach((c, s) => { const [x, y] = s.split(",").map(Number);
+      if (!asleep && (c === WARM || c === DOOR)) c = dith(x, y, .85) ? c : mix(c, [150, 90, 60], .35);
+      for (let yy = 0; yy < sc; yy++) for (let xx = 0; xx < sc; xx++) put(vx + x * sc + xx, vy - (VH - y) * sc + yy, c); });
+    // light from the open door, the campfire and its glow
+    const dx0 = vx + 20 * sc, dy0 = vy;
+    if (!asleep) for (let y = dy0 - sc; y < Math.min(H, dy0 + rd(6 * k)); y++) for (let x = dx0 - rd(12 * k); x < dx0 + rd(12 * k); x++) {
+      const d = Math.hypot((x - dx0) / (11 * k), (y - dy0 + sc) / (5 * k)); if (d < 1 && ok(x, y) && land[at(x, y)] && dith(x, y, .5 * (1 - d))) px[at(x, y)] = mix(px[at(x, y)], [220, 160, 90], .4); }
+    const fx = vx + VW * sc + rd(20 * k), fy = near[Math.min(W - 1, fx)];
+    rect(fx - rd(4 * k), fy - rd(k), rd(9 * k), Math.max(1, rd(1.5 * k)), [70, 44, 30]); rect(fx - rd(3 * k), fy - rd(2 * k), rd(7 * k), Math.max(1, rd(k)), [90, 56, 36]);
+    const gr = 18 * k * (asleep ? .32 : .75);
+    for (let y = rd(fy - gr); y < rd(fy + gr); y++) for (let x = rd(fx - gr * 1.6); x < rd(fx + gr * 1.6); x++) if (ok(x, y) && land[at(x, y)]) {
+      const d = Math.hypot((x - fx) / 1.6, (y - fy) * 1.4) / gr; if (d < 1 && dith(x, y, (1 - d) * .7)) px[at(x, y)] = mix(px[at(x, y)], [200, 110, 50], .45); }
+    if (asleep) {                                                  // embers glowing in the ash and a thin curl of smoke
+      for (let x = -rd(3 * k); x <= rd(3 * k); x++) { const X = fx + x, Y = fy - rd(2 * k) - (Math.abs(x) < k ? 1 : 0); if (ok(X, Y) && (x + 99) % 3 !== 1) put(X, Y, x % 2 ? [210, 70, 30] : [250, 140, 40]); }
+      for (let y = 0; y < rd(38 * k); y++) { const X = fx + rd(Math.sin(y / (6 * k)) * 2.5 * k + y * .12), Y = fy - rd(3 * k) - y;
+        for (let w = 0; w < Math.max(1, rd(k * (1 - y / (38 * k)) * 1.5)); w++) if (ok(X + w, Y) && dith(X + w, Y, .95 * (1 - y / (38 * k)))) px[at(X + w, Y)] = mix(px[at(X + w, Y)], [160, 150, 180], .6); }
+      for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) set(x, y, px[at(x, y)]);
+      return;
+    }
+    const fh = (7 + 1.5 * Math.sin(2)) * k;
+    for (let y = 0; y < rd(fh); y++) { const w = 3.2 * k * Math.pow(1 - y / fh, .8) * (1 + .25 * Math.sin(y));
+      for (let x = -rd(w); x <= rd(w); x++) { const X = fx + x + rd(Math.sin(y * .4) * y * .12), Y = fy - rd(2 * k) - y;
+        if (ok(X, Y)) px[at(X, Y)] = FIRE[Math.min(3, Math.floor((Math.abs(x) / Math.max(1, w) * .6 + y / fh * .7) * 3.2))]; } }
+    for (let i = 0; i < 14; i++) { const life = R(), p = R() * 6.28; R(); const X = rd(fx + Math.sin(p + life * 5) * 4 * k * life), Y = rd(fy - 6 * k - life * 34 * k);
+      if (life < .8 && ok(X, Y)) px[at(X, Y)] = FIRE[life < .4 ? 1 : 2]; }
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) set(x, y, px[at(x, y)]);
+  }
   const PRESET = {
     aurora: ["#7b4dff", "#13c49a", "#07080d"], plasma: ["#a03cff", "#1d8f6a", "#0b0b14"], stars: ["#ffd23f", "#1a2a66", "#04050a"], sunset: ["#ffb347", "#c2368f", "#140a2a"],
     waves: ["#3cd7ff", "#2a3f6b", "#070b14"], topo: ["#3dff6e", "#13552a", "#03100a"], onebit: ["#e8e8e8", "#777777", "#0a0a0a"], gradient: ["#3b1468", "#120a24", "#0b0b10"],
-    solid: ["#ffd23f", "#111213", "#111213"], grid: ["#ffd23f", "#2a2416", "#0e0c08"], blueprint: ["#2a5ca8", "#1c4a92", "#123a7a"], pride: ["#e40303", "#004dff", "#0c0b10"],
+    solid: ["#ffd23f", "#111213", "#111213"], grid: ["#ffd23f", "#2a2416", "#0e0c08"], blueprint: ["#2a5ca8", "#1c4a92", "#123a7a"], pride: ["#e40303", "#004dff", "#0c0b10"], desert: ["#ffc45a", "#3a2a52", "#06060f"],
   };
 
   /* ---------- drawing ---------- */
@@ -147,7 +258,7 @@
   /* free layout: your own texts, symbols and pictures, placed anywhere. Positions are kept relative
      to a box (the whole banner for X, the always-visible strip for YouTube), so both sizes match. */
   // the area where text and symbols go: YouTube's always-visible strip, the middle of a phone screen (below the clock), the centre of a desktop
-  const boxOf = fmt => { const [W, H] = SIZES[fmt]; return fmt === "yt" ? [(W - 1546) / 2, (H - 423) / 2, 1546, 423] : fmt === "phone" ? [W * .06, H * .4, W * .88, H * .24] : fmt === "desk" ? [W * .2, H * .3, W * .6, H * .4] : [W * .05, H * .1, W * .9, H * .8]; };
+  const boxOf = fmt => { const [W, H] = SIZES[fmt]; return fmt === "yt" ? [(W - 1546) / 2, (H - 423) / 2, 1546, 423] : fmt === "phone" || fmt === "iphone" ? [W * .06, H * .4, W * .88, H * .24] : fmt === "desk" ? [W * .2, H * .3, W * .6, H * .4] : [W * .05, H * .1, W * .9, H * .8]; };
   const CAT = new Image(); CAT.src = "assets/cat/head.png";
   function free(g, fmt, mark) {
     const [bx, by, bw, bh] = boxOf(fmt);
@@ -171,7 +282,7 @@
     });
   }
   function paint(g, fmt, mark) {
-    const [W, H] = SIZES[fmt]; g.clearRect(0, 0, W, H); background(g, W, H);
+    const [W, H] = SIZES[fmt]; g.clearRect(0, 0, W, H); asleep = S.layout === "lock"; background(g, W, H); asleep = false;
     if (S.layout === "free") free(g, fmt, mark);
     else if (S.layout === "lock") lock(g, fmt, W, H);
     else { const [bx, by, bw, bh] = boxOf(fmt); content(g, bx + bw / 2, by + bh / 2, bw, bh); }
@@ -199,6 +310,7 @@
     if (k === "bg" && PRESET[S.bg]) [S.c1, S.c2, S.c3] = PRESET[S.bg];
     if (k === "bg" && S.bg === "blueprint") { S.grain = 4; S.tc = "#e8f0ff"; }
     if (k === "bg" && S.bg === "pride") S.tc = "#0c0b10";
+    if (k === "bg" && S.bg === "desert") { S.grain = 4; S.tc = "#ffd88a"; }
     if (k === "layout" && S.layout === "free") toFree();
     sync(); draw();
   }));
@@ -272,11 +384,14 @@
   }
   const save2 = (c, name) => c.toBlob(b => { const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); });
   function dl(fmt) {
-    if (fmt === "pair") { const [W, H] = SIZES.phone; save2(render("phone", "lock"), `hrot-wallpaper-lock-${W}x${H}.png`); setTimeout(() => save2(render("phone", "home"), `hrot-wallpaper-home-${W}x${H}.png`), 400); return; }
+    if (fmt === "pair") { const f = S.fmt === "iphone" ? "iphone" : "phone", [W, H] = SIZES[f]; save2(render(f, "lock"), `hrot-wallpaper-lock-${W}x${H}.png`); setTimeout(() => save2(render(f, "home"), `hrot-wallpaper-home-${W}x${H}.png`), 400); return; }
     save2(render(fmt), `hrot-${NAMES[fmt]}.png`);
   }
   // for tools/wallpapers/premade.js, which makes the ready-made pairs with this same code
   window.qrWall = { set: o => { Object.assign(S, o); sync(); draw(); }, png: (fmt, only) => render(fmt, only).toDataURL("image/png"), ready: () => marks.complete && !!SYM.peace };
+  // "Make this one": a ready-made picture's settings, straight into the maker
+  document.querySelectorAll("[data-wp]").forEach(b => b.addEventListener("click", () => { Object.assign(S, JSON.parse(b.dataset.wp)); sel = -1; sync(); draw(); save();
+    const m = document.getElementById("make"); if (m) m.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }));
   document.querySelectorAll("[data-dl]").forEach(b => b.addEventListener("click", () => dl(b.dataset.dl)));
   sync();
   (document.fonts ? document.fonts.load('500 40px "Pixelify Sans Variable"').catch(() => {}) : Promise.resolve()).then(draw);

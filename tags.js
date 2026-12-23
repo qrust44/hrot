@@ -14,7 +14,7 @@
   SETS.forEach(set => { const v = q.get(set[2]); if (v) setTimeout(() => pick(set, v, true), 120); });
   // a guide's tag sits in its summary: clicking it filters instead of opening the guide
   document.querySelectorAll("details[data-topic] .gtag").forEach(t => {
-    t.setAttribute("role", "button"); t.tabIndex = 0; t.title = "Show every guide on this topic";
+    t.title = "Show every guide on this topic";   // the filter buttons above do the same by keyboard; a focusable thing inside <summary> confuses screen readers
     const go = e => { e.preventDefault(); e.stopPropagation(); pick(SETS[0], t.closest("details").dataset.topic, true); };
     t.addEventListener("click", go);
     t.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") go(e); });

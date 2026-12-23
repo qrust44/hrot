@@ -627,7 +627,9 @@ function backdrop() {
     const ms = nav && nav.loadEventEnd > 0 ? nav.loadEventEnd - nav.startTime : performance.now();
     const size = e => e.encodedBodySize || e.transferSize || 0;
     const bytes = (nav ? size(nav) : 0) + res.reduce((a, e) => a + size(e), 0);
-    const away = res.filter(e => { try { return new URL(e.name).origin !== location.origin; } catch (x) { return false; } }).length;
+    // my own sites (sousto.hrot.org, hraz.hrot.org…) aren't "elsewhere": the Projects page reads one small file from each
+    const mine = h => h === "hrot.org" || h.endsWith(".hrot.org");
+    const away = res.filter(e => { try { const u = new URL(e.name); return u.origin !== location.origin && !mine(u.hostname); } catch (x) { return false; } }).length;
     const cookies = document.cookie ? document.cookie.split(";").filter(s => s.trim()).length : 0;
     const cs = document.documentElement.lang === "cs";
     const num = (n, d) => cs ? n.toFixed(d).replace(".", ",") : n.toFixed(d);

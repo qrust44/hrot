@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daily cipher — Hrot</title>
+  <meta name="description" content="One short message a day, hidden with an old cipher: Caesar, Morse, Vigenère and more. Everyone gets the same one, Monday easy, weekend harder.">
+  <!-- share preview -->
+  <link rel="canonical" href="https://hrot.org/cipher.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/atom+xml" title="Hrot: what's new" href="feed.xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="assets/ui/hrot-star-180.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/ui/hrot-star-192.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Hrot">
+  <meta property="og:title" content="Daily cipher — Hrot">
+  <meta property="og:description" content="One short message a day, hidden with an old cipher: Caesar, Morse, Vigenère and more. Everyone gets the same one, Monday easy, weekend harder.">
+  <meta property="og:url" content="https://hrot.org/cipher.html">
+  <meta property="og:image" content="https://hrot.org/og/cipher.jpg?v=mxzloj7d">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Daily cipher, on Hrot's site">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- /share preview -->
+  <meta name="author" content="Hrot">
+  <meta name="theme-color" content="#0b0b0b">
+  <script src="symbol.js"></script>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="refresh.css">
+  <link rel="stylesheet" href="bit.css">
+  <link rel="stylesheet" href="mono.css">
+</head>
+<body class="has-toc" data-sec="lab">
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html" data-nick>Hrot</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="digital-autonomy.html">Digital Autonomy</a></li>
+        <li><a href="web-development.html">Development</a></li>
+        <li><a href="bitcoin-monero.html">Bitcoin &amp; Monero</a></li>
+        <li><a href="research.html">Research &amp; Writing</a></li>
+        <li><a href="lab.html" aria-current="page">Lab</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap page">
+
+    <div class="content" data-title="Daily cipher">
+      <h1>Daily cipher<span class="dot">.</span></h1>
+      <p class="lead">One short message a day, hidden with an old cipher. Monday is easy, the weekend is harder, and <b class="hl">everyone gets the same one</b> on the same day. Pencil and paper welcome.</p>
+
+      <h2 id="today">Today's message</h2>
+      <div class="cy-tool" id="cy"><p class="muted">Loading…</p></div>
+      <noscript><p>The cipher needs JavaScript.</p></noscript>
+
+      <h2 id="week">The week</h2>
+      <ul class="cy-week">
+        <li><b>Monday</b> Caesar, and you're told the shift</li>
+        <li><b>Tuesday</b> Atbash, the alphabet turned around</li>
+        <li><b>Wednesday</b> Morse code</li>
+        <li><b>Thursday</b> Polybius square</li>
+        <li><b>Friday</b> Caesar, guess the shift</li>
+        <li><b>Saturday</b> Vigenère, with the key word</li>
+        <li><b>Sunday</b> Rail fence</li>
+      </ul>
+      <p>Every day you solve also uncovers a few letters of <b>the hidden phrase of the month</b>. Guess it whenever you think you have it.</p>
+      <p>None of these keep anything safe today: a computer breaks them all in a blink. They're here because they show the ideas real encryption still rests on, a key, a rule, and the rule being public while the key stays secret. For the real thing, see <a href="secret-note.html">Secret note</a>.</p>
+      <p class="muted">Your solved days and streak stay in this browser. Nothing is sent anywhere, and answers are checked right on the page. Yes, that means you could peek at the code. That's allowed, and also counts as solving it.</p>
+
+      <div class="sources">
+        <h3 id="sources">Sources</h3>
+        <ul>
+          <li><a href="https://www.loc.gov/item/mmorse000107/" rel="noopener">Library of Congress</a>: “What hath God wrought”, the 1844 telegram</li>
+          <li><a href="https://www.activism.net/cypherpunk/manifesto.html" rel="noopener">Eric Hughes, A Cypherpunk's Manifesto</a> (1993)</li>
+          <li><a href="https://www.philzimmermann.com/EN/essays/WhyIWrotePGP.html" rel="noopener">Phil Zimmermann, Why I Wrote PGP</a> (1991)</li>
+          <li><a href="https://twitter.com/halfin/status/1110302988" rel="noopener">Hal Finney, “Running bitcoin”</a> (2009)</li>
+          <li><a href="https://en.bitcoin.it/wiki/Genesis_block" rel="noopener">Bitcoin wiki: the genesis block</a> and its newspaper headline</li>
+          <li><a href="https://en.wikipedia.org/wiki/Classical_cipher" rel="noopener">Wikipedia: classical ciphers</a>, from Caesar to Vigenère</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span class="foot-me"><img class="foot-av" src="assets/px/me.png" width="48" height="48" alt=""><span>Built by <span data-nick>Hrot</span> and Claude · No rights reserved</span></span>
+    <nav class="foot-nav" aria-label="This site"><a href="site.html">This site</a><a href="colophon.html">How it's made</a><a href="projects.html">Projects</a><a href="changelog.html">Changelog</a><a href="mirrors.html">Mirrors</a><a href="glossary.html">Glossary</a></nav>
+    <p class="colophon"><span class="kbd-hint">Press <kbd>?</kbd> for shortcuts.</span></p>
+  </div>
+</footer>
+
+<script src="i18n.js"></script>
+<script src="i18n-run.js"></script>
+<script src="script.js"></script>
+<script src="deco.js"></script>
+  <script src="yarn.js"></script>
+<script src="tree.js"></script>
+<script src="go.js"></script>
+<script src="side.js"></script>
+<script src="fx.js"></script>
+<script src="nav.js"></script>
+<script src="terminal.js"></script>
+<script src="eggs.js"></script>
+<script src="glossary.js"></script>
+<script src="download.js"></script>
+<script src="keys.js"></script>
+<script src="seasonal.js"></script>
+<script src="achievements.js"></script>
+<script src="prefs.js"></script>
+<script src="ends.js"></script>
+<script src="export.js"></script>
+<script src="cipher.js"></script>
+</body>
+</html>

@@ -8,6 +8,7 @@
   <!-- share preview -->
   <link rel="canonical" href="https://hrot.org/web-development.html">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/atom+xml" title="Hrot: what's new" href="feed.xml">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="assets/ui/hrot-star-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="assets/ui/hrot-star-192.png">
@@ -16,10 +17,10 @@
   <meta property="og:title" content="Development — Hrot">
   <meta property="og:description" content="What I build and how: website designs, the Sousto and Panev phone apps and the Hraz browser extension. I design and test, AI writes the code.">
   <meta property="og:url" content="https://hrot.org/web-development.html">
-  <meta property="og:image" content="https://hrot.org/og.jpg?v=20261208b">
+  <meta property="og:image" content="https://hrot.org/og/web-development.jpg?v=mxzh55yj">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Hi, I'm Hrot. I don't trust. I verify.">
+  <meta property="og:image:alt" content="Development, on Hrot's site">
   <meta name="twitter:card" content="summary_large_image">
   <!-- /share preview -->
   <meta name="theme-color" content="#0b0b0b">
@@ -73,8 +74,8 @@
            The board under the project's text then appears by itself (ends.js). Without it, nothing shows. -->
       <article class="proj">
         <div class="proj-shots">
-          <button type="button" class="frame-zoom proj-shot" data-full="assets/projects/kvadro-pred.webp" data-alt="The original Výtahy Kvadro website, the whole page" data-tall aria-label="Enlarge the original site"><img src="assets/projects/kvadro-pred.webp" alt="The original Výtahy Kvadro website in mobile view" loading="lazy" decoding="async"><span class="ps-k">Before</span></button>
-          <button type="button" class="frame-zoom proj-shot po" data-full="assets/projects/kvadro-po.webp" data-alt="The new Výtahy Kvadro design, the whole page" data-tall aria-label="Enlarge the new design"><img src="assets/projects/kvadro-po.webp" alt="The new Výtahy Kvadro design in mobile view" loading="lazy" decoding="async"><span class="ps-k">After · concept</span><span class="ps-stamp" aria-hidden="true">Concept</span></button>
+          <button type="button" class="frame-zoom proj-shot" data-full="assets/projects/kvadro-pred.webp" data-alt="The original Výtahy Kvadro website, the whole page" data-tall><img src="assets/projects/kvadro-pred.webp" alt="Enlarge: the original Výtahy Kvadro website in mobile view" loading="lazy" decoding="async"><span class="ps-k">Before</span></button>
+          <button type="button" class="frame-zoom proj-shot po" data-full="assets/projects/kvadro-po.webp" data-alt="The new Výtahy Kvadro design, the whole page" data-tall><img src="assets/projects/kvadro-po.webp" alt="Enlarge: the new Výtahy Kvadro design in mobile view" loading="lazy" decoding="async"><span class="ps-k">After · concept</span><span class="ps-stamp" aria-hidden="true">Concept</span></button>
         </div>
         <div class="proj-info">
           <div class="chips">
@@ -92,7 +93,7 @@
       <p class="muted">More projects soon.</p>
 
       <h2 id="apps">Apps</h2>
-      <p class="muted proj-intro">Apps for your phone that open straight from the web, with no app store in between. Free, with no account and no tracking.</p>
+      <p class="muted proj-intro">Apps for your phone that open straight from the web, with no app store in between. Free, with no account and no tracking. Which version each project is on, and whether it's out, is on the <a href="projects.html">Projects</a> page.</p>
       <div class="projs apps">
       <article class="proj app" lang="en">
         <div class="proj-shots">
@@ -111,11 +112,11 @@
           <p class="proj-lead">A calorie tracker for your phone with a calm, clean design. A few questions and it works out your targets, scans barcodes, and suggests meals that fit how you eat and what you have left today.</p>
           <dl class="proj-dl">
             <div><dt>Targets</dt><dd>You don't need to know your numbers. It asks about your body, your everyday movement and your workouts, and works out calories for rest and training days, plus protein and the rest if you want them. Metric, UK or US units.</dd></div>
-            <div><dt>Logging</dt><dd>Scan a barcode or search products from shops (both from Open Food Facts), search about 190 basic foods, or just type in the calories. Favourites, your own recipes, yesterday's meals and dishes from Panev come back with one tap, and drinks count too, from water to coffee or juice, against a daily goal worked out for you.</dd></div>
+            <div><dt>Logging</dt><dd>Scan a barcode or search products from shops (both from Open Food Facts), search about 530 basic foods and the foods other Sousto users have saved for everyone, or just type in the calories. Favourites, your own recipes, yesterday's meals and dishes from Panev come back with one tap, and drinks count too, from water to coffee or juice, against a daily goal worked out for you.</dd></div>
             <div><dt>Progress</dt><dd>Your week at a glance, a gentle streak, and your weight as a smoothed trend. After a few weeks it fine-tunes your daily target from how your weight really moves, in small steps.</dd></div>
             <div><dt>Reminders</dt><dd>Optional nudges for meals, drinks and a weekly weigh-in, at times you pick. The phone writes the text from what you logged, so the server never sees your food.</dd></div>
             <div><dt>Ideas</dt><dd>Everything, vegetarian, vegan, pescatarian, low-carb or carnivore, with extra focus if you like: fruit and veg together or each on its own, more protein, more fibre, less sugar or less salt. “What should I eat?” offers meals that fit, with portions scaled to what's left, and puts what you need on a shopping list.</dd></div>
-            <div><dt>Privacy</dt><dd>No account. Your log stays on your phone, and it works offline once it's on your home screen. Only barcodes and product searches go to Open Food Facts, plus a product you copy from its label, if you choose to add it there for everyone. Reminders, if you turn them on, only tell a small server when to nudge you.</dd></div>
+            <div><dt>Privacy</dt><dd>No account. Your log stays on your phone, and it works offline once it's on your home screen. Only barcodes and product searches go to Open Food Facts. A food you add yourself can be saved for everyone: just its name, brand and nutrition go to Sousto's server, and to Open Food Facts too if it has a barcode. You can switch that off for each one. Reminders, if you turn them on, only tell a small server when to nudge you.</dd></div>
           </dl>
           <div class="btn-row" style="margin:14px 0 0"><a class="btn" href="https://sousto.hrot.org/">Open Sousto</a></div>
           <p class="muted proj-note">In English and Czech. Free forever, no premium tier and no AI. On a computer it shows a QR code to open it on your phone.</p>
@@ -137,15 +138,15 @@
           <h3><img class="proj-wm" src="assets/projects/panev/wordmark-light.svg" alt="Panev" width="117" height="31"></h3>
           <p class="proj-lead">Recipes and cooking for your phone. Tell it how you eat and what you leave out, and it shows the recipes that fit, then walks you through them step by step, with timers. Good food, step by step.</p>
           <dl class="proj-dl">
-            <div><dt>Recipes</dt><dd>306 recipes, from Czech classics to Italy, Asia, Mexico and the Middle East: breakfasts, soups, mains, salads, desserts and drinks. Written from scratch, with nutrition per serving worked out from the ingredients.</dd></div>
+            <div><dt>Recipes</dt><dd>426 recipes, from Czech classics to Italy, Asia, Mexico, Peru and the Middle East: breakfasts, soups, mains, salads, desserts and drinks. Written from scratch, with nutrition per serving worked out from the ingredients.</dd></div>
             <div><dt>For you</dt><dd>Everything, flexitarian, pescatarian, vegetarian, vegan, low-carb, keto, paleo, carnivore or fruitarian, plus what you leave out: gluten, milk, nuts, pork, mushrooms, coriander or any ingredient you name. Filters, sorting, favourites, your own star ratings and recipes from what you have at home. Hard-to-find ingredients come with a simple swap.</dd></div>
-            <div><dt>Cooking</dt><dd>One big step at a time, with just the ingredients that step needs. The screen stays on, and timers keep running in the background and ring when they're done.</dd></div>
+            <div><dt>Cooking</dt><dd>One big step at a time, with just the ingredients that step needs. The screen stays on, and timers keep running in the background. If you like, they ring even on a locked phone: a small server sends the alarm at the second, knowing only a random number and a time, never what you're cooking.</dd></div>
             <div><dt>Shopping</dt><dd>Recipes go onto one list that adds up the amounts and sorts them by aisle. Servings scale everything, in metric, UK or US units.</dd></div>
             <div><dt>Sharing</dt><dd>Share any recipe as it is, as the community changed it or as you made it: a link that opens in Panev and can be saved there, plain text, Markdown for your notes, a recipe card picture, PDF or print, or a Panev file.</dd></div>
             <div><dt>Sousto</dt><dd>Off unless you turn it on: one tap sends a dish you've eaten to Sousto, with its nutrition per serving. On Android it opens Sousto straight away; on iPhone it's copied and pasted in Sousto with one button.</dd></div>
             <div><dt>Community</dt><dd>Make any recipe your way. If you like, Panev sends only what you changed, anonymously, and when at least three people change a recipe in a similar way, say more garlic or something hot, it changes for everyone, with the original one tap away.</dd></div>
             <div><dt>Look</dt><dd>A printed cookbook in one typeface, Fraunces: white paper by day, deep paprika with cast-iron black panels by night, or as your phone is set.</dd></div>
-            <div><dt>Privacy</dt><dd>No account. Favourites, notes, your own recipes and the shopping list stay on your phone, and it works offline once it's on your home screen. Sharing your changes is the only thing that leaves it, and you can turn it off.</dd></div>
+            <div><dt>Privacy</dt><dd>No account. Favourites, notes, your own recipes and the shopping list stay on your phone, and it works offline once it's on your home screen. Only two things ever leave it, both optional: the changes you share, and the end time of a running timer if it should ring on a locked phone.</dd></div>
           </dl>
           <div class="btn-row" style="margin:14px 0 0"><a class="btn" href="https://panev.hrot.org/">Open Panev</a></div>
           <p class="muted proj-note">In English and Czech. Free forever, no premium tier and no AI. On a computer it shows a QR code to open it on your phone.</p>
@@ -170,7 +171,7 @@
             <span class="lang-badge" data-l="en" title="In English">EN</span>
             <span class="lang-badge" data-l="cs" title="Also in Czech">CZ</span>
             <span class="chip">Browser extension</span>
-            <span class="chip">On the Chrome Web Store</span>
+            <span class="chip">Chrome and Firefox</span>
           </div>
           <h3 class="proj-brand hz" aria-label="Hraz"><img src="assets/projects/hraz/toolbar32.png" width="32" height="32" alt=""><span aria-hidden="true">HRAZ</span></h3>
           <p class="proj-lead">A dam against distraction. Hraz stops you before a distracting site opens: it asks, makes you breathe, keeps your limits or closes the site. Every minute of focus adds a log to your pixel dam.</p>
@@ -180,7 +181,7 @@
             <div><dt>The dam</dt><dd>Each minute of focus is a log. The dam grows through seven stages, and you unlock rare woods and decorations along the way.</dd></div>
             <div><dt>Privacy</dt><dd>No server and no data collected. Your lists, settings and statistics stay in your browser.</dd></div>
           </dl>
-          <div class="btn-row store-row" style="margin:14px 0 0"><a class="btn store-btn" href="https://chromewebstore.google.com/detail/hraz-%E2%80%93-stop-distractions/ecfenpapkglicbopdddokilmnchmidjc" target="_blank" rel="noopener" data-store="chrome">Add to Chrome</a><a class="btn store-btn" href="https://addons.mozilla.org/firefox/addon/hraz-stop-distractions/" target="_blank" rel="noopener" data-store="firefox">Add to Firefox</a><a class="btn ghost" href="https://hraz.hrot.org/">Hraz page</a></div>
+          <div class="btn-row store-row" style="margin:14px 0 0"><a class="btn store-btn" href="https://chromewebstore.google.com/detail/hraz-%E2%80%93-stop-distractions/ecfenpapkglicbopdddokilmnchmidjc" target="_blank" rel="noopener" data-store="chrome">Add to Chrome</a><a class="btn store-btn" href="https://addons.mozilla.org/firefox/addon/hraz-stop-distractions/" target="_blank" rel="noopener" data-store="firefox">Add to Firefox</a><a class="btn ghost" href="https://hraz.hrot.org/demo/" data-demo="https://hraz.hrot.org/demo/" data-demo-title="Hraz · live demo">▶ Try it here</a><a class="btn ghost" href="https://hraz.hrot.org/">Hraz page</a></div>
           <p class="muted proj-note">In English and Czech. Free forever, no premium tier. On the Chrome Web Store, which also covers Brave, Edge, Opera, Vivaldi and other Chromium browsers, and on Firefox Add-ons. <a href="https://hraz.hrot.org/privacy.html">Privacy policy</a>.</p>
         </div>
       </article>
@@ -193,7 +194,7 @@
 <footer class="site-footer">
   <div class="wrap">
     <span class="foot-me"><img class="foot-av" src="assets/px/me.png" width="48" height="48" alt=""><span>Built by <span data-nick>Hrot</span> and Claude · No rights reserved</span></span>
-    <nav class="foot-nav" aria-label="This site"><a href="site.html">This site</a><a href="colophon.html">How it's made</a><a href="changelog.html">Changelog</a><a href="mirrors.html">Mirrors</a><a href="glossary.html">Glossary</a></nav>
+    <nav class="foot-nav" aria-label="This site"><a href="site.html">This site</a><a href="colophon.html">How it's made</a><a href="projects.html">Projects</a><a href="changelog.html">Changelog</a><a href="mirrors.html">Mirrors</a><a href="glossary.html">Glossary</a></nav>
     <p class="colophon"><span class="kbd-hint">Press <kbd>?</kbd> for shortcuts.</span></p>
   </div>
 </footer>
@@ -218,5 +219,6 @@
 <script src="prefs.js"></script>
 <script src="ends.js"></script>
 <script src="tags.js"></script>
+<script src="demo-embed.js"></script>
 </body>
 </html>

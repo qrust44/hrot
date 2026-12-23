@@ -41,7 +41,10 @@
       ["czech-tax-rules", "bitcoin-monero.html#tax", "The time test and the value test, as of November 2026."],
       ["time-test-planner", "planner.html", "Which of your coins are tax-free, and when."],
       ["letter-for-heirs", "inheritance.html", "So your family can get to your coins if something happens to you."],
-      ["seed-from-dice", "seed-dice.html", "How recovery words come from dice rolls. For learning."]]],
+      ["seed-from-dice", "seed-dice.html", "How recovery words come from dice rolls. For learning."],
+      ["tax-freedom-day", "tax-day.html", "The day you stop working for the state, from your own pay."],
+      ["halving", "halving.html", "How far the next halving is, from the rules."],
+      ["inflation", "inflation.html", "What inflation did to your korunas since 2000."]]],
     ["development", "web-development.html", "What I build and how: website designs, phone apps and browser extensions. I design and test, AI writes the code.", [
       ["approach", "web-development.html#approach", "What it's for first, then the design, the code and a lot of testing."],
       ["websites", "web-development.html#websites", "Website design: before / after redesigns.", [
@@ -69,19 +72,21 @@
       ["toys", "lab.html#toys", "Little things that are just fun.", [
         ["music", "music.html", "Make your own 8-bit beat, or let the radio play."],
         ["game-of-life", "life.html", "Four rules, nobody in charge, and order shows up on its own."],
+        ["daily-cipher", "cipher.html", "One short message a day, hidden with an old cipher."],
         ["achievements", "achievements.html", "Little things to find on this site. Some are secret."]]],
       ["free-downloads", "lab.html#downloads", "My avatars, landscapes, banners and logos, free to use.", [
         ["avatars", "lab.html#avatars", "47 profile pictures: the cross with the eye, and the old cat."],
         ["landscapes", "lab.html#landscapes", "The little world from the top of these pages, at dusk and at night."],
         ["banners", "lab.html#banners", "31 headers for X, Nostr and YouTube."],
         ["logos", "lab.html#logos", "Peace, love, anarchy."]]],
-      ["sites", "lab.html#sites", "Other people's sites I keep going back to: Jellykit, cobalt and Cheat Sheets."]]],
+      ["sites", "lab.html#sites", "Other people's sites I keep going back to: Jellykit, cobalt, Cheat Sheets and Excalidraw."]]],
     ["contact", "contact.html", "How to reach me.", [
       ["email-and-profiles", "contact.html#email", "Email me, or find me somewhere else."],
       ["verify", "contact.html#verify", "My PGP key and Nostr npub: check that a message really comes from me."],
       ["support", "contact.html#support", "Bitcoin, Lightning, Monero or a card via Buy Me a Coffee or Liberapay, if you want to."]]],
     ["this-site", "site.html", "How the site is built, what changed, and how to keep a copy.", [
       ["how-its-built", "colophon.html", "What this site is made of, and what it doesn't do."],
+      ["projects", "projects.html", "Everything I make, with its version, its state and its code."],
       ["changelog", "changelog.html", "What changed, newest first."],
       ["mirrors", "mirrors.html", "Where this site lives, and how to keep a copy in case it goes down."],
       ["glossary", "glossary.html", "The words used on this site, one line each."]]]
@@ -274,6 +279,7 @@
   };
   C.kitty = () => { if (window.qrStroll) { print("psst… look at the bottom of the screen."); setTimeout(() => { close(); qrStroll(); }, 900); } else print("the cat is asleep."); };
   C.meow = () => print("meow? <span class=\"t-dim\">(she is somewhere on this site)</span>");
+  C.invite = () => { print("there is a card maker nobody links to…"); setTimeout(() => { location.href = "invite.html"; }, 900); };
   C.halving = () => {
     if (!window.qrHalving) return print("halving: not available here", "t-err");
     const h = qrHalving();
