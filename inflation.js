@@ -209,5 +209,41 @@
   }
   if (pen) { pen.addEventListener("input", renderPen); pen.addEventListener("change", renderPen); renderPen(); }
 
+  // what monthly subscriptions add up to, and the same money in the S&P 500 (after inflation, 0.2 % fee)
+  const sub = $("sub");
+  if (sub) {
+    const rowsEl = $("sub-rows");
+    let subN = 0;
+    const addRow = (name = "", amt = "") => {
+      const k = ++subN, d = document.createElement("div"); d.className = "sub-row";
+      d.innerHTML = `<label class="td-in"><span>What</span><input type="text" maxlength="30" placeholder="e.g. music" value="${name}" autocomplete="off"></label>
+        <label class="td-in"><span>Kč a month</span><input type="number" min="0" step="1" inputmode="numeric" value="${amt}"></label>
+        <button type="button" class="btn small ghost sub-x" aria-label="Remove">×</button>`;
+      d.querySelector(".sub-x").onclick = () => { d.remove(); renderSub(); };
+      rowsEl.appendChild(d);
+    };
+    function renderSub() {
+      const m = [...rowsEl.querySelectorAll("input[type=number]")].reduce((a, i) => a + Math.max(0, +i.value || 0), 0);
+      if (!m) { $("sub-out").innerHTML = `<p class="muted">Add what you pay a month.</p>`; return; }
+      const rows = [10, 20, 30].map(n => {
+        const v = []; for (let s = REAL0; s + n <= REAL0 + REAL.length; s++) v.push(pot(s, n, m * 12, 0.002));
+        v.sort((a, b) => a - b);
+        return `<tr><th scope="row">${n} years</th><td>${kc(m * 12 * n)}</td><td class="i-up2">${kc(v[Math.floor(v.length / 2)])}</td><td>${kc(v[0])}</td></tr>`;
+      }).join("");
+      $("sub-out").innerHTML = `
+        <div class="inf-res"><p class="inf-k">Together</p><b class="inf-big">${kc(m)} a month</b><p class="inf-sub">That's <b>${kc(m * 12)}</b> a year.</p></div>
+        <div class="inf-tw"><table class="inf-tab">
+          <caption class="sr-only">What the subscriptions cost over 10, 20 and 30 years, and the same money in the S&P 500</caption>
+          <thead><tr><th scope="col">Over</th><th scope="col">You pay</th><th scope="col">In the S&amp;P 500, a middle stretch</th><th scope="col">The worst stretch</th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table></div>
+        <p class="muted">In today's money, as if the prices only kept up with inflation. The S&amp;P 500 columns put the same amount in every month, through every stretch of that many years since ${REAL0}, after inflation and a 0.2 % yearly fee. Half the stretches did better than the middle one.</p>`;
+    }
+    addRow("Example", 300);
+    $("sub-add").onclick = () => { addRow(); rowsEl.lastChild.querySelector("input").focus(); };
+    sub.addEventListener("input", renderSub);
+    renderSub();
+  }
+
   window.qrInflation = { RATE, P, SPX, GOLD, REAL, statePension, pot };   // for the check script
 })();
