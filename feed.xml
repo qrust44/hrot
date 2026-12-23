@@ -25,6 +25,14 @@
     <content type="html">&lt;a href="https://hrot.org/password.html#test"&gt;Test your own password&lt;/a&gt;: type one you use and see roughly how fast it falls, with the reasons (dictionary words, common passwords, years, keyboard rows). It stays on the page. &lt;a href="https://hrot.org/photo-check.html"&gt;Photo check&lt;/a&gt; now says in one sentence what anyone who gets your photo learns, before you download the clean copy. And the pension part of the inflation tool explains &lt;a href="https://hrot.org/inflation.html#why-sp500"&gt;why the S&amp;amp;P 500&lt;/a&gt;.</content>
   </entry>
   <entry>
+    <title>Development: Panev has 120 more recipes, 426 in all, in every category: eggs Benedict, tom yum, rendang,…</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-23T05:17/0</id>
+    <link href="https://hrot.org/web-development.html#apps"/>
+    <updated>2026-12-23T05:17:00+01:00</updated>
+    <category term="new"/>
+    <content type="html">&lt;a href="https://hrot.org/web-development.html#apps"&gt;Development&lt;/a&gt;: Panev has 120 more recipes, 426 in all, in every category: eggs Benedict, tom yum, rendang, coq au vin, ćevapi, bún chả, Czech bread dumplings, chlebíčky, pickled hermelín, pastéis de nata, baklava, koblihy, vánočka and more. Picked from the best-rated dishes, written from scratch and tested step by step.</content>
+  </entry>
+  <entry>
     <title>What inflation did to your korunas now compares more: a savings account, an S&amp;P 500 index fund, gold and a…</title>
     <id>tag:hrot.org,2026:changelog/2026-12-23T05:16/0</id>
     <link href="https://hrot.org/inflation.html"/>
@@ -479,13 +487,5 @@
     <updated>2026-12-08T23:22:00+01:00</updated>
     <category term="fix"/>
     <content type="html">The CoMaps screenshot is zoomed out now, a map of the whole country instead of one city.</content>
-  </entry>
-  <entry>
-    <title>My stack: phone screenshots for Ente Auth, CoMaps and LocalSend, with emails, my position and the device…</title>
-    <id>tag:hrot.org,2026:changelog/2026-12-08T23:21/0</id>
-    <link href="https://hrot.org/changelog.html"/>
-    <updated>2026-12-08T23:21:00+01:00</updated>
-    <category term="new"/>
-    <content type="html">My stack: phone screenshots for Ente Auth, CoMaps and LocalSend, with emails, my position and the device number covered.</content>
   </entry>
 </feed>
