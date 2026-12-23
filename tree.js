@@ -67,7 +67,7 @@
         T("Spend it", "btc-spend", "bitcoin-monero.html#btc-spend", "Living on it a bit."),
         T("Mistakes to avoid", "btc-mistakes", "bitcoin-monero.html#btc-mistakes", "How people lose their coins."),
       ]),
-      T("Czech tax rules", "tax", "bitcoin-monero.html#tax", "The time test and the value test, as of November 2026."),
+      T("Czech tax rules", "tax", "bitcoin-monero.html#tax", "The time test and the value test, as of December 2026 (same in 2027)."),
       T("Tools", "tools/", "bitcoin-monero.html#tools", "For your own coins, and for the korunas around them.", [
         T("Your own coins", "own/", "bitcoin-monero.html#own", "Keep them, pass them on, sell them without paying tax you don't owe.", [
           T("Time-test planner", "planner", "planner.html", "Which of your coins are tax-free, and when."),

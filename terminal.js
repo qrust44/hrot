@@ -38,7 +38,7 @@
         ["privacy", "bitcoin-monero.html#btc-privacy", "Bitcoin is public. How to be careful."],
         ["spend-it", "bitcoin-monero.html#btc-spend", "Living on it a bit."],
         ["mistakes-to-avoid", "bitcoin-monero.html#btc-mistakes", "How people lose their coins."]]],
-      ["czech-tax-rules", "bitcoin-monero.html#tax", "The time test and the value test, as of November 2026."],
+      ["czech-tax-rules", "bitcoin-monero.html#tax", "The time test and the value test, as of December 2026 (same in 2027)."],
       ["tools", "bitcoin-monero.html#tools", "For your own coins, and for the korunas around them.", [
         ["your-own-coins", "bitcoin-monero.html#own", "Keep them, pass them on, sell them without paying tax you don't owe.", [
           ["time-test-planner", "planner.html", "Which of your coins are tax-free, and when."],
@@ -86,7 +86,7 @@
         ["logos", "lab.html#logos", "Peace, love, anarchy."]]],
       ["sites", "lab.html#sites", "Other people's sites I keep going back to: Jellykit, cobalt, Cheat Sheets and Excalidraw."]]],
     ["contact", "contact.html", "How to reach me.", [
-      ["email-and-profiles", "contact.html#email", "Email me, or find me somewhere else."],
+      ["signal-email-and-profiles", "contact.html#email", "Signal (best), email, or find me somewhere else."],
       ["verify", "contact.html#verify", "My PGP key and Nostr npub: check that a message really comes from me."],
       ["support", "contact.html#support", "Bitcoin, Lightning, Monero or a card via Buy Me a Coffee or Liberapay, if you want to."]]],
     ["this-site", "site.html", "How the site is built, what changed, and how to keep a copy.", [
