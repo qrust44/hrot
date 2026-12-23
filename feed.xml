@@ -5,9 +5,17 @@
   <id>https://hrot.org/</id>
   <link rel="alternate" type="text/html" href="https://hrot.org/changelog.html"/>
   <link rel="self" type="application/atom+xml" href="https://hrot.org/feed.xml"/>
-  <updated>2026-12-23T14:52:00+01:00</updated>
+  <updated>2026-12-23T15:01:00+01:00</updated>
   <author><name>Hrot</name><uri>https://hrot.org/</uri></author>
   <icon>https://hrot.org/assets/ui/hrot-star-192.png</icon>
+  <entry>
+    <title>Den daňové svobody and Co inflace udělala s tvými korunami are now in Czech only, with a CZ badge: they…</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-23T15:01/0</id>
+    <link href="https://hrot.org/tax-day.html"/>
+    <updated>2026-12-23T15:01:00+01:00</updated>
+    <category term="new"/>
+    <content type="html">&lt;a href="https://hrot.org/tax-day.html"&gt;Den daňové svobody&lt;/a&gt; and &lt;a href="https://hrot.org/inflation.html"&gt;Co inflace udělala s tvými korunami&lt;/a&gt; are now in Czech only, with a CZ badge: they are about Czech laws and Czech data. The average wage behind them, 48,967 Kč for 2026, now links straight to the government regulation 365/2025 Sb., and the minimum wage to 356/2025 Sb.</content>
+  </entry>
   <entry>
     <title>A full test of every page at five screen widths, from 320 to 1920 pixels: no script errors, nothing…</title>
     <id>tag:hrot.org,2026:changelog/2026-12-23T14:52/0</id>
@@ -479,13 +487,5 @@
     <updated>2026-12-09T15:21:00+01:00</updated>
     <category term="new"/>
     <content type="html">Sites I use, in the Lab: cobalt and Cheat Sheets, two sites by other people that I keep going back to</content>
-  </entry>
-  <entry>
-    <title>Development: Sousto and Hraz say they are free forever. Sousto's card lists its new choices: fruit and veg…</title>
-    <id>tag:hrot.org,2026:changelog/2026-12-09T15:10/0</id>
-    <link href="https://hrot.org/changelog.html"/>
-    <updated>2026-12-09T15:10:00+01:00</updated>
-    <category term="fix"/>
-    <content type="html">Development: Sousto and Hraz say they are free forever. Sousto's card lists its new choices: fruit and veg each on its own, more fibre and less salt.</content>
   </entry>
 </feed>

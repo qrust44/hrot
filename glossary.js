@@ -59,7 +59,7 @@
   // where on the site a word is put to use: the glossary page links there
   window.QR_GLOSSARY_SEE = {
     "seed": ["seed-dice.html", "Seed from dice"], "passphrase": ["password.html", "Password generator"],
-    "halving": ["halving.html", "Halving calculator"], "fiat": ["inflation.html", "What inflation did to your korunas"],
+    "halving": ["halving.html", "Halving calculator"], "fiat": ["inflation.html", "Co inflace udělala s tvými korunami (CZ)"],
     "EXIF": ["photo-check.html", "Photo check"], "GPS": ["photo-check.html", "Photo check"], "IPTC": ["photo-check.html", "Photo check"], "XMP": ["photo-check.html", "Photo check"],
     "IP": ["what-sites-see.html", "What sites see"], "VPN": ["digital-autonomy.html", "Digital Autonomy"],
     "PGP": ["verify.html", "Verify a file"], "GPG": ["verify.html", "Verify a file"],

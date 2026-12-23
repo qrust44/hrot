@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="cs">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>What inflation did to your korunas — Hrot</title>
-  <meta name="description" content="What inflation did to your korunas since 2000, next to a savings account, the S&amp;P 500, gold and a pension plan. Plus the state pension against investing.">
+  <title>Co inflace udělala s tvými korunami — Hrot</title>
+  <meta name="description" content="Co inflace od roku 2000 udělala s tvými korunami, vedle spořáku, S&amp;P 500, zlata a penzijka. A státní důchod proti investování.">
   <!-- share preview -->
   <link rel="canonical" href="https://hrot.org/inflation.html">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -14,13 +14,13 @@
   <link rel="icon" type="image/png" sizes="192x192" href="assets/ui/hrot-star-192.png">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Hrot">
-  <meta property="og:title" content="What inflation did to your korunas — Hrot">
-  <meta property="og:description" content="What inflation did to your korunas since 2000, next to a savings account, the S&amp;P 500, gold and a pension plan. Plus the state pension against investing.">
+  <meta property="og:title" content="Co inflace udělala s tvými korunami — Hrot">
+  <meta property="og:description" content="Co inflace od roku 2000 udělala s tvými korunami, vedle spořáku, S&amp;P 500, zlata a penzijka. A státní důchod proti investování.">
   <meta property="og:url" content="https://hrot.org/inflation.html">
-  <meta property="og:image" content="https://hrot.org/og/inflation.jpg?v=my06kdpf">
+  <meta property="og:image" content="https://hrot.org/og/inflation.jpg?v=my07arrr">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="What inflation did to your korunas, on Hrot's site">
+  <meta property="og:image:alt" content="Co inflace udělala s tvými korunami, on Hrot's site">
   <meta name="twitter:card" content="summary_large_image">
   <!-- /share preview -->
   <meta name="author" content="Hrot">
@@ -53,95 +53,96 @@
 <main>
   <div class="wrap page">
 
-    <div class="content" data-title="What inflation did to your korunas">
-      <h1>What inflation did to your korunas<span class="dot">.</span></h1>
-      <p class="lead">Money you keep doesn't keep its value. Pick an amount and a year and see <b class="hl">how much of it is left</b> in what it buys, and what a savings account, an index fund, gold or a pension plan would have done with it. Then see what your pension insurance could have been.</p>
-      <p class="muted">It runs in your browser. Nothing you type is saved or sent anywhere.</p>
+    <div class="content" data-title="Co inflace udělala s tvými korunami">
+      <h1>Co inflace udělala s tvými korunami<span class="dot">.</span></h1>
+      <p class="lead">Peníze, které si necháš, si hodnotu neudrží. Vyber částku a rok a uvidíš, <b class="hl">kolik z nich zbylo</b> v tom, co se za ně dá koupit, a co by s nimi udělal spořicí účet, indexový fond, zlato nebo penzijní spoření. A pak, jaký mohl být tvůj důchod.</p>
+      <p class="muted">Počítá se jen v tvém prohlížeči. Nic z toho, co zadáš, se neukládá ani nikam neposílá.</p>
 
-      <h2 id="try">Your korunas</h2>
+      <h2 id="try">Tvoje koruny</h2>
       <div class="inf-tool" id="inf">
-        <div class="seg inf-mode" role="group" aria-label="What to count"><button type="button" data-mode="once" aria-pressed="true">One amount</button><button type="button" data-mode="month" aria-pressed="false">Every month</button></div>
+        <div class="seg inf-mode" role="group" aria-label="Co počítat"><button type="button" data-mode="once" aria-pressed="true">Jedna částka</button><button type="button" data-mode="month" aria-pressed="false">Každý měsíc</button></div>
         <div class="td-grid">
-          <label class="inf-in td-in"><span id="inf-amt-l">Amount (Kč)</span><input type="number" id="inf-amt" min="0" step="100" value="100000" inputmode="numeric"></label>
-          <label class="inf-in td-in"><span>From the year</span><select id="inf-from"></select></label>
-          <label class="inf-in td-in"><span>To the year</span><select id="inf-to"></select></label>
+          <label class="inf-in td-in"><span id="inf-amt-l">Částka (Kč)</span><input type="number" id="inf-amt" min="0" step="100" value="100000" inputmode="numeric"></label>
+          <label class="inf-in td-in"><span>Od roku</span><select id="inf-from"></select></label>
+          <label class="inf-in td-in"><span>Do roku</span><select id="inf-to"></select></label>
         </div>
         <details class="td-more">
-          <summary>Savings account, fund fees, pension savings</summary>
+          <summary>Spořicí účet, poplatky fondu, penzijní spoření</summary>
           <div class="td-grid">
-            <label class="inf-in td-in"><span>Savings account interest a year (%)</span><input type="number" id="inf-rate" min="0" max="30" step="0.1" value="2" inputmode="decimal"></label>
-            <label class="inf-chk"><input type="checkbox" id="inf-tax" checked> Take off the 15 % tax on interest</label>
-            <label class="inf-in td-in"><span>S&amp;P 500 fund fee a year (%)</span><input type="number" id="inf-fee" min="0" max="3" step="0.05" value="0.1" inputmode="decimal"></label>
-            <label class="inf-in td-in inf-month" hidden><span>Pension savings fund</span><select id="inf-fund"><option value="cons">Conservative</option><option value="dyn">Shares</option></select></label>
-            <label class="inf-in td-in inf-month" hidden><span>From your employer, a month (Kč)</span><input type="number" id="inf-emp" min="0" step="100" value="0" inputmode="numeric"></label>
+            <label class="inf-in td-in"><span>Úrok spořicího účtu za rok (%)</span><input type="number" id="inf-rate" min="0" max="30" step="0.1" value="2" inputmode="decimal"></label>
+            <label class="inf-chk"><input type="checkbox" id="inf-tax" checked> Odečíst 15% daň z úroků</label>
+            <label class="inf-in td-in"><span>Poplatek fondu S&amp;P 500 za rok (%)</span><input type="number" id="inf-fee" min="0" max="3" step="0.05" value="0.1" inputmode="decimal"></label>
+            <label class="inf-in td-in inf-month" hidden><span>Fond penzijního spoření</span><select id="inf-fund"><option value="cons">Konzervativní</option><option value="dyn">Akciový</option></select></label>
+            <label class="inf-in td-in inf-month" hidden><span>Od zaměstnavatele, měsíčně (Kč)</span><input type="number" id="inf-emp" min="0" step="100" value="0" inputmode="numeric"></label>
           </div>
-          <p class="muted">One savings rate for every year, so it's only a rough picture: real rates went up and down. The pension savings plan is a model too, not a real fund's history: a conservative fund earns your savings rate minus a 0.4 % fee, a shares fund earns the S&amp;P 500 minus a 1 % fee, the most the law allows each to charge a year.</p>
+          <p class="muted">Jeden úrok spořáku pro všechny roky, takže je to jen hrubý obrázek: skutečné sazby šly nahoru a dolů. I penzijní spoření je model, ne historie skutečného fondu: konzervativní fond vydělá úrok spořáku minus poplatek 0,4 %, akciový vydělá S&amp;P 500 minus poplatek 1 %, tedy nejvíc, kolik si každý smí ze zákona za rok vzít.</p>
         </details>
         <div id="inf-out" aria-live="polite"></div>
       </div>
 
-      <h2 id="pension">Your pension: the state or the market</h2>
-      <p>About 28 % of every gross payslip goes to pension insurance: 21.5 % paid by your employer on top of your pay and 6.5 % taken from it. What if that money went into an index fund in your name instead? This counts both, <b class="hl">in today's money</b>.</p>
-      <h3 id="why-sp500">Why the S&amp;P 500</h3>
-      <p>It's the 500 biggest companies on the American stock market in one basket, and one of the oldest and most watched indexes in the world: it has run in its current form since 1957, and its history, rebuilt from older indexes, goes back to 1871. A cheap index fund simply buys all of it, so you don't have to pick winners.</p>
-      <p>It doesn't only go up. It fell in <b>47 of the 154 years</b> since 1872, in 2008 by about 39 % after inflation, and a bad stretch can last: someone who bought in 1906 was still behind fifteen years later. But over long stretches it has always come out ahead: <b class="hl">every 20 years in a row since 1872 ended higher than they started</b>, even after inflation. That's why it's the usual yardstick for saving for decades, and why it only makes sense for money you won't need for a long time.</p>
+      <h2 id="pension">Tvůj důchod: stát, nebo trh</h2>
+      <p>Zhruba 28 % z každé hrubé mzdy jde na důchodové pojištění: 21,5 % platí zaměstnavatel navíc k mzdě a 6,5 % se ti strhne z ní. Co kdyby ty peníze šly místo toho do indexového fondu na tvoje jméno? Tady jsou obě možnosti, <b class="hl">v dnešních penězích</b>.</p>
+      <h3 id="why-sp500">Proč zrovna S&amp;P 500</h3>
+      <p>Je to 500 největších firem na americké burze v jednom koši a jeden z nejstarších a nejsledovanějších indexů na světě: v dnešní podobě běží od roku 1957 a jeho historie, poskládaná ze starších indexů, sahá až do roku 1871. Levný indexový fond prostě koupí všechno, takže nemusíš vybírat vítěze.</p>
+      <p>Nejde jen nahoru. Klesl ve <b>47 ze 154 let</b> od roku 1872, v roce 2008 zhruba o 39 % po inflaci, a špatné období umí trvat dlouho: kdo koupil v roce 1906, byl ještě o patnáct let později ve ztrátě. Za dlouhá období ale vždycky skončil v plusu: <b class="hl">každých 20 let po sobě od roku 1872 skončilo výš, než začalo</b>, i po odečtení inflace. Proto se bere jako běžné měřítko pro spoření na desítky let, a proto dává smysl jen pro peníze, které dlouho nebudeš potřebovat.</p>
       <div class="inf-tool" id="pen">
         <div class="td-grid">
-          <label class="inf-in td-in"><span>Gross pay a month (Kč)</span><input type="number" id="pen-gross" min="0" step="1000" value="45000" inputmode="numeric"></label>
-          <label class="inf-in td-in"><span>Started working at</span><input type="number" id="pen-start" min="15" max="60" step="1" value="22" inputmode="numeric"></label>
-          <label class="inf-in td-in"><span>Retire at</span><input type="number" id="pen-ret" min="50" max="75" step="1" value="67" inputmode="numeric"></label>
+          <label class="inf-in td-in"><span>Hrubá mzda za měsíc (Kč)</span><input type="number" id="pen-gross" min="0" step="1000" value="45000" inputmode="numeric"></label>
+          <label class="inf-in td-in"><span>Věk, kdy začínáš pracovat</span><input type="number" id="pen-start" min="15" max="60" step="1" value="22" inputmode="numeric"></label>
+          <label class="inf-in td-in"><span>Věk odchodu do důchodu</span><input type="number" id="pen-ret" min="50" max="75" step="1" value="67" inputmode="numeric"></label>
         </div>
         <details class="td-more">
-          <summary>Years in retirement, fund fee</summary>
+          <summary>Roky v důchodu, poplatek fondu</summary>
           <div class="td-grid">
-            <label class="inf-in td-in"><span>Years you'll draw it</span><input type="number" id="pen-live" min="1" max="40" step="1" value="18" inputmode="numeric"></label>
-            <label class="inf-in td-in"><span>Fund fee a year (%)</span><input type="number" id="pen-fee" min="0" max="3" step="0.05" value="0.2" inputmode="decimal"></label>
+            <label class="inf-in td-in"><span>Kolik let ho budeš pobírat</span><input type="number" id="pen-live" min="1" max="40" step="1" value="18" inputmode="numeric"></label>
+            <label class="inf-in td-in"><span>Poplatek fondu za rok (%)</span><input type="number" id="pen-fee" min="0" max="3" step="0.05" value="0.2" inputmode="decimal"></label>
           </div>
-          <p class="muted">At 65, women in Czechia live on average another 20.8 years and men 17.1 (ČSÚ, 2025). Anyone born after 1988 retires at 67.</p>
+          <p class="muted">V 65 letech čeká ženy v Česku v průměru ještě 20,8 roku života a muže 17,1 (ČSÚ, 2025). Kdo se narodil po roce 1988, jde do důchodu v 67.</p>
         </details>
         <div id="pen-out" aria-live="polite"></div>
       </div>
-      <p>It isn't a fair fight either way, so here is what the numbers leave out:</p>
+      <p>Férové srovnání to není ani jedním směrem, takže tady je, co čísla vynechávají:</p>
       <ul>
-        <li><b>The state pays today's pensioners</b> with today's insurance. Nothing is saved for you; you can't take your part out and invest it, and if everyone did, today's pensioners would get nothing.</li>
-        <li><b>The state pension does more</b> than pay for old age: it covers disability and widows' and orphans' pensions, it's raised every year and it lasts as long as you live.</li>
-        <li><b>The fund is in dollars</b> and the history is American: real returns after US inflation. A koruna saver also carries the exchange rate, which helped in some decades and hurt in others.</li>
-        <li><b>The past isn't a promise.</b> The best and worst stretches show how wide it can go. Nobody knows which one you'd get.</li>
-        <li>The state pension here is a rough estimate from the formula in the law, with your pay at the same level against the average wage your whole working life and the rules as they'll stand after 2034. Your own estimate is in the <a href="https://www.cssz.gov.cz/web/cz/informativni-duchodova-aplikace-ida-" rel="noopener">ČSSZ pension app</a>.</li>
+        <li><b>Stát platí dnešní důchodce</b> z dnešního pojištění. Nic se pro tebe nespoří; svůj díl si nemůžeš vybrat a investovat, a kdyby to udělali všichni, dnešní důchodci by nedostali nic.</li>
+        <li><b>Státní důchod umí víc</b> než platit stáří: kryje invaliditu, vdovské, vdovecké a sirotčí důchody, každý rok se zvyšuje a vyplácí se, dokud žiješ.</li>
+        <li><b>Fond je v dolarech</b> a historie je americká: skutečné výnosy po americké inflaci. Kdo spoří v korunách, nese navíc kurz, který v některých desetiletích pomáhal a v jiných škodil.</li>
+        <li><b>Minulost není slib.</b> Nejlepší a nejhorší období ukazují, jak široké to rozpětí je. Nikdo neví, které by vyšlo tobě.</li>
+        <li>Státní důchod je tady hrubý odhad podle vzorce v zákoně, s tvou mzdou celý pracovní život na stejné úrovni vůči průměrné mzdě a s pravidly, jak budou platit po roce 2034. Svůj vlastní odhad najdeš v <a href="https://www.cssz.gov.cz/web/cz/informativni-duchodova-aplikace-ida-" rel="noopener">důchodové aplikaci ČSSZ</a>.</li>
       </ul>
 
-      <h2 id="subscriptions">What your subscriptions really cost</h2>
-      <p>A few hundred a month doesn't feel like much. Write down what you pay every month (streaming, music, cloud, apps, the gym) and see what it adds up to over the years, and what the same money would have become in the S&amp;P 500 instead.</p>
+      <h2 id="subscriptions">Kolik tě doopravdy stojí předplatné</h2>
+      <p>Pár stovek měsíčně nevypadá jako moc. Zapiš si, co platíš každý měsíc (streaming, hudbu, cloud, aplikace, posilovnu) a uvidíš, kolik to dá za roky, a co by se ze stejných peněz stalo v S&amp;P 500.</p>
       <div class="inf-tool sub-tool" id="sub">
         <div id="sub-rows"></div>
-        <p><button type="button" class="btn small ghost" id="sub-add">+ Add another</button></p>
+        <p><button type="button" class="btn small ghost" id="sub-add">+ Přidat další</button></p>
         <div id="sub-out" aria-live="polite"></div>
       </div>
-      <p class="muted">Not a reason to cancel everything. Some of it is worth every koruna. It's just good to see the number.</p>
+      <p class="muted">Není to důvod všechno zrušit. Něco z toho stojí za každou korunu. Jen je dobré to číslo vidět.</p>
 
-      <h2 id="how">How it's counted</h2>
-      <p>Every year the Czech Statistical Office measures how much more the same basket of goods and services cost on average than the year before. Chain those years together and you get how prices moved between any two of them. The latest full year here is <span id="inf-last">2025</span>.</p>
-      <p>It's an average. Your own basket can be different: rent, energy and food went up faster than electronics, for example.</p>
+      <h2 id="how">Jak se to počítá</h2>
+      <p>Český statistický úřad každý rok měří, o kolik víc stál stejný koš zboží a služeb v průměru než rok předtím. Když ty roky navážeš za sebe, dostaneš, jak se ceny pohnuly mezi kterýmikoli dvěma z nich. Poslední celý rok je tady <span id="inf-last">2025</span>.</p>
+      <p>Je to průměr. Tvůj vlastní koš může být jiný: nájem, energie a jídlo zdražovaly třeba rychleji než elektronika.</p>
 
-      <h2 id="why">Why it's on a Bitcoin page</h2>
-      <p>Inflation is a quiet tax. Nobody votes on it and it doesn't show up on any payslip, but every koruna you keep buys a little less each year. The Czech National Bank aims for prices to go up about 2 % a year, so losing value is part of the plan, not an accident.</p>
-      <p><a href="bitcoin-monero.html">Bitcoin</a> works the other way. How many coins there will ever be, a little under 21 million (see the <a href="halving.html">halving calculator</a>), is written in the rules every node checks, and nobody can print more. That doesn't make its price stable: it jumps up and down a lot. It's a different deal, not a safe one. Make up your own mind, and see <a href="tax-day.html">your tax freedom day</a> for the taxes you do see.</p>
+      <h2 id="why">Proč je to u Bitcoinu</h2>
+      <p>Inflace je tichá daň. Nikdo o ní nehlasuje a na výplatní pásce ji neuvidíš, ale každá koruna, kterou si necháš, koupí rok od roku o něco míň. Česká národní banka chce, aby ceny rostly zhruba o 2 % ročně, takže ztráta hodnoty je součást plánu, ne nehoda.</p>
+      <p><a href="bitcoin-monero.html">Bitcoin</a> funguje obráceně. Kolik mincí kdy bude, necelých 21 milionů (viz <a href="halving.html">kalkulačka halvingu</a>), je zapsané v pravidlech, která kontroluje každý uzel, a nikdo nemůže natisknout další. Stabilní cenu mu to nedává: skáče hodně nahoru i dolů. Je to jiná dohoda, ne bezpečná. Udělej si vlastní názor a na daně, které vidíš, se podívej na <a href="tax-day.html">svůj den daňové svobody</a>.</p>
 
       <div class="sources">
-        <h3 id="sources">Sources</h3>
+        <h3 id="sources">Zdroje</h3>
         <ul>
-          <li><a href="https://csu.gov.cz/mira_inflace" rel="noopener">Czech Statistical Office (ČSÚ)</a>: yearly inflation rate, the rise of the average yearly consumer price index, 2000–2025</li>
-          <li><a href="https://www.spglobal.com/spdji/en/indices/equity/sp-500/" rel="noopener">S&amp;P Dow Jones Indices</a>: the S&amp;P 500</li>
-          <li><a href="https://shillerdata.com/" rel="noopener">Robert Shiller's stock market data</a>, as <a href="https://github.com/datasets/s-and-p-500" rel="noopener">a data file</a>: the S&amp;P 500, its dividends and US inflation every month since 1871; the down years and the 20-year stretches are counted from it</li>
-          <li><a href="https://www.cnb.cz/cs/financni-trhy/devizovy-trh/kurzy-devizoveho-trhu/kurzy-devizoveho-trhu/" rel="noopener">Czech National Bank</a>: koruna/dollar rates, December averages</li>
-          <li><a href="https://github.com/datasets/gold-prices" rel="noopener">Gold prices</a>, monthly in dollars</li>
-          <li><a href="https://www.zakonyprolidi.cz/cs/2011-427" rel="noopener">Pension Savings Act 427/2011</a>, § 14: the state contribution; § 60: fee limits</li>
-          <li><a href="https://www.zakonyprolidi.cz/cs/1995-155" rel="noopener">Pension Insurance Act 155/1995</a>, § 15, § 32, § 33, § 34: how the state pension is counted, retirement age</li>
-          <li><a href="https://www.zakonyprolidi.cz/cs/1992-589" rel="noopener">Social Insurance Act 589/1992</a>, § 7: 21.5 % and 6.5 % for pensions</li>
-          <li><a href="https://statistikaamy.csu.gov.cz/nadeje-doziti-v-duchodovem-veku" rel="noopener">ČSÚ: life expectancy at retirement age</a> (2025)</li>
-          <li><a href="https://www.cnb.cz/en/monetary-policy/inflation-target/" rel="noopener">Czech National Bank</a>: the 2 % inflation target</li>
-          <li><a href="https://www.zakonyprolidi.cz/cs/1992-586" rel="noopener">Income Tax Act 586/1992</a>, § 36: 15 % tax on interest</li>
-          <li><a href="https://bitcoin.org/bitcoin.pdf" rel="noopener">The Bitcoin paper</a> and <a href="https://github.com/bitcoin/bitcoin/blob/master/src/consensus/amount.h" rel="noopener">Bitcoin Core, consensus/amount.h</a>: the 21 million limit</li>
+          <li><a href="https://csu.gov.cz/mira_inflace" rel="noopener">Český statistický úřad (ČSÚ)</a>: míra inflace vyjádřená přírůstkem průměrného ročního indexu spotřebitelských cen, 2000–2025</li>
+          <li><a href="https://www.spglobal.com/spdji/en/indices/equity/sp-500/" rel="noopener">S&amp;P Dow Jones Indices</a>: index S&amp;P 500</li>
+          <li><a href="https://shillerdata.com/" rel="noopener">Data Roberta Shillera</a>, jako <a href="https://github.com/datasets/s-and-p-500" rel="noopener">datový soubor</a>: S&amp;P 500, jeho dividendy a americká inflace po měsících od roku 1871; roky poklesu a dvacetiletá období jsou spočítané z nich</li>
+          <li><a href="https://www.cnb.cz/cs/financni-trhy/devizovy-trh/kurzy-devizoveho-trhu/kurzy-devizoveho-trhu/" rel="noopener">Česká národní banka</a>: kurz koruny k dolaru, prosincové průměry</li>
+          <li><a href="https://github.com/datasets/gold-prices" rel="noopener">Ceny zlata</a>, měsíčně v dolarech</li>
+          <li><a href="https://www.zakonyprolidi.cz/cs/2011-427" rel="noopener">Zákon o doplňkovém penzijním spoření 427/2011 Sb.</a>, § 14: státní příspěvek; § 60: stropy poplatků</li>
+          <li><a href="https://www.zakonyprolidi.cz/cs/1995-155" rel="noopener">Zákon o důchodovém pojištění 155/1995 Sb.</a>, § 15, § 32, § 33, § 34: výpočet důchodu, důchodový věk</li>
+          <li><a href="https://www.zakonyprolidi.cz/cs/1992-589" rel="noopener">Zákon o pojistném na sociální zabezpečení 589/1992 Sb.</a>, § 7: 21,5 % a 6,5 % na důchody</li>
+          <li><a href="https://www.zakonyprolidi.cz/cs/2025-365" rel="noopener">Nařízení vlády 365/2025 Sb.</a>: průměrná mzda pro rok 2026, 48 967 Kč, ze které se počítají redukční hranice a základní výměra</li>
+          <li><a href="https://statistikaamy.csu.gov.cz/nadeje-doziti-v-duchodovem-veku" rel="noopener">ČSÚ: naděje dožití v důchodovém věku</a> (2025)</li>
+          <li><a href="https://www.cnb.cz/cs/menova-politika/inflacni-cil/" rel="noopener">Česká národní banka</a>: inflační cíl 2 %</li>
+          <li><a href="https://www.zakonyprolidi.cz/cs/1992-586" rel="noopener">Zákon o daních z příjmů 586/1992 Sb.</a>, § 36: 15% daň z úroků</li>
+          <li><a href="https://bitcoin.org/bitcoin.pdf" rel="noopener">Bitcoinový whitepaper</a> a <a href="https://github.com/bitcoin/bitcoin/blob/master/src/consensus/amount.h" rel="noopener">Bitcoin Core, consensus/amount.h</a>: limit 21 milionů</li>
         </ul>
       </div>
     </div>

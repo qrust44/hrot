@@ -17,8 +17,8 @@
   const $ = id => document.getElementById(id);
   const out = $("td-out");
   let fuelKind = "petrol";
-  const kc = n => Math.round(n).toLocaleString("en-GB").replace(/,/g, " ") + " Kč";
-  const pct = n => (n * 100).toFixed(1) + " %";
+  const kc = n => Math.round(n).toLocaleString("cs-CZ").replace(/\s/g, " ") + " Kč";
+  const pct = n => (n * 100).toFixed(1).replace(".", ",") + " %";
 
   function calc(g, kids, spend, free, low, litres) {
     const year = g * 12;
@@ -38,20 +38,20 @@
     const vat = withVat * ((1 - low) * R.vat / (1 + R.vat) + low * R.vatLow / (1 + R.vatLow));
     const fuel = litres * 12 * R.fuel[fuelKind];
     const parts = [
-      ["Social insurance, your employer", erSoc, "s1"],
-      ["Health insurance, your employer", erHi, "s2"],
-      ["Social insurance, you", eeSoc, "s3"],
-      ["Health insurance, you", eeHi, "s4"],
-      [tax < 0 ? "Income tax (the state pays you a bonus)" : "Income tax", tax, "s5"],
-      ["VAT in what you buy", vat, "s6"],
-      ["Fuel tax", fuel, "s7"],
+      ["Sociální pojištění, zaměstnavatel", erSoc, "s1"],
+      ["Zdravotní pojištění, zaměstnavatel", erHi, "s2"],
+      ["Sociální pojištění, ty", eeSoc, "s3"],
+      ["Zdravotní pojištění, ty", eeHi, "s4"],
+      [tax < 0 ? "Daň z příjmu (stát ti vyplácí bonus)" : "Daň z příjmu", tax, "s5"],
+      ["DPH v tom, co kupuješ", vat, "s6"],
+      ["Spotřební daň z paliv", fuel, "s7"],
     ];
     const state = parts.reduce((a, p) => a + p[1], 0);
     return { cost, net, state, parts, share: state / cost, kept: cost - state };
   }
 
   const dateOf = n => { const d = new Date(Date.UTC(Y, 0, 1)); d.setUTCDate(d.getUTCDate() + n); return d; };
-  const fmtDate = d => d.toLocaleDateString("en-GB", { day: "numeric", month: "long", timeZone: "UTC" });
+  const fmtDate = d => d.toLocaleDateString("cs-CZ", { day: "numeric", month: "long", timeZone: "UTC" });
 
   function render(e) {
     const g = Math.max(0, +$("td-gross").value || 0);
@@ -61,26 +61,26 @@
     $("td-spend-v").textContent = $("td-spend").value + " %";
     $("td-free-v").textContent = $("td-free").value + " %";
     $("td-low-v").textContent = $("td-low").value + " %";
-    if (!g) { out.innerHTML = '<p class="muted">Type in your gross pay to see your day.</p>'; return; }
+    if (!g) { out.innerHTML = '<p class="muted">Zadej hrubou mzdu a uvidíš svůj den.</p>'; return; }
     const r = calc(g, kids, spend, free, low, litres);
     const share = Math.min(Math.max(r.share, 0), 1);
     const days = Math.round(share * 365);
     const free1 = dateOf(days);                       // the first day that's yours
     const pos = r.parts.filter(p => p[1] > 0);
     out.innerHTML = `
-      <div class="td-day"><span class="td-k">Your tax freedom day in ${Y}</span><b class="td-date">${days >= 365 ? "never" : fmtDate(free1)}</b>
-        <span class="td-sub">Until then, <b>${days} days</b> of your year's work go to the state.</span></div>
-      <div class="td-cal" aria-hidden="true">${Array.from({ length: 12 }, (_, m) => { const a = Date.UTC(Y, m, 1), b = Date.UTC(Y, m + 1, 1), d0 = Date.UTC(Y, 0, 1); const s = (a - d0) / 864e5, e = (b - d0) / 864e5; const f = Math.min(Math.max((days - s) / (e - s), 0), 1); return `<span><i style="--f:${f}"></i><em>${new Date(a).toLocaleDateString("en-GB", { month: "short", timeZone: "UTC" })}</em></span>`; }).join("")}</div>
-      <div class="td-bar" role="img" aria-label="Of every 100 Kč your work costs, ${(share * 100).toFixed(0)} go to the state">${pos.map(p => `<i class="${p[2]}" style="flex:${p[1]}" title="${p[0]}: ${kc(p[1])} a year"></i>`).join("")}<i class="keep" style="flex:${Math.max(r.kept, 0)}" title="Yours: ${kc(r.kept)} a year"></i></div>
-      <p class="td-big">Of every <b>100 Kč</b> your work costs, <b>${(share * 100).toFixed(0)} Kč</b> go to the state.</p>
+      <div class="td-day"><span class="td-k">Tvůj den daňové svobody v roce ${Y}</span><b class="td-date">${days >= 365 ? "nikdy" : fmtDate(free1)}</b>
+        <span class="td-sub">Do té doby jde <b>${days} ${days === 1 ? "den" : days < 5 && days > 1 ? "dny" : "dní"}</b> tvé roční práce státu.</span></div>
+      <div class="td-cal" aria-hidden="true">${Array.from({ length: 12 }, (_, m) => { const a = Date.UTC(Y, m, 1), b = Date.UTC(Y, m + 1, 1), d0 = Date.UTC(Y, 0, 1); const s = (a - d0) / 864e5, e = (b - d0) / 864e5; const f = Math.min(Math.max((days - s) / (e - s), 0), 1); return `<span><i style="--f:${f}"></i><em>${["led","úno","bře","dub","kvě","čvn","čvc","srp","zář","říj","lis","pro"][m]}</em></span>`; }).join("")}</div>
+      <div class="td-bar" role="img" aria-label="Ze každých 100 Kč, které tvoje práce stojí, jde ${(share * 100).toFixed(0)} Kč státu">${pos.map(p => `<i class="${p[2]}" style="flex:${p[1]}" title="${p[0]}: ${kc(p[1])} za rok"></i>`).join("")}<i class="keep" style="flex:${Math.max(r.kept, 0)}" title="Tvoje: ${kc(r.kept)} za rok"></i></div>
+      <p class="td-big">Ze každých <b>100 Kč</b>, které tvoje práce stojí, jde <b>${(share * 100).toFixed(0)} Kč</b> státu.</p>
       <dl class="td-sum">
-        <div><dt>Your work costs your employer</dt><dd>${kc(r.cost / 12)} a month</dd></div>
-        <div><dt>Lands on your account</dt><dd>${kc(r.net / 12)} a month</dd></div>
-        <div><dt>The state gets, in all</dt><dd>${kc(r.state / 12)} a month</dd></div>
+        <div><dt>Zaměstnavatele stojíš</dt><dd>${kc(r.cost / 12)} měsíčně</dd></div>
+        <div><dt>Přijde ti na účet</dt><dd>${kc(r.net / 12)} měsíčně</dd></div>
+        <div><dt>Stát dostane celkem</dt><dd>${kc(r.state / 12)} měsíčně</dd></div>
       </dl>
-      <table class="td-tab"><caption class="sr-only">Where it goes, a year</caption><tbody>
+      <table class="td-tab"><caption class="sr-only">Kam to jde, za rok</caption><tbody>
         ${r.parts.filter(p => p[1] !== 0).map(p => `<tr><th scope="row"><i class="${p[2]}"></i>${p[0]}</th><td>${kc(p[1])}</td><td>${pct(p[1] / r.cost)}</td></tr>`).join("")}
-        <tr class="td-tot"><th scope="row">Together, a year</th><td>${kc(r.state)}</td><td>${pct(r.share)}</td></tr>
+        <tr class="td-tot"><th scope="row">Celkem za rok</th><td>${kc(r.state)}</td><td>${pct(r.share)}</td></tr>
       </tbody></table>`;
     if (e && window.qrAch) qrAch.unlock("taxday");   // only once you've typed something
   }

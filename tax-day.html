@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="cs">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Tax freedom day — Hrot</title>
-  <meta name="description" content="Type in your gross pay and see the day you stop working for the state, from the 2026 Czech rules for employees. Runs in your browser.">
+  <title>Den daňové svobody — Hrot</title>
+  <meta name="description" content="Zadej hrubou mzdu a uvidíš den, kdy přestáváš pracovat pro stát. Podle českých pravidel pro zaměstnance v roce 2026. Počítá se jen v prohlížeči.">
   <!-- share preview -->
   <link rel="canonical" href="https://hrot.org/tax-day.html">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -14,13 +14,13 @@
   <link rel="icon" type="image/png" sizes="192x192" href="assets/ui/hrot-star-192.png">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Hrot">
-  <meta property="og:title" content="Tax freedom day — Hrot">
-  <meta property="og:description" content="Type in your gross pay and see the day you stop working for the state, from the 2026 Czech rules for employees. Runs in your browser.">
+  <meta property="og:title" content="Den daňové svobody — Hrot">
+  <meta property="og:description" content="Zadej hrubou mzdu a uvidíš den, kdy přestáváš pracovat pro stát. Podle českých pravidel pro zaměstnance v roce 2026. Počítá se jen v prohlížeči.">
   <meta property="og:url" content="https://hrot.org/tax-day.html">
-  <meta property="og:image" content="https://hrot.org/og/tax-day.jpg?v=mxzlojrp">
+  <meta property="og:image" content="https://hrot.org/og/tax-day.jpg?v=my07aryq">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Tax freedom day, on Hrot's site">
+  <meta property="og:image:alt" content="Den daňové svobody, on Hrot's site">
   <meta name="twitter:card" content="summary_large_image">
   <!-- /share preview -->
   <meta name="author" content="Hrot">
@@ -53,50 +53,51 @@
 <main>
   <div class="wrap page">
 
-    <div class="content" data-title="Tax freedom day">
-      <h1>Tax freedom day<span class="dot">.</span></h1>
-      <p class="lead">Every year there's a day when you stop working for the state and start working for yourself. Type in your gross pay and see <b class="hl">your own date</b>, counted from the 2026 Czech rules for employees.</p>
-      <p class="muted">It runs in your browser. Nothing you type is saved or sent anywhere.</p>
+    <div class="content" data-title="Den daňové svobody">
+      <h1>Den daňové svobody<span class="dot">.</span></h1>
+      <p class="lead">Každý rok přijde den, kdy přestaneš pracovat pro stát a začneš pracovat pro sebe. Zadej hrubou mzdu a uvidíš <b class="hl">svoje vlastní datum</b>, spočítané podle českých pravidel pro zaměstnance v roce 2026.</p>
+      <p class="muted">Počítá se jen v tvém prohlížeči. Nic z toho, co zadáš, se neukládá ani nikam neposílá.</p>
 
-      <h2 id="try">Your day</h2>
+      <h2 id="try">Tvůj den</h2>
       <div class="td-tool" id="td">
         <div class="td-grid">
-          <label class="td-in"><span>Gross pay a month (Kč)</span><input type="number" id="td-gross" min="0" step="500" value="50000" inputmode="numeric"></label>
-          <label class="td-in"><span>Children you claim</span><select id="td-kids"><option value="0">None</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></label>
+          <label class="td-in"><span>Hrubá mzda za měsíc (Kč)</span><input type="number" id="td-gross" min="0" step="500" value="50000" inputmode="numeric"></label>
+          <label class="td-in"><span>Děti, na které uplatňuješ slevu</span><select id="td-kids"><option value="0">Žádné</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></label>
         </div>
         <details class="td-more">
-          <summary>What you spend (for VAT and fuel tax)</summary>
+          <summary>Co utratíš (kvůli DPH a spotřební dani z paliv)</summary>
           <div class="td-grid">
-            <label class="td-in"><span>Share of your net pay you spend: <b id="td-spend-v">85 %</b></span><input type="range" id="td-spend" min="0" max="100" step="5" value="85"></label>
-            <label class="td-in"><span>Of that, without VAT (rent, insurance, bank fees): <b id="td-free-v">30 %</b></span><input type="range" id="td-free" min="0" max="80" step="5" value="30"></label>
-            <label class="td-in"><span>Of the rest, at the lower 12 % rate (food, medicine, transport, books): <b id="td-low-v">35 %</b></span><input type="range" id="td-low" min="0" max="100" step="5" value="35"></label>
-            <label class="td-in"><span>Petrol or diesel a month (litres)</span><input type="number" id="td-fuel" min="0" step="5" value="0" inputmode="numeric"></label>
+            <label class="td-in"><span>Kolik z čisté mzdy utratíš: <b id="td-spend-v">85 %</b></span><input type="range" id="td-spend" min="0" max="100" step="5" value="85"></label>
+            <label class="td-in"><span>Z toho bez DPH (nájem, pojištění, poplatky bance): <b id="td-free-v">30 %</b></span><input type="range" id="td-free" min="0" max="80" step="5" value="30"></label>
+            <label class="td-in"><span>Ze zbytku ve snížené sazbě 12 % (jídlo, léky, doprava, knihy): <b id="td-low-v">35 %</b></span><input type="range" id="td-low" min="0" max="100" step="5" value="35"></label>
+            <label class="td-in"><span>Benzín nebo nafta za měsíc (litry)</span><input type="number" id="td-fuel" min="0" step="5" value="0" inputmode="numeric"></label>
           </div>
-          <div class="seg" role="group" aria-label="Fuel"><button type="button" data-fuel="petrol" aria-pressed="true">Petrol</button><button type="button" data-fuel="diesel" aria-pressed="false">Diesel</button></div>
+          <div class="seg" role="group" aria-label="Palivo"><button type="button" data-fuel="petrol" aria-pressed="true">Benzín</button><button type="button" data-fuel="diesel" aria-pressed="false">Nafta</button></div>
         </details>
         <div id="td-out" aria-live="polite"></div>
       </div>
 
-      <h2 id="how">How it's counted</h2>
-      <p>The starting point is what your work really costs: your gross pay plus what your employer pays on top of it. That's the money you earn, even though part of it never shows up on your payslip.</p>
+      <h2 id="how">Jak se to počítá</h2>
+      <p>Výchozí číslo je, kolik tvoje práce doopravdy stojí: hrubá mzda plus to, co za tebe navíc odvádí zaměstnavatel. To jsou peníze, které si vyděláš, i když část z nich na výplatní pásce nikdy neuvidíš.</p>
       <ul>
-        <li><b>Your employer pays</b> 24.8 % social insurance and 9 % health insurance on top of your gross pay.</li>
-        <li><b>You pay</b> 7.1 % social insurance, 4.5 % health insurance and income tax: 15 %, or 23 % on the part of the year's pay above 36 times the average wage. The tax is lowered by the basic credit of 30,840 Kč a year and by the credit for each child.</li>
-        <li><b>When you spend</b>, VAT is hidden in the price: 21 %, or 12 % on some goods. Inside a price that means 17.4 % or 10.7 % of what you pay. Every litre of petrol also carries 12.84 Kč of excise tax (diesel 9.95 Kč).</li>
+        <li><b>Zaměstnavatel platí</b> navíc k hrubé mzdě 24,8 % na sociální pojištění a 9 % na zdravotní.</li>
+        <li><b>Ty platíš</b> 7,1 % sociální pojištění, 4,5 % zdravotní a daň z příjmu: 15 %, nebo 23 % z části ročního příjmu nad 36násobek průměrné mzdy. Daň snižuje základní sleva 30 840 Kč za rok a sleva na každé dítě.</li>
+        <li><b>Když utrácíš</b>, v ceně je schované DPH: 21 %, u některého zboží 12 %. Z ceny, kterou zaplatíš, je to 17,4 % nebo 10,7 %. V každém litru benzínu je navíc 12,84 Kč spotřební daně (u nafty 9,95 Kč).</li>
       </ul>
-      <p>The share of all that which goes to the state, spread over 365 days, gives your date. Social insurance stops counting above 48 times the average wage a year, so very high pay gets a slightly earlier day.</p>
-      <p>Left out on purpose: tax on alcohol and tobacco, property tax, road tax, fees, and <a href="inflation.html">inflation</a>, which quietly takes value from the money you keep. With them your day would come later, not sooner.</p>
-      <p class="muted">For employees with one job and a regular wage. Self-employed people pay differently and are not covered here. It's an estimate to see the size of things, not a tax return.</p>
+      <p>Podíl, který z toho všeho dostane stát, rozpočítaný na 365 dní, dá tvoje datum. Sociální pojištění se nad 48násobek průměrné mzdy za rok už neplatí, takže velmi vysoký příjem má den o něco dřív.</p>
+      <p>Schválně vynechané: daň z alkoholu a tabáku, daň z nemovitosti, silniční daň, poplatky a <a href="inflation.html">inflace</a>, která potichu bere hodnotu penězům, co si necháš. S nimi by tvůj den přišel později, ne dřív.</p>
+      <p class="muted">Pro zaměstnance s jedním pracovním poměrem a pravidelnou mzdou. OSVČ platí jinak a tady nejsou. Je to odhad, aby bylo vidět, o jakých částkách se bavíme, ne daňové přiznání.</p>
 
       <div class="sources">
-        <h3 id="sources">Sources</h3>
+        <h3 id="sources">Zdroje</h3>
         <ul>
-          <li><a href="https://www.zakonyprolidi.cz/cs/1992-586" rel="noopener">Income Tax Act 586/1992</a>: § 16 rates, § 35ba the basic credit, § 35c credits for children</li>
-          <li><a href="https://www.zakonyprolidi.cz/cs/1992-589" rel="noopener">Social Insurance Act 589/1992</a>: § 7 rates, § 15a the yearly ceiling</li>
-          <li><a href="https://www.zakonyprolidi.cz/cs/1992-592" rel="noopener">Health Insurance Act 592/1992</a>: § 2, 13.5 %; <a href="https://www.zakonyprolidi.cz/cs/1997-48" rel="noopener">Act 48/1997</a>, § 9: one third you, two thirds your employer</li>
-          <li><a href="https://www.zakonyprolidi.cz/cs/2004-235" rel="noopener">VAT Act 235/2004</a>, § 47: 21 % and 12 %</li>
-          <li><a href="https://www.zakonyprolidi.cz/cs/2003-353" rel="noopener">Excise Tax Act 353/2003</a>, § 48: petrol and diesel</li>
-          <li id="td-src-avg"><a href="https://www.cssz.gov.cz/" rel="noopener">ČSSZ</a>: the average wage for 2026, 48,967 Kč a month, and the minimum wage, 22,400 Kč a month</li>
+          <li><a href="https://www.zakonyprolidi.cz/cs/1992-586" rel="noopener">Zákon o daních z příjmů 586/1992 Sb.</a>: § 16 sazby, § 35ba základní sleva, § 35c slevy na děti</li>
+          <li><a href="https://www.zakonyprolidi.cz/cs/1992-589" rel="noopener">Zákon o pojistném na sociální zabezpečení 589/1992 Sb.</a>: § 7 sazby, § 15a roční strop</li>
+          <li><a href="https://www.zakonyprolidi.cz/cs/1992-592" rel="noopener">Zákon o pojistném na zdravotní pojištění 592/1992 Sb.</a>: § 2, 13,5 %; <a href="https://www.zakonyprolidi.cz/cs/1997-48" rel="noopener">zákon 48/1997 Sb.</a>, § 9: třetinu platíš ty, dvě třetiny zaměstnavatel</li>
+          <li><a href="https://www.zakonyprolidi.cz/cs/2004-235" rel="noopener">Zákon o DPH 235/2004 Sb.</a>, § 47: 21 % a 12 %</li>
+          <li><a href="https://www.zakonyprolidi.cz/cs/2003-353" rel="noopener">Zákon o spotřebních daních 353/2003 Sb.</a>, § 48: benzín a nafta</li>
+          <li id="td-src-avg"><a href="https://www.zakonyprolidi.cz/cs/2025-365" rel="noopener">Nařízení vlády 365/2025 Sb.</a>: průměrná mzda pro rok 2026, 46 278 Kč × 1,0581 = 48 967 Kč měsíčně (<a href="https://www.cssz.gov.cz/web/cz/-/prehled-nejdulezitejsich-udaju-pro-socialni-zabezpeceni-v-roce-2026" rel="noopener">přehled ČSSZ</a>)</li>
+          <li><a href="https://www.zakonyprolidi.cz/cs/2025-356" rel="noopener">Sdělení MPSV 356/2025 Sb.</a>: minimální mzda pro rok 2026, 22 400 Kč měsíčně</li>
         </ul>
       </div>
     </div>

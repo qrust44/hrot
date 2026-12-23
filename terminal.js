@@ -48,8 +48,8 @@
           ["timeline", "timeline.html", "Bitcoin year by year, with sources."],
           ["halving", "halving.html", "How far the next halving is, from the rules."]]],
         ["the-korunas-around-them", "bitcoin-monero.html#korunas", "What the state takes and what inflation eats.", [
-          ["tax-freedom-day", "tax-day.html", "The day you stop working for the state, from your own pay."],
-          ["inflation", "inflation.html", "What inflation did to your korunas since 2000."]]]]]]],
+          ["den-danove-svobody", "tax-day.html", "Kdy přestáváš pracovat pro stát. In Czech."],
+          ["inflace", "inflation.html", "Co inflace od roku 2000 udělala s korunami. In Czech."]]]]]]],
     ["development", "web-development.html", "What I build and how: website designs, phone apps and browser extensions. I design and test, AI writes the code.", [
       ["approach", "web-development.html#approach", "What it's for first, then the design, the code and a lot of testing."],
       ["websites", "web-development.html#websites", "Website design: before / after redesigns.", [

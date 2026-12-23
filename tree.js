@@ -79,8 +79,8 @@
           T("Halving calculator", "halving", "halving.html", "How far the next halving is, from the rules."),
         ]),
         T("The korunas around them", "korunas/", "bitcoin-monero.html#korunas", "What the state takes and what inflation eats.", [
-          T("Tax freedom day", "tax-day", "tax-day.html", "The day you stop working for the state, from your own pay."),
-          T("Inflation", "inflation", "inflation.html", "What inflation did to your korunas since 2000."),
+          X(T("Den daňové svobody", "tax-day", "tax-day.html", "Kdy přestáváš pracovat pro stát. In Czech."), { lang: "cs" }),
+          X(T("Inflace", "inflation", "inflation.html", "Co inflace od roku 2000 udělala s korunami. In Czech."), { lang: "cs" }),
         ]),
       ]),
     ], "btc"),
