@@ -97,7 +97,7 @@
     "how-its-built": "colophon built jak-je-postaveny tech",
     "changelog": "log zmeny novinky news rss atom feed odber subscribe",
     "mirrors": "mirror zrcadla backup github-pages",
-    "projects": "projekty versions verze status stav sousto panev hraz apps",
+    "projects": "projekty versions verze status stav sousto panev hraz kujon apps",
     "download": "zip stahnout-web",
     "source": "src kod zdrojak github git",
   };

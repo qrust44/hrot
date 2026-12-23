@@ -5,9 +5,17 @@
   <id>https://hrot.org/</id>
   <link rel="alternate" type="text/html" href="https://hrot.org/changelog.html"/>
   <link rel="self" type="application/atom+xml" href="https://hrot.org/feed.xml"/>
-  <updated>2026-12-23T19:36:00+01:00</updated>
+  <updated>2026-12-23T19:43:00+01:00</updated>
   <author><name>Hrot</name><uri>https://hrot.org/</uri></author>
   <icon>https://hrot.org/assets/ui/hrot-star-192.png</icon>
+  <entry>
+    <title>A new project in preparation, now on Projects: Kujon gets you ready for an exam from your own notes, with…</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-23T19:43/0</id>
+    <link href="https://hrot.org/projects.html"/>
+    <updated>2026-12-23T19:43:00+01:00</updated>
+    <category term="new"/>
+    <content type="html">A new project in preparation, now on &lt;a href="https://hrot.org/projects.html"&gt;Projects&lt;/a&gt;: &lt;a href="https://kujon.hrot.org/"&gt;Kujon&lt;/a&gt; gets you ready for an exam from your own notes, with a study plan up to the exam day, flashcards, practice tests and the points you still need for your grade. Free, no account, in Czech for now.</content>
+  </entry>
   <entry>
     <title>Ten darker avatars: black backgrounds, one or two colours, three of them after Hotline Miami, plus HAL,…</title>
     <id>tag:hrot.org,2026:changelog/2026-12-23T19:36/0</id>
@@ -479,13 +487,5 @@
     <updated>2026-12-11T20:06:00+01:00</updated>
     <category term="new"/>
     <content type="html">New Bitcoin address on the Contact page, in Hraz and in Sousto. The old one is gone everywhere.</content>
-  </entry>
-  <entry>
-    <title>The Lab balloon now goes out with a completely unnecessary bang: a white-out, shock rings and a mushroom…</title>
-    <id>tag:hrot.org,2026:changelog/2026-12-10T19:14/0</id>
-    <link href="https://hrot.org/changelog.html"/>
-    <updated>2026-12-10T19:14:00+01:00</updated>
-    <category term="new"/>
-    <content type="html">The Lab balloon now goes out with a completely unnecessary bang: a white-out, shock rings and a mushroom cloud that fills the whole screen.</content>
   </entry>
 </feed>
