@@ -1883,17 +1883,17 @@ html body :is(#own.tgrp, .tl-coins, [data-kd="tl-coins"], .tcard:is([href="plann
 html body :is(#understand.tgrp, [data-kd="tl-btcwork"], .tcard:is([href="timeline.html"], [href="halving.html"])) { --tp: 92, 214, 196; --ti: "◷"; }
 html body :is(#korunas.tgrp, [data-kd="tl-korunas"], .tcard:is([href="tax-day.html"], [href="inflation.html"])) { --tp: 150, 214, 110; --ti: "%"; }
 html body :is(.tl-make, [data-kd="tl-make"], .tcard:is([href="promptcraft.html"], [href="avatar-maker.html"], [href="banner-maker.html"], [href="wallpaper.html"], [href="badge-maker.html"], [href="ascii.html"])) { --tp: 230, 122, 169; --ti: "✎"; }
-html body :is(.tl-toys, [data-kd="tl-toys"], .tcard:is([href="music.html"], [href="life.html"], [href="achievements.html"], [data-terminal])) { --tp: 127, 224, 168; --ti: "✦"; }
+html body :is(.tl-toys, [data-kd="tl-toys"], .tcard:is([href="music.html"], [href="cipher.html"], [href="life.html"], [href="achievements.html"], [data-terminal])) { --tp: 127, 224, 168; --ti: "✦"; }
 html body .qt .qt-k[data-kd] { color: rgb(var(--tp)) !important; font-size: .95em; }
 html body .qt .qt-row.qt-here-now .qt-k[data-kd] { color: #000 !important; }
 html body main .tgrp:is(#clean, #lock, #interactive, #copy, #own, #understand, #korunas) { color: rgb(var(--tp)) !important; }
 html body main .tgrp:is(#clean, #lock, #interactive, #copy, #own, #understand, #korunas) .tg-n { background: rgb(var(--tp)) !important; border-color: rgb(var(--tp)) !important; color: #000 !important; }
 html body main .tgrp:is(#clean, #lock, #interactive, #copy, #own, #understand, #korunas)::after { content: var(--ti); margin-left: 10px; font: .8em var(--dm); }
-html body main .tcard[style*="--tp"], html body main .tcard:is([href="photo-check.html"], [href="doc-check.html"], [href="link-cleaner.html"], [href="qr.html"], [href="accounts.html"], [href="what-sites-see.html"], [href="password.html"], [href="secret-note.html"], [href="checksum.html"], [href="exit-plan.html"], [href="google.html"], [href="takeout.html"], [href="linux-quiz.html"], [href="save-media.html"], [href="planner.html"], [href="inheritance.html"], [href="seed-dice.html"], [href="timeline.html"], [href="halving.html"], [href="tax-day.html"], [href="inflation.html"], [href="promptcraft.html"], [href="avatar-maker.html"], [href="banner-maker.html"], [href="wallpaper.html"], [href="badge-maker.html"], [href="ascii.html"], [href="music.html"], [href="life.html"], [href="achievements.html"], [data-terminal]) {
+html body main .tcard[style*="--tp"], html body main .tcard:is([href="photo-check.html"], [href="doc-check.html"], [href="link-cleaner.html"], [href="qr.html"], [href="accounts.html"], [href="what-sites-see.html"], [href="password.html"], [href="secret-note.html"], [href="checksum.html"], [href="exit-plan.html"], [href="google.html"], [href="takeout.html"], [href="linux-quiz.html"], [href="save-media.html"], [href="planner.html"], [href="inheritance.html"], [href="seed-dice.html"], [href="timeline.html"], [href="halving.html"], [href="tax-day.html"], [href="inflation.html"], [href="promptcraft.html"], [href="avatar-maker.html"], [href="banner-maker.html"], [href="wallpaper.html"], [href="badge-maker.html"], [href="ascii.html"], [href="music.html"], [href="cipher.html"], [href="life.html"], [href="achievements.html"], [data-terminal], [href^="http"], [data-tags], [data-topic]) {
   box-shadow: inset 4px 0 0 rgb(var(--tp)) !important;
 }
-html body main .tcard:is([href$=".html"], [data-terminal]) .tc-tag::before { content: var(--ti, none) !important; opacity: 1; margin-right: 7px; color: rgb(var(--tp, 166, 166, 166)); }
-html body main .tcard:is([href$=".html"], [data-terminal]) .tc-tag { color: rgba(var(--tp, 166, 166, 166), .9) !important; }
+html body main .tcard:is([href$=".html"], [data-terminal], [style*="--tp"], [href^="http"], [data-tags], [data-topic]) .tc-tag::before { content: var(--ti, none) !important; opacity: 1; margin-right: 7px; color: rgb(var(--tp, 166, 166, 166)); }
+html body main .tcard:is([href$=".html"], [data-terminal], [style*="--tp"], [href^="http"], [data-tags], [data-topic]) .tc-tag { color: rgba(var(--tp, 166, 166, 166), .9) !important; }
 html body main .tcard:is(:hover, :focus-visible) .tc-tag::before { color: inherit; }
 
 /* communication and games: small pixel drawings instead of letters (a speech bubble, a game controller) */
@@ -2124,3 +2124,12 @@ html body .sub-row .td-in:first-child { flex: 2; min-width: 150px; }
 html body .sub-row .td-in:nth-child(2) { flex: 1; min-width: 110px; }
 html body .sub-x { min-width: 40px; }
 html body .gl-see { font-size: 13px; white-space: nowrap; }
+
+/* texts and books by topic, sites by other people: the same colour and mark system as the tools */
+html body :is(.tcard[data-tags^="philosophy"], [data-tag="philosophy"]) { --tp: 242, 204, 92; --ti: "∴"; }
+html body :is(.tcard[data-tags^="law"], [data-tag="law"]) { --tp: 122, 168, 255; --ti: "§"; }
+html body :is(.tcard[data-tags^="practical"], [data-tag="practical"]) { --tp: 95, 224, 138; --ti: "✓"; }
+html body :is(.tcard[data-tags^="animals"], [data-tag="animals"]) { --tp: 255, 122, 156; --ti: "♥"; }
+html body :is(.tfilter, #shelf-tags) button[data-tag] > i { color: rgb(var(--tp, 166, 166, 166)); font-style: normal; }
+html body :is(.tfilter, #shelf-tags) button[data-tag][aria-pressed="true"] > i { color: inherit; }
+html body main .tcard[href^="http"] { --tp: 140, 190, 255; --ti: "↗"; }

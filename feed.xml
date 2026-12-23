@@ -5,9 +5,17 @@
   <id>https://hrot.org/</id>
   <link rel="alternate" type="text/html" href="https://hrot.org/changelog.html"/>
   <link rel="self" type="application/atom+xml" href="https://hrot.org/feed.xml"/>
-  <updated>2026-12-23T14:22:00+01:00</updated>
+  <updated>2026-12-23T14:27:00+01:00</updated>
   <author><name>Hrot</name><uri>https://hrot.org/</uri></author>
   <icon>https://hrot.org/assets/ui/hrot-star-192.png</icon>
+  <entry>
+    <title>The coloured marks now reach every card on the site: texts in Research &amp; Writing take the colour and sign…</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-23T14:27/0</id>
+    <link href="https://hrot.org/research.html#texts"/>
+    <updated>2026-12-23T14:27:00+01:00</updated>
+    <category term="fix"/>
+    <content type="html">The coloured marks now reach every card on the site: texts in &lt;a href="https://hrot.org/research.html#texts"&gt;Research &amp;amp; Writing&lt;/a&gt; take the colour and sign of their topic (§ ✓ ∴ ♥), the daily cipher joins the other toys, sites by other people get a ↗, and the cards under &lt;a href="https://hrot.org/save-media.html"&gt;Save video &amp;amp; audio&lt;/a&gt; match where they lead.</content>
+  </entry>
   <entry>
     <title>The Bitcoin &amp; Monero tools look like the tools everywhere else now: cards in three groups (your own coins,…</title>
     <id>tag:hrot.org,2026:changelog/2026-12-23T14:22/0</id>
@@ -479,13 +487,5 @@
     <updated>2026-12-09T14:20:00+01:00</updated>
     <category term="fix"/>
     <content type="html">Hraz has its own address too, &lt;a href="https://hraz.hrot.org/"&gt;hraz.hrot.org&lt;/a&gt;. Old links to the page, the demo and the privacy policy take you there.</content>
-  </entry>
-  <entry>
-    <title>Sousto has its own address, sousto.hrot.org. The old one moves you there and brings your log along.</title>
-    <id>tag:hrot.org,2026:changelog/2026-12-09T14:00/0</id>
-    <link href="https://sousto.hrot.org/"/>
-    <updated>2026-12-09T14:00:00+01:00</updated>
-    <category term="fix"/>
-    <content type="html">Sousto has its own address, &lt;a href="https://sousto.hrot.org/"&gt;sousto.hrot.org&lt;/a&gt;. The old one moves you there and brings your log along.</content>
   </entry>
 </feed>
