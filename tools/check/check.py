@@ -56,6 +56,15 @@ for f in pages:
         if frag and target.endswith(".html") and not DYNAMIC.match(frag) and frag not in ids_of(target):
             bad(f"{f}: link \"{u}\" goes to #{frag}, but {target} has no such id")
 
+# share previews: every page's og:image is a picture that exists; pages with a section have their own (tools/og/make-pages.js)
+for f in glob.glob("*.html"):
+    s = open(f, encoding="utf8").read()
+    m = re.search(r'og:image" content="https://hrot\.org/([^"?]+)', s)
+    if not m: continue
+    if not os.path.exists(m.group(1)): bad(f"{f}: share picture {m.group(1)} doesn't exist (node tools/og/make-pages.js {f})")
+    elif re.search(r'data-sec="(da|web|btc|res|lab|site|con)"', s) and m.group(1) == "og.jpg" and f != "text-template.html":
+        bad(f"{f} has no share picture of its own: run node tools/og/make-pages.js {f}")
+
 # sw.js
 sw = open("sw.js", encoding="utf8").read()
 for x in re.findall(r'"([^"]+\.(?:html|js|css|png|svg|woff2|webmanifest|ico|json|jpg|jpeg|webp|gif|txt|xml))"', sw):
