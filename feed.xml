@@ -5,9 +5,17 @@
   <id>https://hrot.org/</id>
   <link rel="alternate" type="text/html" href="https://hrot.org/changelog.html"/>
   <link rel="self" type="application/atom+xml" href="https://hrot.org/feed.xml"/>
-  <updated>2026-12-24T09:39:00+01:00</updated>
+  <updated>2026-12-24T09:55:00+01:00</updated>
   <author><name>Hrot</name><uri>https://hrot.org/</uri></author>
   <icon>https://hrot.org/assets/ui/hrot-star-192.png</icon>
+  <entry>
+    <title>Panev 1.14.0 has 755 recipes, 232 more than before, mostly where there were few: Hungarian, Vietnamese,…</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-24T09:55/0</id>
+    <link href="https://panev.hrot.org/"/>
+    <updated>2026-12-24T09:55:00+01:00</updated>
+    <category term="new"/>
+    <content type="html">&lt;a href="https://panev.hrot.org/"&gt;Panev&lt;/a&gt; 1.14.0 has 755 recipes, 232 more than before, mostly where there were few: Hungarian, Vietnamese, Korean, Japanese, Chinese and Thai dishes, salads, drinks, desserts and Czech bakery classics like větrník and laskonky. “What can I make with…” now copes with typos, sorting (“fastest”, “most protein”), situations like “after a workout” or “for a hangover”, other names and English words (eggplant, garbanzo, pork chops, chimney cake) and long “without …” lists, and it was tested against hundreds of queries and attempts to break it.</content>
+  </entry>
   <entry>
     <title>Projects shows Panev 1.11.0 and Unruled 1.1.0. Development describes Panev's “What to cook from…”,…</title>
     <id>tag:hrot.org,2026:changelog/2026-12-24T09:39/0</id>
@@ -479,13 +487,5 @@
     <updated>2026-12-17T12:16:00+01:00</updated>
     <category term="new"/>
     <content type="html">The desert wallpaper is a lock + home pair now: the camp asleep on the lock screen, awake once you unlock. In the maker, Lock screen with the Desert background puts the camp to sleep, and the lock screen can now have nothing on it.</content>
-  </entry>
-  <entry>
-    <title>Wallpaper maker: the desert at night as a phone wallpaper for an iPhone 13, and the maker has a Desert…</title>
-    <id>tag:hrot.org,2026:changelog/2026-12-17T12:11/0</id>
-    <link href="https://hrot.org/wallpaper.html#pairs"/>
-    <updated>2026-12-17T12:11:00+01:00</updated>
-    <category term="new"/>
-    <content type="html">&lt;a href="https://hrot.org/wallpaper.html#pairs"&gt;Wallpaper maker&lt;/a&gt;: the desert at night as a phone wallpaper for an iPhone 13, and the maker has a Desert background and an iPhone size, so it can make the very same one.</content>
   </entry>
 </feed>
