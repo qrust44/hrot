@@ -5,9 +5,17 @@
   <id>https://hrot.org/</id>
   <link rel="alternate" type="text/html" href="https://hrot.org/changelog.html"/>
   <link rel="self" type="application/atom+xml" href="https://hrot.org/feed.xml"/>
-  <updated>2026-12-24T07:23:00+01:00</updated>
+  <updated>2026-12-24T08:25:00+01:00</updated>
   <author><name>Hrot</name><uri>https://hrot.org/</uri></author>
   <icon>https://hrot.org/assets/ui/hrot-star-192.png</icon>
+  <entry>
+    <title>Development: Panev 1.11.0 can find dishes by what you have or fancy. In the plan, tap “What can I make…</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-24T08:25/0</id>
+    <link href="https://hrot.org/web-development.html#apps"/>
+    <updated>2026-12-24T08:25:00+01:00</updated>
+    <category term="new"/>
+    <content type="html">&lt;a href="https://hrot.org/web-development.html#apps"&gt;Development&lt;/a&gt;: Panev 1.11.0 can find dishes by what you have or fancy. In the plan, tap “What can I make with…” and write “mushrooms” or “dessert apples”: you get mushroom dishes, or only apple cakes and desserts, with the ingredient shown for each. It knows any word form in Czech and English, groups like fish or cheese, and wishes like quick or vegan.</content>
+  </entry>
   <entry>
     <title>Sousto 1.24.0 has a bell at the top. It says what the 1 on the app icon means (nothing logged yet today),…</title>
     <id>tag:hrot.org,2026:changelog/2026-12-24T07:23/0</id>
@@ -479,13 +487,5 @@
     <updated>2026-12-16T11:15:00+01:00</updated>
     <category term="fix"/>
     <content type="html">The desert landscape: a proper camper van with a lit window and an open door, and the barrel cactus is green now, in bright pink bloom.</content>
-  </entry>
-  <entry>
-    <title>The desert landscape: a bigger van, and cacti that differ from each other, with arms that actually grow…</title>
-    <id>tag:hrot.org,2026:changelog/2026-12-16T11:10/0</id>
-    <link href="https://hrot.org/changelog.html"/>
-    <updated>2026-12-16T11:10:00+01:00</updated>
-    <category term="fix"/>
-    <content type="html">The desert landscape: a bigger van, and cacti that differ from each other, with arms that actually grow out of them.</content>
   </entry>
 </feed>
