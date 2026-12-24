@@ -25,6 +25,14 @@
     <content type="html">Tax freedom day (CZ) explains the cut in diesel excise during 2026, which ends on 31 December.</content>
   </entry>
   <entry>
+    <title>Development: Panev 1.12.0 understands what you mean. “What can I make with…” in the plan takes whole…</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-24T09:30/0</id>
+    <link href="https://hrot.org/web-development.html#apps"/>
+    <updated>2026-12-24T09:30:00+01:00</updated>
+    <category term="new"/>
+    <content type="html">&lt;a href="https://hrot.org/web-development.html#apps"&gt;Development&lt;/a&gt;: Panev 1.12.0 understands what you mean. “What can I make with…” in the plan takes whole sentences like “quick dinner, no meat” or “I've got chicken and rice left”, half-written and everyday words, dishes by name, cuisines, “in the oven”, “under 500 kcal” and “without gluten”, and reads the context: a pie with spinach is savoury, baking chicken means the oven. A new switch, off unless you turn it on, shows protein, carbs, fat, sugar, fibre and salt under every dish.</content>
+  </entry>
+  <entry>
     <title>Development: Panev 1.11.0 can find dishes by what you have or fancy. In the plan, tap “What can I make…</title>
     <id>tag:hrot.org,2026:changelog/2026-12-24T08:25/0</id>
     <link href="https://hrot.org/web-development.html#apps"/>
@@ -479,13 +487,5 @@
     <updated>2026-12-17T12:11:00+01:00</updated>
     <category term="new"/>
     <content type="html">&lt;a href="https://hrot.org/wallpaper.html#pairs"&gt;Wallpaper maker&lt;/a&gt;: the desert at night as a phone wallpaper for an iPhone 13, and the maker has a Desert background and an iPhone size, so it can make the very same one.</content>
-  </entry>
-  <entry>
-    <title>Development: the Hraz card now says the Chrome version also works in Brave, Edge, Opera, Vivaldi and other…</title>
-    <id>tag:hrot.org,2026:changelog/2026-12-17T10:32/0</id>
-    <link href="https://hrot.org/changelog.html"/>
-    <updated>2026-12-17T10:32:00+01:00</updated>
-    <category term="fix"/>
-    <content type="html">Development: the Hraz card now says the Chrome version also works in Brave, Edge, Opera, Vivaldi and other Chromium browsers.</content>
   </entry>
 </feed>
