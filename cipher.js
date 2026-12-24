@@ -111,7 +111,7 @@
     }
     if (p.wd === 2) return `<div class="cy-help"><p class="cy-hk">The turned alphabet</p><div class="cy-strip">${[...A].map(c => `<span><b>${c}</b><i>${atbash(c)}</i></span>`).join("")}</div></div>`;
     if (p.wd === 3) return `<div class="cy-help"><p class="cy-hk">Morse table</p><div class="cy-morse">${[...A].map(c => `<span><b>${c}</b><i>${MORSE[c]}</i></span>`).join("")}</div></div>`;
-    if (p.wd === 4) return `<div class="cy-help"><p class="cy-hk">The square</p><table class="cy-poly"><tr><th></th>${[1, 2, 3, 4, 5].map(i => `<th>${i}</th>`).join("")}</tr>${[0, 1, 2, 3, 4].map(r => `<tr><th>${r + 1}</th>${[0, 1, 2, 3, 4].map(c => `<td>${POLY[r * 5 + c] === "I" ? "I/J" : POLY[r * 5 + c]}</td>`).join("")}</tr>`).join("")}</table></div>`;
+    if (p.wd === 4) return `<div class="cy-help"><p class="cy-hk">The square</p><table class="cy-poly"><tr><td aria-hidden="true"></td>${[1, 2, 3, 4, 5].map(i => `<th>${i}</th>`).join("")}</tr>${[0, 1, 2, 3, 4].map(r => `<tr><th>${r + 1}</th>${[0, 1, 2, 3, 4].map(c => `<td>${POLY[r * 5 + c] === "I" ? "I/J" : POLY[r * 5 + c]}</td>`).join("")}</tr>`).join("")}</table></div>`;
     return `<div class="cy-help"><p class="cy-hk">How a zigzag looks</p><pre class="cy-rail">W . . . E . . . C . . . R . .
 . E . R . D . S . O . E . E .
 . . A . . . I . . . V . . . D</pre><p class="muted">“WE ARE DISCOVERED” over three rows is read as WECR + ERDSOEE + AIVD. To undo it, count how many letters fall on each row, cut the message into those pieces and fill the zigzag back in.</p></div>`;
