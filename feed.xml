@@ -5,9 +5,17 @@
   <id>https://hrot.org/</id>
   <link rel="alternate" type="text/html" href="https://hrot.org/changelog.html"/>
   <link rel="self" type="application/atom+xml" href="https://hrot.org/feed.xml"/>
-  <updated>2026-12-24T10:14:00+01:00</updated>
+  <updated>2026-12-24T10:38:00+01:00</updated>
   <author><name>Hrot</name><uri>https://hrot.org/</uri></author>
   <icon>https://hrot.org/assets/ui/hrot-star-192.png</icon>
+  <entry>
+    <title>Sousto 1.25.0 opens with a new intro: the bitten o drops out of the screen, lands with a bounce and rolls…</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-24T10:38/0</id>
+    <link href="https://sousto.hrot.org/"/>
+    <updated>2026-12-24T10:38:00+01:00</updated>
+    <category term="new"/>
+    <content type="html">&lt;a href="https://sousto.hrot.org/"&gt;Sousto&lt;/a&gt; 1.25.0 opens with a new intro: the bitten o drops out of the screen, lands with a bounce and rolls to the end of the word, and the letters pop up behind it as it passes.</content>
+  </entry>
   <entry>
     <title>Panev 1.14.1 finds a dish by its name even with a typo (“gzapacho”, “shephred pie”), with the words in…</title>
     <id>tag:hrot.org,2026:changelog/2026-12-24T10:14/0</id>
@@ -479,13 +487,5 @@
     <updated>2026-12-23T01:39:00+01:00</updated>
     <category term="fix"/>
     <content type="html">Checked all the projects for anything out of date: new Hraz screenshots from version 1.0.11, Sousto now searches about 530 basic foods and the shared food database is in its description, Hraz says Chrome and Firefox, Panev screenshots are in the site download, and JSZip is on 3.10.2.</content>
-  </entry>
-  <entry>
-    <title>Sites I use: Excalidraw, a whiteboard for quick hand-drawn sketches.</title>
-    <id>tag:hrot.org,2026:changelog/2026-12-20T18:32/0</id>
-    <link href="https://hrot.org/sites.html"/>
-    <updated>2026-12-20T18:32:00+01:00</updated>
-    <category term="new"/>
-    <content type="html">&lt;a href="https://hrot.org/sites.html"&gt;Sites I use&lt;/a&gt;: Excalidraw, a whiteboard for quick hand-drawn sketches.</content>
   </entry>
 </feed>
