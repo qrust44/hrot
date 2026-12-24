@@ -1,0 +1,43 @@
+# Every few hours: reads version.json from Sousto, Panev, Hraz, Kujon and Unruled and, when a project
+# has a new version, writes it into projects.html, adds a changelog line, rebuilds the feed and pushes.
+name: Project versions
+on:
+  schedule:
+    - cron: "23 */3 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: versions
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Read every version.json
+        id: sync
+        run: |
+          python3 tools/versions/sync.py | tee sync.txt
+          if git diff --quiet; then echo "changed=no" >> "$GITHUB_OUTPUT"; else echo "changed=yes" >> "$GITHUB_OUTPUT"; fi
+      - name: Changelog, feed, cache version, check
+        if: steps.sync.outputs.changed == 'yes'
+        run: |
+          python3 tools/versions/log.py sync.txt
+          python3 tools/feed/make.py
+          sed -i "s/const V = \"[^\"]*\"/const V = \"hrot-$(date +%s | sha1sum | cut -c1-8)\"/" sw.js
+          python3 tools/check/check.py
+      - name: Commit and push
+        if: steps.sync.outputs.changed == 'yes'
+        run: |
+          git config user.name "hrot-versions"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add projects.html changelog.html feed.xml sw.js symbol.js
+          git commit -m "Projects: versions from version.json" -m "$(grep -- '->' sync.txt)"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 10; done
+      - name: Rebuild the site
+        if: steps.sync.outputs.changed == 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" || true

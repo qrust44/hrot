@@ -1,6 +1,6 @@
 # Checks the site on every push: links, files, sitemap, feed, version line, Bitcoin address,
 # and every page in a real browser (script errors, missing files, sideways scrolling, accessibility).
-# Once a week it also tries every outside link; a link that is still dead a few minutes later turns the run red.
+# Once a week it also tries every outside link and checks the shared rules in every project's CLAUDE.md; a link that is still dead a few minutes later turns the run red.
 name: Check the site
 on:
   push:
@@ -45,3 +45,6 @@ jobs:
       - uses: actions/checkout@v5
       - name: Outside links
         run: python3 tools/check/check.py --external | tee -a "$GITHUB_STEP_SUMMARY"; exit "${PIPESTATUS[0]}"
+      - name: Shared rules in every project's CLAUDE.md
+        if: always()
+        run: python3 tools/rules/sync.py --check | tee -a "$GITHUB_STEP_SUMMARY"; exit "${PIPESTATUS[0]}"

@@ -5,9 +5,17 @@
   <id>https://hrot.org/</id>
   <link rel="alternate" type="text/html" href="https://hrot.org/changelog.html"/>
   <link rel="self" type="application/atom+xml" href="https://hrot.org/feed.xml"/>
-  <updated>2026-12-24T17:55:00+01:00</updated>
+  <updated>2026-12-25T00:17:00+01:00</updated>
   <author><name>Hrot</name><uri>https://hrot.org/</uri></author>
   <icon>https://hrot.org/assets/ui/hrot-star-192.png</icon>
+  <entry>
+    <title>Projects keeps itself up to date: every three hours it reads each project's version.json and writes the…</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-25T00:17/0</id>
+    <link href="https://hrot.org/projects.html"/>
+    <updated>2026-12-25T00:17:00+01:00</updated>
+    <category term="new"/>
+    <content type="html">&lt;a href="https://hrot.org/projects.html"&gt;Projects&lt;/a&gt; keeps itself up to date: every three hours it reads each project's version.json and writes the new numbers in. Now Sousto 1.25.1, Kujon 1.1.1 and Unruled 1.4.2.</content>
+  </entry>
   <entry>
     <title>Panev 1.17.1 shows a photo of the finished dish: large at the top of a recipe, with its author and…</title>
     <id>tag:hrot.org,2026:changelog/2026-12-24T17:55/0</id>
@@ -479,13 +487,5 @@
     <updated>2026-12-23T02:13:00+01:00</updated>
     <category term="new"/>
     <content type="html">&lt;a href="https://hrot.org/web-development.html#extensions"&gt;Development&lt;/a&gt;: Hraz has a “Try it here” button. It opens the live demo over the page, the real extension running in a pretend browser, with nothing to install.</content>
-  </entry>
-  <entry>
-    <title>The first weekly link check found a dead link: the Monero One source code moved to github.com/bwgh0/MoneroOne.</title>
-    <id>tag:hrot.org,2026:changelog/2026-12-23T02:03/0</id>
-    <link href="https://github.com/bwgh0/MoneroOne"/>
-    <updated>2026-12-23T02:03:00+01:00</updated>
-    <category term="fix"/>
-    <content type="html">The first weekly link check found a dead link: the Monero One source code moved to &lt;a href="https://github.com/bwgh0/MoneroOne"&gt;github.com/bwgh0/MoneroOne&lt;/a&gt;.</content>
   </entry>
 </feed>
