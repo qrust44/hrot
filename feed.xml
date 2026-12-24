@@ -5,9 +5,25 @@
   <id>https://hrot.org/</id>
   <link rel="alternate" type="text/html" href="https://hrot.org/changelog.html"/>
   <link rel="self" type="application/atom+xml" href="https://hrot.org/feed.xml"/>
-  <updated>2026-12-24T08:25:00+01:00</updated>
+  <updated>2026-12-24T09:39:00+01:00</updated>
   <author><name>Hrot</name><uri>https://hrot.org/</uri></author>
   <icon>https://hrot.org/assets/ui/hrot-star-192.png</icon>
+  <entry>
+    <title>Projects shows Panev 1.11.0 and Unruled 1.1.0. Development describes Panev's “What to cook from…”,…</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-24T09:39/0</id>
+    <link href="https://hrot.org/changelog.html"/>
+    <updated>2026-12-24T09:39:00+01:00</updated>
+    <category term="fix"/>
+    <content type="html">Projects shows Panev 1.11.0 and Unruled 1.1.0. Development describes Panev's “What to cook from…”, Sousto's bell and the people in Unruled.</content>
+  </entry>
+  <entry>
+    <title>Tax freedom day (CZ) explains the cut in diesel excise during 2026, which ends on 31 December.</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-24T09:39/1</id>
+    <link href="https://hrot.org/changelog.html"/>
+    <updated>2026-12-24T09:39:00+01:00</updated>
+    <category term="fix"/>
+    <content type="html">Tax freedom day (CZ) explains the cut in diesel excise during 2026, which ends on 31 December.</content>
+  </entry>
   <entry>
     <title>Development: Panev 1.11.0 can find dishes by what you have or fancy. In the plan, tap “What can I make…</title>
     <id>tag:hrot.org,2026:changelog/2026-12-24T08:25/0</id>
@@ -471,21 +487,5 @@
     <updated>2026-12-17T10:32:00+01:00</updated>
     <category term="fix"/>
     <content type="html">Development: the Hraz card now says the Chrome version also works in Brave, Edge, Opera, Vivaldi and other Chromium browsers.</content>
-  </entry>
-  <entry>
-    <title>Development: Panev shares any recipe, as written, as the community changed it or as you made it, as a…</title>
-    <id>tag:hrot.org,2026:changelog/2026-12-17T09:20/0</id>
-    <link href="https://panev.hrot.org/"/>
-    <updated>2026-12-17T09:20:00+01:00</updated>
-    <category term="fix"/>
-    <content type="html">Development: &lt;a href="https://panev.hrot.org/"&gt;Panev&lt;/a&gt; shares any recipe, as written, as the community changed it or as you made it, as a link, text, Markdown, a picture, PDF or a file. A new intro where an egg cracks into the full stop, a clearer dark look, and a smoother link to &lt;a href="https://sousto.hrot.org/"&gt;Sousto&lt;/a&gt; on iPhone and Android. New screenshots.</content>
-  </entry>
-  <entry>
-    <title>The desert landscape: a proper camper van with a lit window and an open door, and the barrel cactus is…</title>
-    <id>tag:hrot.org,2026:changelog/2026-12-16T11:15/0</id>
-    <link href="https://hrot.org/changelog.html"/>
-    <updated>2026-12-16T11:15:00+01:00</updated>
-    <category term="fix"/>
-    <content type="html">The desert landscape: a proper camper van with a lit window and an open door, and the barrel cactus is green now, in bright pink bloom.</content>
   </entry>
 </feed>
