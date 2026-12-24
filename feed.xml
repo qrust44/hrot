@@ -5,9 +5,17 @@
   <id>https://hrot.org/</id>
   <link rel="alternate" type="text/html" href="https://hrot.org/changelog.html"/>
   <link rel="self" type="application/atom+xml" href="https://hrot.org/feed.xml"/>
-  <updated>2026-12-24T09:55:00+01:00</updated>
+  <updated>2026-12-24T10:14:00+01:00</updated>
   <author><name>Hrot</name><uri>https://hrot.org/</uri></author>
   <icon>https://hrot.org/assets/ui/hrot-star-192.png</icon>
+  <entry>
+    <title>Panev 1.14.1 finds a dish by its name even with a typo (“gzapacho”, “shephred pie”), with the words in…</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-24T10:14/0</id>
+    <link href="https://panev.hrot.org/"/>
+    <updated>2026-12-24T10:14:00+01:00</updated>
+    <category term="fix"/>
+    <content type="html">&lt;a href="https://panev.hrot.org/"&gt;Panev&lt;/a&gt; 1.14.1 finds a dish by its name even with a typo (“gzapacho”, “shephred pie”), with the words in another order, or when the name sounds like a kind of dish (“potato salad” is a side). Dinner and lunch now show main dishes first.</content>
+  </entry>
   <entry>
     <title>Panev 1.14.0 has 755 recipes, 232 more than before, mostly where there were few: Hungarian, Vietnamese,…</title>
     <id>tag:hrot.org,2026:changelog/2026-12-24T09:55/0</id>
@@ -479,13 +487,5 @@
     <updated>2026-12-20T18:32:00+01:00</updated>
     <category term="new"/>
     <content type="html">&lt;a href="https://hrot.org/sites.html"&gt;Sites I use&lt;/a&gt;: Excalidraw, a whiteboard for quick hand-drawn sketches.</content>
-  </entry>
-  <entry>
-    <title>The desert wallpaper is a lock + home pair now: the camp asleep on the lock screen, awake once you unlock.…</title>
-    <id>tag:hrot.org,2026:changelog/2026-12-17T12:16/0</id>
-    <link href="https://hrot.org/changelog.html"/>
-    <updated>2026-12-17T12:16:00+01:00</updated>
-    <category term="new"/>
-    <content type="html">The desert wallpaper is a lock + home pair now: the camp asleep on the lock screen, awake once you unlock. In the maker, Lock screen with the Desert background puts the camp to sleep, and the lock screen can now have nothing on it.</content>
   </entry>
 </feed>
