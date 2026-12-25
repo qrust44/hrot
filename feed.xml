@@ -5,9 +5,25 @@
   <id>https://hrot.org/</id>
   <link rel="alternate" type="text/html" href="https://hrot.org/changelog.html"/>
   <link rel="self" type="application/atom+xml" href="https://hrot.org/feed.xml"/>
-  <updated>2026-12-25T20:41:00+01:00</updated>
+  <updated>2026-12-25T21:11:00+01:00</updated>
   <author><name>Hrot</name><uri>https://hrot.org/</uri></author>
   <icon>https://hrot.org/assets/ui/hrot-star-192.png</icon>
+  <entry>
+    <title>Panev on Development and Projects is described as what it is: an app you shape yourself, where you change…</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-25T21:11/0</id>
+    <link href="https://hrot.org/web-development.html"/>
+    <updated>2026-12-25T21:11:00+01:00</updated>
+    <category term="new"/>
+    <content type="html">Panev on &lt;a href="https://hrot.org/web-development.html"&gt;Development&lt;/a&gt; and &lt;a href="https://hrot.org/projects.html"&gt;Projects&lt;/a&gt; is described as what it is: an app you shape yourself, where you change any recipe and add your own with photos, and whose 827 recipes are only a start that keeps growing, partly from the people who use it. Sousto&amp;#39;s list now mentions foods other people saved for everyone.</content>
+  </entry>
+  <entry>
+    <title>Anything marked CZ is now in Czech: the Výtahy Kvadro redesign on Development, the thesis card and text…</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-25T21:11/1</id>
+    <link href="https://hrot.org/web-development.html"/>
+    <updated>2026-12-25T21:11:00+01:00</updated>
+    <category term="fix"/>
+    <content type="html">Anything marked CZ is now in Czech: the Výtahy Kvadro redesign on &lt;a href="https://hrot.org/web-development.html"&gt;Development&lt;/a&gt;, the thesis card and text tags in &lt;a href="https://hrot.org/research.html"&gt;Research &amp;amp; Writing&lt;/a&gt;, the topic tags on the Czech texts and their entries in the site map.</content>
+  </entry>
   <entry>
     <title>Development has fresh screenshots of every project as it looks today: Panev with its pan-and-egg logo and…</title>
     <id>tag:hrot.org,2026:changelog/2026-12-25T20:41/0</id>
@@ -471,21 +487,5 @@
     <updated>2026-12-23T05:16:00+01:00</updated>
     <category term="new"/>
     <content type="html">&lt;a href="https://hrot.org/inflation.html"&gt;What inflation did to your korunas&lt;/a&gt; now compares more: a savings account, an S&amp;amp;P 500 index fund, gold and a pension savings plan with the state contribution, for one amount or a monthly saving. And a new part, &lt;a href="https://hrot.org/inflation.html#pension"&gt;your pension&lt;/a&gt;: the state pension by the formula in the law against putting the same 28 % of your pay into an index fund, across every stretch of history since 1872.</content>
-  </entry>
-  <entry>
-    <title>Three new tools. Tax freedom day shows the day you stop working for the state, from your gross pay and the…</title>
-    <id>tag:hrot.org,2026:changelog/2026-12-23T05:01/0</id>
-    <link href="https://hrot.org/tax-day.html"/>
-    <updated>2026-12-23T05:01:00+01:00</updated>
-    <category term="new"/>
-    <content type="html">Three new tools. &lt;a href="https://hrot.org/tax-day.html"&gt;Tax freedom day&lt;/a&gt; shows the day you stop working for the state, from your gross pay and the 2026 Czech rules. &lt;a href="https://hrot.org/inflation.html"&gt;What inflation did to your korunas&lt;/a&gt; shows how much of an amount is left in what it buys since 2000, from the official ČSÚ figures, with a savings account to compare. Both are in the Bitcoin &amp;amp; Monero tools. And in the Lab, a &lt;a href="https://hrot.org/cipher.html"&gt;daily cipher&lt;/a&gt;: one short message a day, hidden with an old cipher, Monday easy, weekend harder. Four new achievements to go with them.</content>
-  </entry>
-  <entry>
-    <title>Projects: accessibility pass over Sousto, Panev and Hraz. Faint text and a few buttons now have enough…</title>
-    <id>tag:hrot.org,2026:changelog/2026-12-23T03:26/0</id>
-    <link href="https://hrot.org/projects.html"/>
-    <updated>2026-12-23T03:26:00+01:00</updated>
-    <category term="fix"/>
-    <content type="html">&lt;a href="https://hrot.org/projects.html"&gt;Projects&lt;/a&gt;: accessibility pass over Sousto, Panev and Hraz. Faint text and a few buttons now have enough contrast (Sousto in dark mode, all of Hraz). The swap link in Panev recipes is easier to tap, and screen readers find a main heading on the first screen. Sousto 1.19.1, Panev 1.6.1 and Hraz 1.0.12 (on its way to the stores).</content>
   </entry>
 </feed>

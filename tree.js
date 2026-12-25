@@ -80,17 +80,17 @@
           T("Halving calculator", "halving", "halving.html", "How far the next halving is, from the rules."),
         ]),
         T("The korunas around them", "korunas/", "bitcoin-monero.html#korunas", "What the state takes and what inflation eats.", [
-          X(T("Den daňové svobody", "tax-day", "tax-day.html", "Kdy přestáváš pracovat pro stát. In Czech."), { lang: "cs" }),
-          X(T("Inflace", "inflation", "inflation.html", "Co inflace od roku 2000 udělala s korunami. In Czech."), { lang: "cs" }),
+          X(T("Den daňové svobody", "tax-day", "tax-day.html", "Kdy přestáváš pracovat pro stát."), { lang: "cs" }),
+          X(T("Inflace", "inflation", "inflation.html", "Co inflace od roku 2000 udělala s korunami."), { lang: "cs" }),
         ]),
       ]),
     ], "btc"),
     T("Research & Writing", "research/", "research.html", "Practical guides, books, and my bachelor's thesis on the way.", [
       T("Texts", "texts/", "research.html#texts", "Guides and longer pieces, and my thesis.", [
-        X(T("Fialova vláda", "fialova-vlada", "fialova-vlada.html", "Fialova vláda 2021–2025: kritika z pohledu svobody. In Czech."), { lang: "cs" }),
-        X(T("Silniční kontrola", "silnicni-kontrola", "silnicni-kontrola.html", "Jak jednat s policií při silniční kontrole. In Czech."), { lang: "cs" }),
+        X(T("Fialova vláda", "fialova-vlada", "fialova-vlada.html", "Fialova vláda 2021–2025: kritika z pohledu svobody."), { lang: "cs" }),
+        X(T("Silniční kontrola", "silnicni-kontrola", "silnicni-kontrola.html", "Jak jednat s policií při silniční kontrole."), { lang: "cs" }),
         T("Thesis", "thesis/", "research.html#thesis", "Animal rights without a state. Coming in June 2027.", [
-          X(T("Rough draft", "bakalarka-navrh", "bakalarka-navrh.html", "The structure of the thesis, in Czech."), { lang: "cs" }),
+          X(T("Hrubý návrh", "bakalarka-navrh", "bakalarka-navrh.html", "Stavba bakalářky: otázky, kapitoly a zdroje."), { lang: "cs" }),
         ]),
       ]),
       T("Bookshelf", "bookshelf", "research.html#bookshelf", "Books I've read and keep coming back to."),
