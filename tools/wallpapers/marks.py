@@ -3,7 +3,7 @@ peace, heart, anarchy (from the trio logo, the heart a little more heart-shaped)
 Prints the x offset, width and height of each, for wallpaper.js."""
 from PIL import Image
 import numpy as np, json
-logo = np.array(Image.open('../../assets/lab/logos/1-trio-transparent.png').convert('RGBA'))[::7, ::7]
+logo = np.array(Image.open('../logos/symbols.png').convert('RGBA'))[::7, ::7]
 cols = [(60, 215, 255), (255, 77, 109), (255, 210, 63)]
 ms = [np.all(logo[:, :, :3] == c, axis=2) & (logo[:, :, 3] > 0) for c in cols]
 allm = ms[0] | ms[1] | ms[2]; ys, xs = np.where(allm)

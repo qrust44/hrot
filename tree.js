@@ -116,7 +116,7 @@
         T("Landscapes", "landscapes", "lab.html#landscapes", "The eight places at dusk and at night, and a desert under the stars, still and animated."),
         T("Banners", "banners", "lab.html#banners", "31 headers for X, Nostr and YouTube."),
         T("Phone wallpapers", "wallpapers", "lab.html#wallpapers", "Nine lock and home screen pairs: the symbols, the Hrot star, the desert."),
-        T("Logos", "logos", "lab.html#logos", "Peace, love, anarchy: ten of them, on black or see-through."),
+        T("Logos", "logos", "lab.html#logos", "Peace, love, anarchy: twelve of them, from a stamp to a linocut, on black or see-through."),
       ]),
       T("Sites I use", "sites", "lab.html#sites", "Other people's sites I keep going back to: Jellykit, cobalt, Cheat Sheets and Excalidraw."),
     ], "lab"),

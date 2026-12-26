@@ -27,7 +27,7 @@ def text(s, f=TINY, gap=0):
     return a[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
 
 # the three symbols, one cell per pixel, cut from the trio logo (the heart as on the lock screens)
-logo = np.array(Image.open(OUT + '1-trio-transparent.png').convert('RGBA'))[::P, ::P]
+logo = np.array(Image.open('tools/logos/symbols.png').convert('RGBA'))[::P, ::P]
 def sym(c):
     m = np.all(logo[:, :, :3] == c, axis=2) & (logo[:, :, 3] > 0); ys, xs = np.nonzero(m)
     return m[ys.min():ys.max() + 1, xs.min():xs.max() + 1]

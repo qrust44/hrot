@@ -4,7 +4,7 @@ Run from this folder:  python3 make.py   ->  ../../assets/lab/wallpapers/"""
 from PIL import Image
 import numpy as np
 
-LOGO = '../../assets/lab/logos/1-trio-transparent.png'
+LOGO = '../logos/symbols.png'
 OUT = '../../assets/lab/wallpapers/'
 W, H = 1440, 3200      # 20:9, the largest common phone screen; narrower phones just crop a little
 CY = 1795              # the symbols sit in the free space under the clock, a little below the middle
