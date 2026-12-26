@@ -141,7 +141,7 @@
   const KIND = { "digital-autonomy/tools/clean/": ["✧", "tl-clean"], "digital-autonomy/tools/lock/": ["◆", "tl-lock"], "digital-autonomy/tools/interactive/": ["⚑", "tl-find"], "digital-autonomy/tools/copy/": ["↓", "tl-copy"], "bitcoin-monero/tools/own/": ["₿", "tl-coins"], "bitcoin-monero/tools/understand/": ["◷", "tl-btcwork"], "bitcoin-monero/tools/korunas/": ["%", "tl-korunas"], "lab/makers/": ["✎", "tl-make"], "lab/toys/": ["✦", "tl-toys"] };
   // single lines that get their own mark: the chapters of self-custody, and the kinds of free downloads
   const ITEM = { "btc-keys": ["◆", "ck-keys"], monero: ["ɱ", "ck-xmr"], "btc-lightning": ["ϟ", "ck-ln"], "btc-privacy": ["◐", "ck-priv"], "btc-spend": ["¤", "ck-spend"], "btc-mistakes": ["✕", "ck-oops"],
-    avatars: ["☺", "dl-av"], landscapes: ["▲", "dl-land"], banners: ["▬", "dl-ban"], logos: ["✶", "dl-logo"] };
+    avatars: ["☺", "dl-av"], landscapes: ["▲", "dl-land"], banners: ["▬", "dl-ban"], wallpapers: ["▯", "dl-wall"], logos: ["✶", "dl-logo"] };
   (function mark(list, path) {
     for (const n of list) {
       const p = path + n.s, kind = KIND[p];
