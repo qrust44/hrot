@@ -5,9 +5,17 @@
   <id>https://hrot.org/</id>
   <link rel="alternate" type="text/html" href="https://hrot.org/changelog.html"/>
   <link rel="self" type="application/atom+xml" href="https://hrot.org/feed.xml"/>
-  <updated>2026-12-26T22:51:00+01:00</updated>
+  <updated>2026-12-26T23:46:00+01:00</updated>
   <author><name>Hrot</name><uri>https://hrot.org/</uri></author>
   <icon>https://hrot.org/assets/ui/hrot-star-192.png</icon>
+  <entry>
+    <title>Panev 2.1: more of the kitchen next to the pan, from a cookbook to salt and pepper, a picture of what each…</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-26T23:46/0</id>
+    <link href="https://hrot.org/projects.html"/>
+    <updated>2026-12-26T23:46:00+01:00</updated>
+    <category term="new"/>
+    <content type="html">&lt;a href="https://hrot.org/projects.html"&gt;Panev&lt;/a&gt; 2.1: more of the kitchen next to the pan, from a cookbook to salt and pepper, a picture of what each cooking step needs, and a bottom bar that brings you back to where you left each tab.</content>
+  </entry>
   <entry>
     <title>Projects shows Kujon 1.2.</title>
     <id>tag:hrot.org,2026:changelog/2026-12-26T22:51/0</id>
@@ -479,13 +487,5 @@
     <updated>2026-12-23T05:41:00+01:00</updated>
     <category term="new"/>
     <content type="html">&lt;a href="https://hrot.org/inflation.html#subscriptions"&gt;What your subscriptions really cost&lt;/a&gt;: write down what you pay every month and see the total over 10, 20 and 30 years, next to what the same money would have become in the S&amp;amp;P 500.</content>
-  </entry>
-  <entry>
-    <title>Bitcoin timeline: eighteen moments from the 2008 paper to the Czech National Bank's test portfolio, one…</title>
-    <id>tag:hrot.org,2026:changelog/2026-12-23T05:40/0</id>
-    <link href="https://hrot.org/timeline.html"/>
-    <updated>2026-12-23T05:40:00+01:00</updated>
-    <category term="new"/>
-    <content type="html">&lt;a href="https://hrot.org/timeline.html"&gt;Bitcoin timeline&lt;/a&gt;: eighteen moments from the 2008 paper to the Czech National Bank's test portfolio, one card at a time, each with a source. And a short animation in the &lt;a href="https://hrot.org/bitcoin-monero.html#monero"&gt;Monero part&lt;/a&gt; showing how a payment hides who sent it, who got it and how much.</content>
   </entry>
 </feed>
