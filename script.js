@@ -607,10 +607,10 @@ document.querySelectorAll("[data-halving]").forEach(el => {
     const tiles = [...row.querySelectorAll(".col-t")];
     const panel = t => document.getElementById(t.getAttribute("aria-controls"));
     const open = (t, scroll) => {
-      tiles.forEach(o => { const on = o === t && o.getAttribute("aria-expanded") !== "true"; o.setAttribute("aria-expanded", on); panel(o).hidden = !on; });
-      if (scroll && t.getAttribute("aria-expanded") === "true") {
+      tiles.forEach(o => { const on = o === t; o.setAttribute("aria-expanded", on); panel(o).hidden = !on; });
+      if (scroll) {
         const r = panel(t).getBoundingClientRect();
-        if (r.top > innerHeight - 120) panel(t).scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "nearest" });
+        if (r.top > innerHeight * 0.6 || r.top < 0) panel(t).scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
       }
     };
     tiles.forEach(t => t.addEventListener("click", () => open(t, true)));
