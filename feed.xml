@@ -5,9 +5,17 @@
   <id>https://hrot.org/</id>
   <link rel="alternate" type="text/html" href="https://hrot.org/changelog.html"/>
   <link rel="self" type="application/atom+xml" href="https://hrot.org/feed.xml"/>
-  <updated>2026-12-27T00:32:00+01:00</updated>
+  <updated>2026-12-27T00:46:00+01:00</updated>
   <author><name>Hrot</name><uri>https://hrot.org/</uri></author>
   <icon>https://hrot.org/assets/ui/hrot-star-192.png</icon>
+  <entry>
+    <title>Kujon 2.1 grows up a little: a calmer heading font, plainer notebook covers and slimmer pencils. In dark…</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-27T00:46/0</id>
+    <link href="https://hrot.org/projects.html"/>
+    <updated>2026-12-27T00:46:00+01:00</updated>
+    <category term="fix"/>
+    <content type="html">&lt;a href="https://hrot.org/projects.html"&gt;Kujon&lt;/a&gt; 2.1 grows up a little: a calmer heading font, plainer notebook covers and slimmer pencils. In dark mode you can now see the stripe under the option you picked. &lt;a href="https://hrot.org/web-development.html#kujon"&gt;New screenshots&lt;/a&gt; again.</content>
+  </entry>
   <entry>
     <title>Kujon 2.0 looks like a school desk: today is a tear-off pad, the days to your exams sit on a ruler,…</title>
     <id>tag:hrot.org,2026:changelog/2026-12-27T00:32/0</id>
@@ -479,13 +487,5 @@
     <updated>2026-12-23T14:52:00+01:00</updated>
     <category term="fix"/>
     <content type="html">A full test of every page at five screen widths, from 320 to 1920 pixels: no script errors, nothing spilling sideways, no broken pictures or links inside pages. Small fixes from it: headings read in the right order for screen readers, boxes that scroll sideways (code, the key fingerprint) can be reached with the keyboard, the timeline jumps to a card when a link on the same page points to it, and clearer descriptions for the Lab, the changelog and the inflation page.</content>
-  </entry>
-  <entry>
-    <title>The coloured marks now reach every card on the site: texts in Research &amp; Writing take the colour and sign…</title>
-    <id>tag:hrot.org,2026:changelog/2026-12-23T14:27/0</id>
-    <link href="https://hrot.org/research.html#texts"/>
-    <updated>2026-12-23T14:27:00+01:00</updated>
-    <category term="fix"/>
-    <content type="html">The coloured marks now reach every card on the site: texts in &lt;a href="https://hrot.org/research.html#texts"&gt;Research &amp;amp; Writing&lt;/a&gt; take the colour and sign of their topic (§ ✓ ∴ ♥), the daily cipher joins the other toys, sites by other people get a ↗, and the cards under &lt;a href="https://hrot.org/save-media.html"&gt;Save video &amp;amp; audio&lt;/a&gt; match where they lead.</content>
   </entry>
 </feed>
