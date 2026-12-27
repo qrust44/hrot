@@ -17,6 +17,14 @@
     <content type="html">&lt;a href="https://tertius.hrot.org/"&gt;Tertius&lt;/a&gt; 1.0.3: the billboards in the street are worn paper under lamps now, not bright white screens.</content>
   </entry>
   <entry>
+    <title>Panev 2.2: a note under a recipe has its own Save button, and recipes with a note have their own list in…</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-27T11:03/0</id>
+    <link href="https://panev.hrot.org/"/>
+    <updated>2026-12-27T11:03:00+01:00</updated>
+    <category term="new"/>
+    <content type="html">&lt;a href="https://panev.hrot.org/"&gt;Panev&lt;/a&gt; 2.2: a note under a recipe has its own Save button, and recipes with a note have their own list in Mine. Messages above the bottom bar are readable again in the light look.</content>
+  </entry>
+  <entry>
     <title>Tertius 1.0.2: a notebook for your own notes, a neighbour who comes with something that isn't a case, and…</title>
     <id>tag:hrot.org,2026:changelog/2026-12-27T10:29/0</id>
     <link href="https://tertius.hrot.org/"/>
@@ -479,13 +487,5 @@
     <updated>2026-12-23T16:28:00+01:00</updated>
     <category term="new"/>
     <content type="html">Sousto 1.23.0 knows &lt;a href="https://sousto.hrot.org/kalorie/restaurace/" lang="cs"&gt;857 dishes and drinks from restaurant chains&lt;/a&gt;: McDonald's, KFC, Burger King, Pizza Hut, Starbucks, UGO and the IKEA restaurant, taken only from the chains' own nutrition tables, with every row checked and the ones with errors in the table left out. Search finds them even offline, with the real sizes (small to large fries, Tall to Venti, 4 to 20 nuggets), and each has its own calorie page. Sousto also has a shareable picture of your month or year, and a way to report a wrong food that other people saved.</content>
-  </entry>
-  <entry>
-    <title>Signal on the contact page now has an Open in Signal link and a QR code to scan with your phone.</title>
-    <id>tag:hrot.org,2026:changelog/2026-12-23T15:51/0</id>
-    <link href="https://hrot.org/contact.html#signal"/>
-    <updated>2026-12-23T15:51:00+01:00</updated>
-    <category term="new"/>
-    <content type="html">&lt;a href="https://hrot.org/contact.html#signal"&gt;Signal&lt;/a&gt; on the contact page now has an Open in Signal link and a QR code to scan with your phone.</content>
   </entry>
 </feed>
