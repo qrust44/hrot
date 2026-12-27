@@ -5,9 +5,17 @@
   <id>https://hrot.org/</id>
   <link rel="alternate" type="text/html" href="https://hrot.org/changelog.html"/>
   <link rel="self" type="application/atom+xml" href="https://hrot.org/feed.xml"/>
-  <updated>2026-12-27T02:56:00+01:00</updated>
+  <updated>2026-12-27T09:22:00+01:00</updated>
   <author><name>Hrot</name><uri>https://hrot.org/</uri></author>
   <icon>https://hrot.org/assets/ui/hrot-star-192.png</icon>
+  <entry>
+    <title>A new game is out: Tertius 1.0, a short story about an arbiter in a city without a state. You go through…</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-27T09:22/0</id>
+    <link href="https://tertius.hrot.org/"/>
+    <updated>2026-12-27T09:22:00+01:00</updated>
+    <category term="new"/>
+    <content type="html">A new game is out: &lt;a href="https://tertius.hrot.org/"&gt;Tertius&lt;/a&gt; 1.0, a short story about an arbiter in a city without a state. You go through 14 cases in seven days, question both sides and give verdicts nobody has to obey. It has its own place on &lt;a href="https://hrot.org/web-development.html#tertius"&gt;Development&lt;/a&gt; and &lt;a href="https://hrot.org/projects.html"&gt;Projects&lt;/a&gt;.</content>
+  </entry>
   <entry>
     <title>Four ready-made wallpapers for a computer, in 4K: the desert at night, space with peace, love and anarchy,…</title>
     <id>tag:hrot.org,2026:changelog/2026-12-27T02:56/0</id>
@@ -479,13 +487,5 @@
     <updated>2026-12-23T15:23:00+01:00</updated>
     <category term="new"/>
     <content type="html">&lt;a href="https://hrot.org/tax-day.html" lang="cs"&gt;Den daňové svobody&lt;/a&gt; and the state pension in &lt;a href="https://hrot.org/inflation.html#pension" lang="cs"&gt;Co inflace udělala s tvými korunami&lt;/a&gt; now count with 2026 or 2027, with a switch; from 1 January they open on 2027. For 2027 only the wages change (average wage 51,663 Kč by 177/2026 Sb., minimum wage 24,900 Kč by 171/2026 Sb.); the rates, credits and fuel tax were checked in the law as it reads from January and stay the same. The pension's basic amount is now the exact one from the regulation (4,900 / 5,170 Kč).</content>
-  </entry>
-  <entry>
-    <title>The site got lighter without looking any different: a page now downloads about 310 kB instead of 400, the…</title>
-    <id>tag:hrot.org,2026:changelog/2026-12-23T15:14/0</id>
-    <link href="https://hrot.org/changelog.html"/>
-    <updated>2026-12-23T15:14:00+01:00</updated>
-    <category term="fix"/>
-    <content type="html">The site got lighter without looking any different: a page now downloads about 310 kB instead of 400, the Lab 470 instead of 820. The headline fonts lost their old screen hinting (half the size), and every picture was compressed again without losing a single pixel, from 9.9 MB to 2.9 MB in all.</content>
   </entry>
 </feed>

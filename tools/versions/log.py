@@ -7,7 +7,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[2]
-NAMES = {"sousto": "Sousto", "panev": "Panev", "hraz": "Hraz", "kujon": "Kujon", "unruled": "Unruled"}
+NAMES = {"sousto": "Sousto", "panev": "Panev", "hraz": "Hraz", "kujon": "Kujon", "unruled": "Unruled", "tertius": "Tertius"}
 
 lines = [l for l in Path(sys.argv[1]).read_text().splitlines() if "->" in l]
 if not lines:

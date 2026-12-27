@@ -8,7 +8,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 BLOCK = (ROOT / "tools/rules/shared.md").read_text(encoding="utf-8").strip()
-REPOS = ["sousto", "panev", "hraz", "kujon", "unruled"]
+REPOS = ["sousto", "panev", "hraz", "kujon", "unruled", "tertius"]
 PAT = re.compile(r"<!-- společná pravidla: začátek.*?<!-- společná pravidla: konec -->", re.S)
 
 

@@ -50,13 +50,14 @@
         ["the-korunas-around-them", "bitcoin-monero.html#korunas", "What the state takes and what inflation eats.", [
           ["den-danove-svobody", "tax-day.html", "Kdy přestáváš pracovat pro stát. In Czech."],
           ["inflace", "inflation.html", "Co inflace od roku 2000 udělala s korunami. In Czech."]]]]]]],
-    ["development", "web-development.html", "What I build and how: apps, a game, browser extensions and website designs. I design and test, AI writes the code.", [
+    ["development", "web-development.html", "What I build and how: apps, games, browser extensions and website designs. I design and test, AI writes the code.", [
       ["approach", "web-development.html#approach", "What it's for first, then the design, the code and a lot of testing."],
       ["apps", "web-development.html#apps", "Apps that open from the web.", [
         ["sousto", "https://sousto.hrot.org/", "A calorie tracker for your phone with meal ideas that fit how you eat. Free forever, no account, works offline."],
         ["panev", "https://panev.hrot.org/", "Recipes and cooking for your phone: 523 recipes that fit how you eat, cooked step by step with timers. Free forever, no account, works offline."],
         ["kujon", "https://kujon.hrot.org/", "Exam prep from your own notes: a plan up to the exam, flashcards, practice tests and the points you still need."]]],
       ["games", "web-development.html#games", "Games for the browser.", [
+        ["tertius", "https://tertius.hrot.org/", "A short story game about an arbiter in a city without a state: 14 cases and verdicts nobody has to obey. For a computer, in English and Czech."],
         ["unruled", "https://unruled.hrot.org/", "A pixel-art sandbox: a settlement where nobody rules and you are one of the people. In English and Czech, still in development."]]],
       ["extensions", "web-development.html#extensions", "Browser extensions.", [
         ["hraz", "https://hraz.hrot.org/", "A dam against distraction: nudges, breathing, limits and blocks, plus a pixel dam that grows while you focus."]]],

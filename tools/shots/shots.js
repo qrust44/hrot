@@ -8,7 +8,7 @@
    Each project is read from its own checkout: ../<project> next to this repo, or the folder in
    SHOTS_<PROJECT> (e.g. SHOTS_PANEV=~/code/panev). The checkout is served by a tiny built-in server,
    so nothing else has to run. What each shot shows is in tools/shots/scenes/<project>.js.
-   Phones: 390x664 at 2x (780x1328). Unruled: 1280x800. Saved as WebP (python3 + Pillow).
+   Phones: 390x664 at 2x (780x1328). Unruled and Tertius: 1280x800. Saved as WebP (python3 + Pillow).
    Hraz takes the store pictures its own repo makes (store/en/*.png, store/tools/store-cap.cjs).
    Needs Playwright (require('playwright')). */
 const fs = require("fs"), path = require("path"), http = require("http"), os = require("os");
@@ -16,7 +16,7 @@ const { execFileSync } = require("child_process");
 const { chromium, devices } = require("playwright");
 
 const ROOT = path.resolve(__dirname, "../..");
-const ALL = ["sousto", "panev", "kujon", "unruled", "hraz"];
+const ALL = ["sousto", "panev", "kujon", "unruled", "tertius", "hraz"];
 const args = process.argv.slice(2), oi = args.indexOf("--out");
 const OUT = oi >= 0 ? path.resolve(args.splice(oi, 2)[1]) : path.join(ROOT, "assets/projects");
 const pick = args.filter(a => ALL.includes(a)), PROJECTS = pick.length ? pick : ALL;
