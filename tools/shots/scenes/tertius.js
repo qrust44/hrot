@@ -7,9 +7,9 @@ module.exports = {
     const has = (q) => page.locator(q).count();
     const start = async (n) => {
       await page.evaluate(async (n) => {
-        const c = (await import("/js/cases/index.js")).default, R = await import("/js/rules.js"), s = R.newGame(77);
-        s.money = 6000; s.n = n; s.flags = { coatMilo: true, irisWeb: true, treeStays: true };
-        s.log = c.slice(0, n).map((x) => ({ case: x.id, declined: false, p: x.reasons[0].p, reason: x.reasons[0].id, overturned: false }));
+        // played by the rules up to that morning: the game does not accept a save put together by hand
+        const c = (await import("/js/cases/index.js")).default, R = await import("/js/rules.js"); let s = R.newGame(77), i = 0;
+        while (!(s.n === n && s.phase === "arrival")) { const pick = (l) => l[Math.floor(R.roll(77, "p" + i++) * l.length)]; s = R.act(s, s.phase === "verdict" ? { t: "verdict", ...pick([...R.verdicts(s, c[s.n])]) } : pick(R.actions(s, c).filter((x) => x.t !== "decline")), c); }
         localStorage.setItem("tertius.save", JSON.stringify(s));
       }, n);
       await page.reload(); await wait(800); await k("continue");
@@ -31,8 +31,9 @@ module.exports = {
     await page.evaluate(async () => {
       const c = (await import("/js/cases/index.js")).default, R = await import("/js/rules.js"); let s = R.newGame(21), i = 0;
       while (!(s.n === 11 && s.phase === "after")) { const pick = (l) => l[Math.floor(R.roll(21, "p" + i++) * l.length)]; s = R.act(s, s.phase === "verdict" ? { t: "verdict", ...pick([...R.verdicts(s, c[s.n])]), words: "Whoever breaks a door pays for the door" } : pick(R.actions(s, c).filter((x) => x.t !== "decline")), c); }
+      s.seen[`paper-${c[s.n].day}`] = s.n;   // only somebody who has found the paper reads it
       localStorage.setItem("tertius.save", JSON.stringify(s));
     });
-    await page.reload(); await wait(800); await k("continue"); while (await has("[data-k=letter]")) await k("letter"); await k("evening"); await wait(900); await shot("6-paper");
+    await page.reload(); await wait(800); await k("continue"); for (let i = 0; i < 30 && !await has("[data-k=evening]"); i++) for (const x of ["letter", "onward", "more", "guest:", "say", "next"]) if (await has(`[data-k^="${x}"]`)) { await page.locator(`[data-k^="${x}"]`).first().click(); await wait(500); break; } await k("evening"); await wait(900); await shot("6-paper");
   },
 };
