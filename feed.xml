@@ -5,9 +5,17 @@
   <id>https://hrot.org/</id>
   <link rel="alternate" type="text/html" href="https://hrot.org/changelog.html"/>
   <link rel="self" type="application/atom+xml" href="https://hrot.org/feed.xml"/>
-  <updated>2026-12-27T11:05:00+01:00</updated>
+  <updated>2026-12-27T12:35:00+01:00</updated>
   <author><name>Hrot</name><uri>https://hrot.org/</uri></author>
   <icon>https://hrot.org/assets/ui/hrot-star-192.png</icon>
+  <entry>
+    <title>Tertius 1.1: the story is told anew, in 15 days with one case a day. Something is wrong with the street…</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-27T12:35/0</id>
+    <link href="https://tertius.hrot.org/"/>
+    <updated>2026-12-27T12:35:00+01:00</updated>
+    <category term="new"/>
+    <content type="html">&lt;a href="https://tertius.hrot.org/"&gt;Tertius&lt;/a&gt; 1.1: the story is told anew, in 15 days with one case a day. Something is wrong with the street from the start, and the last case is about it. There is a film before every day, the evening paper fills the whole screen, everybody has a voice of their own and each place its own sounds. The verdict form only asks what makes sense.</content>
+  </entry>
   <entry>
     <title>Tertius 1.0.3: the billboards in the street are worn paper under lamps now, not bright white screens.</title>
     <id>tag:hrot.org,2026:changelog/2026-12-27T11:05/0</id>
@@ -479,13 +487,5 @@
     <updated>2026-12-23T18:17:00+01:00</updated>
     <category term="fix"/>
     <content type="html">Up-to-date check: &lt;a href="https://hrot.org/projects.html"&gt;Projects&lt;/a&gt; shows Panev 1.10.0 even before the live version loads, the home page and the terminal mention Signal on the contact page, and the Czech &lt;a href="https://hrot.org/bitcoin-monero.html#tax"&gt;crypto tax rules&lt;/a&gt; are checked again: the same in the law as it reads from 1 January 2027.</content>
-  </entry>
-  <entry>
-    <title>Development: Panev 1.10.0 adds ten things, and each can be turned off in Settings: a week plan that sends…</title>
-    <id>tag:hrot.org,2026:changelog/2026-12-23T16:40/0</id>
-    <link href="https://hrot.org/web-development.html#apps"/>
-    <updated>2026-12-23T16:40:00+01:00</updated>
-    <category term="new"/>
-    <content type="html">&lt;a href="https://hrot.org/web-development.html#apps"&gt;Development&lt;/a&gt;: Panev 1.10.0 adds ten things, and each can be turned off in Settings: a week plan that sends the whole week to the shopping list, dinner on time (when to start each dish and step), steps read aloud and voice commands while cooking, pasting a recipe from any text, other tin sizes for baking, sending the shopping list by link or QR code, photos for your own recipes, a what's-in-season row, and print or PDF of a recipe, the list or the week. The app also downloads 170 kB less on first start. Everything stays on your phone, as before.</content>
   </entry>
 </feed>
