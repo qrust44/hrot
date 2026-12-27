@@ -2,7 +2,7 @@
    so the site opens without internet too. Everything tries the network first, so you see the newest
    version when you're online; the copy is only used when you're not.
    Nothing here talks to any other server. Clear this site's data in your browser to remove the copy. */
-const V = "hrot-3f9a20d6";
+const V = "hrot-14d07deb";
 const CORE = [
   "./",
   "404.html",
