@@ -10,6 +10,7 @@ What it checks:
   - feed.xml and the month headings match the changelog (tools/feed/make.py was run)
   - SITE_VER in symbol.js is the date of the newest changelog entry
   - the only Bitcoin address anywhere is the one in CLAUDE.md
+  - anything marked CZ is in Czech (tools/check/czech.py)
 With --external it also tries every outside link (slow). Links that fail twice, a few minutes apart, make it fail."""
 import glob, html, os, re, subprocess, sys, urllib.parse, urllib.request, urllib.error
 from concurrent.futures import ThreadPoolExecutor
@@ -110,6 +111,10 @@ for t in tracked:
     except (OSError, UnicodeDecodeError): continue
     for a in set(re.findall(r"\b(bc1[ac-hj-np-z02-9]{25,87})\b", s)):
         if a != allowed: bad(f"{t}: a Bitcoin address other than the one in CLAUDE.md")
+
+# anything marked CZ is in Czech
+sys.path.insert(0, os.path.join("tools", "check")); import czech
+for p_ in czech.run(): bad(p_)
 
 # outside links (only with --external): a link is dead only if it fails again after a pause, so a site that hiccups once is not reported
 if "--external" in sys.argv:

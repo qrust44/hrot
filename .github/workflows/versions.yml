@@ -1,5 +1,5 @@
 # Every few hours: reads version.json from Sousto, Panev, Hraz, Kujon and Unruled and, when a project
-# has a new version, writes it into projects.html, adds a changelog line, rebuilds the feed and pushes.
+# has a new version (or new numbers in its facts), writes it into projects.html and web-development.html, adds a changelog line, rebuilds the feed and pushes.
 name: Project versions
 on:
   schedule:
@@ -33,7 +33,7 @@ jobs:
         run: |
           git config user.name "hrot-versions"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add projects.html changelog.html feed.xml sw.js symbol.js
+          git add projects.html web-development.html changelog.html feed.xml sw.js symbol.js
           git commit -m "Projects: versions from version.json" -m "$(grep -- '->' sync.txt)"
           for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 10; done
       - name: Rebuild the site

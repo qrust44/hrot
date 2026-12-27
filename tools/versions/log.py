@@ -12,15 +12,24 @@ NAMES = {"sousto": "Sousto", "panev": "Panev", "hraz": "Hraz", "kujon": "Kujon",
 lines = [l for l in Path(sys.argv[1]).read_text().splitlines() if "->" in l]
 if not lines:
     sys.exit(0)
-parts = []
+parts, facts = [], {}
 for l in lines:
     m = re.match(r"(\w+): \S+ -> (\S+)", l)
     if m:
         parts.append(f"{NAMES.get(m.group(1), m.group(1).title())} {m.group(2)}")
+    f = re.match(r"(\w+)\.(\w+) on \S+: \S+ -> (\S+)", l)        # a number from a project (facts in its version.json)
+    if f:
+        facts[(f.group(1), f.group(2))] = f.group(3)
+def joined(xs): return ", ".join(xs[:-1]) + (" and " if len(xs) > 1 else "") + xs[-1]
 now = datetime.now(ZoneInfo("Europe/Prague"))
 iso, disp = now.strftime("%Y-%m-%dT%H:%M"), f"{now.day} {now.strftime('%b %Y · %H:%M')}"
-text = ", ".join(parts[:-1]) + (" and " if len(parts) > 1 else "") + parts[-1]
-entry = f'<li><span class="lg-k fix">Fix</span> <time datetime="{iso}">{disp}</time> <a href="projects.html">Projects</a> shows {text}.</li>\n'
+bits = []
+if parts: bits.append(f'<a href="projects.html">Projects</a> shows {joined(parts)}')
+if facts: bits.append(("the numbers" if parts else '<a href="web-development.html">Development</a> has the numbers') + " from " + joined(sorted({NAMES.get(p, p.title()) for p, _ in facts})) + " as they are now: " + joined([f"{v} {k}" for (p, k), v in facts.items()]))
+if not bits:
+    sys.exit(0)
+text = "; ".join(bits)
+entry = f'<li><span class="lg-k fix">Fix</span> <time datetime="{iso}">{disp}</time> {text[0].upper() + text[1:] if text[0] != "<" else text}.</li>\n'
 cl = ROOT / "changelog.html"
 s = cl.read_text(encoding="utf-8")
 k = '<ul class="log">\n'

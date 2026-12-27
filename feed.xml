@@ -5,9 +5,33 @@
   <id>https://hrot.org/</id>
   <link rel="alternate" type="text/html" href="https://hrot.org/changelog.html"/>
   <link rel="self" type="application/atom+xml" href="https://hrot.org/feed.xml"/>
-  <updated>2026-12-27T00:46:00+01:00</updated>
+  <updated>2026-12-27T01:22:00+01:00</updated>
   <author><name>Hrot</name><uri>https://hrot.org/</uri></author>
   <icon>https://hrot.org/assets/ui/hrot-star-192.png</icon>
+  <entry>
+    <title>Projects shows Kujon 2.2.</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-27T01:22/0</id>
+    <link href="https://hrot.org/projects.html"/>
+    <updated>2026-12-27T01:22:00+01:00</updated>
+    <category term="fix"/>
+    <content type="html">&lt;a href="https://hrot.org/projects.html"&gt;Projects&lt;/a&gt; shows Kujon 2.2.</content>
+  </entry>
+  <entry>
+    <title>The site check now makes sure anything marked CZ is actually in Czech, and the browser check that no…</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-27T01:22/1</id>
+    <link href="https://hrot.org/changelog.html"/>
+    <updated>2026-12-27T01:22:00+01:00</updated>
+    <category term="fix"/>
+    <content type="html">The site check now makes sure anything marked CZ is actually in Czech, and the browser check that no heading or line in the map is missing its mark.</content>
+  </entry>
+  <entry>
+    <title>Development takes the numbers it gives about the projects (Panev recipes, Sousto foods, Hraz woods,…</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-27T01:22/2</id>
+    <link href="https://hrot.org/web-development.html"/>
+    <updated>2026-12-27T01:22:00+01:00</updated>
+    <category term="new"/>
+    <content type="html">&lt;a href="https://hrot.org/web-development.html"&gt;Development&lt;/a&gt; takes the numbers it gives about the projects (Panev recipes, Sousto foods, Hraz woods, Unruled qualities, traits and acts) from each project, so they stay right on their own. Unruled now has more than 700 acts.</content>
+  </entry>
   <entry>
     <title>Kujon 2.1 grows up a little: a calmer heading font, plainer notebook covers and slimmer pencils. In dark…</title>
     <id>tag:hrot.org,2026:changelog/2026-12-27T00:46/0</id>
@@ -463,29 +487,5 @@
     <updated>2026-12-23T15:06:00+01:00</updated>
     <category term="new"/>
     <content type="html">&lt;a href="https://sousto.hrot.org/kalorie/" lang="cs"&gt;Kolik kalorií má…&lt;/a&gt;: a free calorie table in Czech from Sousto, with about 530 foods and dishes and nearly 2,000 shop products, linked from &lt;a href="https://hrot.org/projects.html"&gt;Projects&lt;/a&gt; and &lt;a href="https://hrot.org/web-development.html#apps"&gt;Development&lt;/a&gt;. Sousto 1.21.0 also reads a barcode from a photo, fills in a product from a photo of its nutrition label right on the phone, and takes shared photos and links on Android.</content>
-  </entry>
-  <entry>
-    <title>Self-custody to print or download as PDF, Word or LibreOffice: the whole chapter as a plain white document…</title>
-    <id>tag:hrot.org,2026:changelog/2026-12-23T15:03/0</id>
-    <link href="https://hrot.org/custody.html"/>
-    <updated>2026-12-23T15:03:00+01:00</updated>
-    <category term="new"/>
-    <content type="html">&lt;a href="https://hrot.org/custody.html"&gt;Self-custody&lt;/a&gt; to print or download as PDF, Word or LibreOffice: the whole chapter as a plain white document to keep next to your wallet, with a checklist of the steps at the end.</content>
-  </entry>
-  <entry>
-    <title>Den daňové svobody and Co inflace udělala s tvými korunami are now in Czech only, with a CZ badge: they…</title>
-    <id>tag:hrot.org,2026:changelog/2026-12-23T15:01/0</id>
-    <link href="https://hrot.org/tax-day.html"/>
-    <updated>2026-12-23T15:01:00+01:00</updated>
-    <category term="new"/>
-    <content type="html">&lt;a href="https://hrot.org/tax-day.html"&gt;Den daňové svobody&lt;/a&gt; and &lt;a href="https://hrot.org/inflation.html"&gt;Co inflace udělala s tvými korunami&lt;/a&gt; are now in Czech only, with a CZ badge: they are about Czech laws and Czech data. The average wage behind them, 48,967 Kč for 2026, now links straight to the government regulation 365/2025 Sb., and the minimum wage to 356/2025 Sb.</content>
-  </entry>
-  <entry>
-    <title>A full test of every page at five screen widths, from 320 to 1920 pixels: no script errors, nothing…</title>
-    <id>tag:hrot.org,2026:changelog/2026-12-23T14:52/0</id>
-    <link href="https://hrot.org/changelog.html"/>
-    <updated>2026-12-23T14:52:00+01:00</updated>
-    <category term="fix"/>
-    <content type="html">A full test of every page at five screen widths, from 320 to 1920 pixels: no script errors, nothing spilling sideways, no broken pictures or links inside pages. Small fixes from it: headings read in the right order for screen readers, boxes that scroll sideways (code, the key fingerprint) can be reached with the keyboard, the timeline jumps to a card when a link on the same page points to it, and clearer descriptions for the Lab, the changelog and the inflation page.</content>
   </entry>
 </feed>
