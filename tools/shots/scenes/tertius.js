@@ -1,4 +1,4 @@
-// Tertius: the title, a cutscene, somebody across the table, the desk from above, the verdict form and a letter that came after it.
+// Tertius: the title, a cutscene, somebody across the table, the desk from above, a letter that came after the verdict and the evening paper.
 // The game starts from a prepared save, so it is always the same evening.
 module.exports = {
   phone: false, tries: 3, viewport: { width: 1280, height: 800 }, scheme: "dark", quality: 84,
@@ -27,5 +27,12 @@ module.exports = {
     await k("go:hearing"); await k("close"); if (await has('[data-k^="offer:"]')) await k("offer:tell");
     for (const f of await page.locator(".verdict fieldset").all()) { await f.locator(".opt").nth(1).click(); await wait(100); }
     await k("seal", 1600); if (await has('[data-k="explain:explain"]')) await k("explain:explain"); await wait(4500); await shot("5-letter");
+    // the evening paper of the sixth day, after a whole game played by the rules
+    await page.evaluate(async () => {
+      const c = (await import("/js/cases/index.js")).default, R = await import("/js/rules.js"); let s = R.newGame(21), i = 0;
+      while (!(s.n === 11 && s.phase === "after")) { const pick = (l) => l[Math.floor(R.roll(21, "p" + i++) * l.length)]; s = R.act(s, s.phase === "verdict" ? { t: "verdict", ...pick([...R.verdicts(s, c[s.n])]), words: "Whoever breaks a door pays for the door" } : pick(R.actions(s, c).filter((x) => x.t !== "decline")), c); }
+      localStorage.setItem("tertius.save", JSON.stringify(s));
+    });
+    await page.reload(); await wait(800); await k("continue"); while (await has("[data-k=letter]")) await k("letter"); await k("evening"); await wait(900); await shot("6-paper");
   },
 };
