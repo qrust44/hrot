@@ -25,6 +25,14 @@
     <content type="html">&lt;a href="https://panev.hrot.org/"&gt;Panev&lt;/a&gt; 2.2: a note under a recipe has its own Save button, and recipes with a note have their own list in Mine. Messages above the bottom bar are readable again in the light look.</content>
   </entry>
   <entry>
+    <title>Sousto 2.1.1 is charcoal grey instead of dark green, and green is only for what matters: the ring, today…</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-27T11:01/0</id>
+    <link href="https://hrot.org/projects.html"/>
+    <updated>2026-12-27T11:01:00+01:00</updated>
+    <category term="fix"/>
+    <content type="html">&lt;a href="https://hrot.org/projects.html"&gt;Sousto&lt;/a&gt; 2.1.1 is charcoal grey instead of dark green, and green is only for what matters: the ring, today and whatever you pick. &lt;a href="https://hrot.org/web-development.html#sousto"&gt;New screenshots&lt;/a&gt; too.</content>
+  </entry>
+  <entry>
     <title>Tertius 1.0.2: a notebook for your own notes, a neighbour who comes with something that isn't a case, and…</title>
     <id>tag:hrot.org,2026:changelog/2026-12-27T10:29/0</id>
     <link href="https://tertius.hrot.org/"/>
@@ -479,13 +487,5 @@
     <updated>2026-12-23T16:40:00+01:00</updated>
     <category term="new"/>
     <content type="html">&lt;a href="https://hrot.org/web-development.html#apps"&gt;Development&lt;/a&gt;: Panev 1.10.0 adds ten things, and each can be turned off in Settings: a week plan that sends the whole week to the shopping list, dinner on time (when to start each dish and step), steps read aloud and voice commands while cooking, pasting a recipe from any text, other tin sizes for baking, sending the shopping list by link or QR code, photos for your own recipes, a what's-in-season row, and print or PDF of a recipe, the list or the week. The app also downloads 170 kB less on first start. Everything stays on your phone, as before.</content>
-  </entry>
-  <entry>
-    <title>Sousto 1.23.0 knows 857 dishes and drinks from restaurant chains: McDonald's, KFC, Burger King, Pizza Hut,…</title>
-    <id>tag:hrot.org,2026:changelog/2026-12-23T16:28/0</id>
-    <link href="https://sousto.hrot.org/kalorie/restaurace/"/>
-    <updated>2026-12-23T16:28:00+01:00</updated>
-    <category term="new"/>
-    <content type="html">Sousto 1.23.0 knows &lt;a href="https://sousto.hrot.org/kalorie/restaurace/" lang="cs"&gt;857 dishes and drinks from restaurant chains&lt;/a&gt;: McDonald's, KFC, Burger King, Pizza Hut, Starbucks, UGO and the IKEA restaurant, taken only from the chains' own nutrition tables, with every row checked and the ones with errors in the table left out. Search finds them even offline, with the real sizes (small to large fries, Tall to Venti, 4 to 20 nuggets), and each has its own calorie page. Sousto also has a shareable picture of your month or year, and a way to report a wrong food that other people saved.</content>
   </entry>
 </feed>
