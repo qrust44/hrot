@@ -5,9 +5,73 @@
   <id>https://hrot.org/</id>
   <link rel="alternate" type="text/html" href="https://hrot.org/changelog.html"/>
   <link rel="self" type="application/atom+xml" href="https://hrot.org/feed.xml"/>
-  <updated>2026-12-28T22:55:00+01:00</updated>
+  <updated>2026-12-28T23:33:00+01:00</updated>
   <author><name>Hrot</name><uri>https://hrot.org/</uri></author>
   <icon>https://hrot.org/assets/ui/hrot-star-192.png</icon>
+  <entry>
+    <title>A site map as a night sky: every page is a star, every section a constellation, and the pages you have…</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-28T23:33/0</id>
+    <link href="https://hrot.org/sky.html"/>
+    <updated>2026-12-28T23:33:00+01:00</updated>
+    <category term="new"/>
+    <content type="html">A &lt;a href="https://hrot.org/sky.html"&gt;site map as a night sky&lt;/a&gt;: every page is a star, every section a constellation, and the pages you have opened light up. It is in the footer of every page.</content>
+  </entry>
+  <entry>
+    <title>The wallpaper maker can make a light version of any wallpaper, or pick day or night by the time of day.</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-28T23:33/1</id>
+    <link href="https://hrot.org/wallpaper.html"/>
+    <updated>2026-12-28T23:33:00+01:00</updated>
+    <category term="new"/>
+    <content type="html">The &lt;a href="https://hrot.org/wallpaper.html"&gt;wallpaper maker&lt;/a&gt; can make a light version of any wallpaper, or pick day or night by the time of day.</content>
+  </entry>
+  <entry>
+    <title>Sousto 2.2.0: a month calendar coloured by your target, your week as a picture, a photo of the meal with…</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-28T23:33/2</id>
+    <link href="https://sousto.hrot.org/"/>
+    <updated>2026-12-28T23:33:00+01:00</updated>
+    <category term="new"/>
+    <content type="html">&lt;a href="https://sousto.hrot.org/"&gt;Sousto&lt;/a&gt; 2.2.0: a month calendar coloured by your target, your week as a picture, a photo of the meal with any entry, and on Android or a computer a quiet notification with what is left for today.</content>
+  </entry>
+  <entry>
+    <title>Panev 2.3.0: “From what I have at home” sorts recipes into what you can cook now, what needs one more…</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-28T23:33/3</id>
+    <link href="https://panev.hrot.org/"/>
+    <updated>2026-12-28T23:33:00+01:00</updated>
+    <category term="new"/>
+    <content type="html">&lt;a href="https://panev.hrot.org/"&gt;Panev&lt;/a&gt; 2.3.0: “From what I have at home” sorts recipes into what you can cook now, what needs one more thing and what needs more. The app also starts a little faster.</content>
+  </entry>
+  <entry>
+    <title>Kujon 2.4: a streak of study days with stickers at 3 to 100 days, and “I only have 5 minutes” for a short…</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-28T23:33/4</id>
+    <link href="https://kujon.hrot.org/"/>
+    <updated>2026-12-28T23:33:00+01:00</updated>
+    <category term="new"/>
+    <content type="html">&lt;a href="https://kujon.hrot.org/"&gt;Kujon&lt;/a&gt; 2.4: a streak of study days with stickers at 3 to 100 days, and “I only have 5 minutes” for a short round of the most urgent cards.</content>
+  </entry>
+  <entry>
+    <title>Hraz 1.0.14 is on its way to the stores: the dam changes with the seasons, there are three new mini games,…</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-28T23:33/5</id>
+    <link href="https://hraz.hrot.org/"/>
+    <updated>2026-12-28T23:33:00+01:00</updated>
+    <category term="new"/>
+    <content type="html">&lt;a href="https://hraz.hrot.org/"&gt;Hraz&lt;/a&gt; 1.0.14 is on its way to the stores: the dam changes with the seasons, there are three new mini games, and it starts in Czech if your browser is in Czech.</content>
+  </entry>
+  <entry>
+    <title>Unruled 1.7.0: everyone has a small portrait whose face shows how they are, and you can send a friend a…</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-28T23:33/6</id>
+    <link href="https://unruled.hrot.org/"/>
+    <updated>2026-12-28T23:33:00+01:00</updated>
+    <category term="new"/>
+    <content type="html">&lt;a href="https://unruled.hrot.org/"&gt;Unruled&lt;/a&gt; 1.7.0: everyone has a small portrait whose face shows how they are, and you can send a friend a link to the same world.</content>
+  </entry>
+  <entry>
+    <title>Tertius 1.10.0: a town map in the menu where places show up as you reach them, and after the end what came…</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-28T23:33/7</id>
+    <link href="https://tertius.hrot.org/"/>
+    <updated>2026-12-28T23:33:00+01:00</updated>
+    <category term="new"/>
+    <content type="html">&lt;a href="https://tertius.hrot.org/"&gt;Tertius&lt;/a&gt; 1.10.0: a town map in the menu where places show up as you reach them, and after the end what came out later in each case. A new game leans towards an outcome you haven't seen.</content>
+  </entry>
   <entry>
     <title>Projects shows Sousto 2.2.0, Panev 2.3.0 and Kujon 2.4.</title>
     <id>tag:hrot.org,2026:changelog/2026-12-28T22:55/0</id>
@@ -423,69 +487,5 @@
     <updated>2026-12-24T13:55:00+01:00</updated>
     <category term="new"/>
     <content type="html">&lt;a href="https://panev.hrot.org/"&gt;Panev&lt;/a&gt; 1.16.0 is easier to read: in the dark look a recipe’s ingredients and steps sit on light cookbook pages, nutrition and rating on cast iron, and the tip in bright paprika, so the screen no longer melts into one colour. Each screen has one bright main button, section titles are underlined and the open tab is filled in. The pan in the logo is also a little bolder.</content>
-  </entry>
-  <entry>
-    <title>Panev 1.15.0 has 827 recipes and a new logo: the “p” is now a pan with a fried egg, and the intro draws…</title>
-    <id>tag:hrot.org,2026:changelog/2026-12-24T13:30/0</id>
-    <link href="https://panev.hrot.org/"/>
-    <updated>2026-12-24T13:30:00+01:00</updated>
-    <category term="new"/>
-    <content type="html">&lt;a href="https://panev.hrot.org/"&gt;Panev&lt;/a&gt; 1.15.0 has 827 recipes and a new logo: the “p” is now a pan with a fried egg, and the intro draws it, drops the egg in and gives it a toss. You can offer your own recipes to others, who see them marked as not official and can keep or reject them; one rejected by many disappears for everyone but its author. Buttons now respond to every tap, “To shopping list” lets you untick what you already have or buy a stand-in instead, and each of these has its own switch in Settings.</content>
-  </entry>
-  <entry>
-    <title>Sousto 1.25.0 opens with a new intro: the bitten o drops out of the screen, lands with a bounce and rolls…</title>
-    <id>tag:hrot.org,2026:changelog/2026-12-24T10:38/0</id>
-    <link href="https://sousto.hrot.org/"/>
-    <updated>2026-12-24T10:38:00+01:00</updated>
-    <category term="new"/>
-    <content type="html">&lt;a href="https://sousto.hrot.org/"&gt;Sousto&lt;/a&gt; 1.25.0 opens with a new intro: the bitten o drops out of the screen, lands with a bounce and rolls to the end of the word, and the letters pop up behind it as it passes.</content>
-  </entry>
-  <entry>
-    <title>Panev 1.14.1 finds a dish by its name even with a typo (“gzapacho”, “shephred pie”), with the words in…</title>
-    <id>tag:hrot.org,2026:changelog/2026-12-24T10:14/0</id>
-    <link href="https://panev.hrot.org/"/>
-    <updated>2026-12-24T10:14:00+01:00</updated>
-    <category term="fix"/>
-    <content type="html">&lt;a href="https://panev.hrot.org/"&gt;Panev&lt;/a&gt; 1.14.1 finds a dish by its name even with a typo (“gzapacho”, “shephred pie”), with the words in another order, or when the name sounds like a kind of dish (“potato salad” is a side). Dinner and lunch now show main dishes first.</content>
-  </entry>
-  <entry>
-    <title>Panev 1.14.0 has 755 recipes, 232 more than before, mostly where there were few: Hungarian, Vietnamese,…</title>
-    <id>tag:hrot.org,2026:changelog/2026-12-24T09:55/0</id>
-    <link href="https://panev.hrot.org/"/>
-    <updated>2026-12-24T09:55:00+01:00</updated>
-    <category term="new"/>
-    <content type="html">&lt;a href="https://panev.hrot.org/"&gt;Panev&lt;/a&gt; 1.14.0 has 755 recipes, 232 more than before, mostly where there were few: Hungarian, Vietnamese, Korean, Japanese, Chinese and Thai dishes, salads, drinks, desserts and Czech bakery classics like větrník and laskonky. “What can I make with…” now copes with typos, sorting (“fastest”, “most protein”), situations like “after a workout” or “for a hangover”, other names and English words (eggplant, garbanzo, pork chops, chimney cake) and long “without …” lists, and it was tested against hundreds of queries and attempts to break it.</content>
-  </entry>
-  <entry>
-    <title>Projects shows Panev 1.11.0 and Unruled 1.1.0. Development describes Panev's “What to cook from…”,…</title>
-    <id>tag:hrot.org,2026:changelog/2026-12-24T09:39/0</id>
-    <link href="https://hrot.org/changelog.html"/>
-    <updated>2026-12-24T09:39:00+01:00</updated>
-    <category term="fix"/>
-    <content type="html">Projects shows Panev 1.11.0 and Unruled 1.1.0. Development describes Panev's “What to cook from…”, Sousto's bell and the people in Unruled.</content>
-  </entry>
-  <entry>
-    <title>Tax freedom day (CZ) explains the cut in diesel excise during 2026, which ends on 31 December.</title>
-    <id>tag:hrot.org,2026:changelog/2026-12-24T09:39/1</id>
-    <link href="https://hrot.org/changelog.html"/>
-    <updated>2026-12-24T09:39:00+01:00</updated>
-    <category term="fix"/>
-    <content type="html">Tax freedom day (CZ) explains the cut in diesel excise during 2026, which ends on 31 December.</content>
-  </entry>
-  <entry>
-    <title>Development: Panev 1.12.0 understands what you mean. “What can I make with…” in the plan takes whole…</title>
-    <id>tag:hrot.org,2026:changelog/2026-12-24T09:30/0</id>
-    <link href="https://hrot.org/web-development.html#apps"/>
-    <updated>2026-12-24T09:30:00+01:00</updated>
-    <category term="new"/>
-    <content type="html">&lt;a href="https://hrot.org/web-development.html#apps"&gt;Development&lt;/a&gt;: Panev 1.12.0 understands what you mean. “What can I make with…” in the plan takes whole sentences like “quick dinner, no meat” or “I've got chicken and rice left”, half-written and everyday words, dishes by name, cuisines, “in the oven”, “under 500 kcal” and “without gluten”, and reads the context: a pie with spinach is savoury, baking chicken means the oven. A new switch, off unless you turn it on, shows protein, carbs, fat, sugar, fibre and salt under every dish.</content>
-  </entry>
-  <entry>
-    <title>Development: Panev 1.11.0 can find dishes by what you have or fancy. In the plan, tap “What can I make…</title>
-    <id>tag:hrot.org,2026:changelog/2026-12-24T08:25/0</id>
-    <link href="https://hrot.org/web-development.html#apps"/>
-    <updated>2026-12-24T08:25:00+01:00</updated>
-    <category term="new"/>
-    <content type="html">&lt;a href="https://hrot.org/web-development.html#apps"&gt;Development&lt;/a&gt;: Panev 1.11.0 can find dishes by what you have or fancy. In the plan, tap “What can I make with…” and write “mushrooms” or “dessert apples”: you get mushroom dishes, or only apple cakes and desserts, with the ingredient shown for each. It knows any word form in Czech and English, groups like fish or cheese, and wishes like quick or vegan.</content>
   </entry>
 </feed>

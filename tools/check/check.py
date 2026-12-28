@@ -8,6 +8,7 @@ What it checks:
     and the download has every public file
   - sitemap.xml lists every page, and only pages that exist
   - feed.xml and the month headings match the changelog (tools/feed/make.py was run)
+  - sky-data.js (the site map) lists every page (tools/sky/make.py was run)
   - SITE_VER in symbol.js is the date of the newest changelog entry
   - the only Bitcoin address anywhere is the one in CLAUDE.md
   - anything marked CZ is in Czech (tools/check/czech.py)
@@ -97,6 +98,12 @@ for p, old in before.items():
     if open(p, encoding="utf8").read() != old:
         bad(f"{p} is out of date: run python3 tools/feed/make.py")
         open(p, "w", encoding="utf8").write(old)
+
+# the site map's stars (sky.html) know every page
+old = open("sky-data.js", encoding="utf8").read() if os.path.exists("sky-data.js") else ""
+subprocess.run([sys.executable, "tools/sky/make.py"], capture_output=True)
+if open("sky-data.js", encoding="utf8").read() != old:
+    bad("sky-data.js is out of date: run python3 tools/sky/make.py"); open("sky-data.js", "w", encoding="utf8").write(old)
 
 # SITE_VER = newest changelog date
 newest = max(re.findall(r'<time datetime="(\d{4}-\d\d-\d\d)', before["changelog.html"]))

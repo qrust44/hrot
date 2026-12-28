@@ -9,6 +9,25 @@
   const S = { fmt: WALL ? "phone" : "x", bg: "aurora", c1: "#5b1fa6", c2: "#0f6b5a", c3: "#0b0b10", layout: "trio", text: "Peace, love, anarchy.", tc: "#f1efe8",
     sym: { peace: true, heart: true, anarchy: true }, size: 100, box: false, safe: true, seed: 44, grain: 5, mark: "trio", own: false, tint: true };
   try { Object.assign(S, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) {}
+  if (!["night", "day", "auto"].includes(S.tod)) S.tod = "night";
+  /* day or night: the light version keeps every hue and turns the lightness round (dark sky goes pale, light text goes dark).
+     "auto" picks by the clock: day from 7 to 19. Pixel art has few colours, so each one is worked out once. */
+  const isDay = () => WALL && (S.tod === "day" || (S.tod === "auto" && (h => h >= 7 && h < 19)(new Date().getHours())));
+  function dayify(g, W, H) {
+    const id = g.getImageData(0, 0, W, H), d = id.data, memo = new Map();
+    for (let i = 0; i < d.length; i += 4) {
+      const key = (d[i] << 16) | (d[i + 1] << 8) | d[i + 2]; let v = memo.get(key);
+      if (v === undefined) {
+        const r = d[i] / 255, gg = d[i + 1] / 255, b = d[i + 2] / 255, mx = Math.max(r, gg, b), mn = Math.min(r, gg, b), l = (mx + mn) / 2, c = mx - mn;
+        let h = 0; if (c) h = mx === r ? ((gg - b) / c) % 6 : mx === gg ? (b - r) / c + 2 : (r - gg) / c + 4;
+        const s0 = c ? c / (1 - Math.abs(2 * l - 1)) : 0, L = .96 - l * .8, S2 = s0 * .62, C = (1 - Math.abs(2 * L - 1)) * S2, X = C * (1 - Math.abs((h % 2 + 2) % 2 - 1)), m = L - C / 2;
+        const [a, bb, cc] = h < 1 ? [C, X, 0] : h < 2 ? [X, C, 0] : h < 3 ? [0, C, X] : h < 4 ? [0, X, C] : h < 5 ? [X, 0, C] : [C, 0, X];
+        v = [Math.round((a + m) * 255), Math.round((bb + m) * 255), Math.round((cc + m) * 255)]; memo.set(key, v);
+      }
+      d[i] = v[0]; d[i + 1] = v[1]; d[i + 2] = v[2];
+    }
+    g.putImageData(id, 0, 0);
+  }
   if (!Array.isArray(S.els)) S.els = [];
   if (!SIZES[S.fmt] || (WALL !== ['phone', 'iphone', 'desk'].includes(S.fmt))) S.fmt = WALL ? "phone" : "x";
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ ...S, els: S.els.filter(e => e.t !== "img") })); } catch (e) {} };
@@ -286,6 +305,7 @@
     if (S.layout === "free") free(g, fmt, mark);
     else if (S.layout === "lock") lock(g, fmt, W, H);
     else { const [bx, by, bw, bh] = boxOf(fmt); content(g, bx + bw / 2, by + bh / 2, bw, bh); }
+    if (isDay()) dayify(g, W, H);
   }
   const ctx = cv.getContext("2d");
   function draw() {
@@ -378,7 +398,7 @@
      iOS shows the home screen a touch greyer (about +12 red, −3 blue), so for an iPhone the lock screen gets the same shift. */
   function render(fmt, only) {
     const [W, H] = SIZES[fmt], c = document.createElement("canvas"); c.width = W; c.height = H; const g = c.getContext("2d");
-    if (only === "home") { g.clearRect(0, 0, W, H); background(g, W, H); } else paint(g, fmt, false);
+    if (only === "home") { g.clearRect(0, 0, W, H); background(g, W, H); if (isDay()) dayify(g, W, H); } else paint(g, fmt, false);
     if (only === "lock" && S.tint) { const id = g.getImageData(0, 0, W, H), d = id.data; for (let i = 0; i < d.length; i += 4) { d[i] = Math.min(255, d[i] + 12); d[i + 2] = Math.max(0, d[i + 2] - 3); } g.putImageData(id, 0, 0); }
     return c;
   }

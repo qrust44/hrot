@@ -493,6 +493,7 @@ html body .proj-info h3.hz { display: flex; align-items: center; gap: 12px; marg
 .mk-main { background: var(--accent); color: var(--ink); border-color: var(--accent); font-weight: 700; box-shadow: 3px 3px 0 rgba(var(--accent-rgb), .3); }
 .mk-main:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 rgba(var(--accent-rgb), .45); }
 .mk-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.mk-lbl { font-size: .9em; color: var(--muted, #9a9aa6); }
 .mk-go { display: flex; flex-wrap: wrap; gap: 6px; }
 .mk-col, .mk-chk, .mk-range, .mk-text { display: inline-flex; align-items: center; gap: 6px; font: .76rem var(--mono); color: var(--muted); }
 .mk-range, .mk-text { display: grid; grid-template-columns: auto 1fr; }
@@ -718,3 +719,25 @@ html.i18n-wait body { visibility: hidden; }
 .tools > details.tip > summary .name { color: rgba(232, 229, 220, .78); }
 .tools > details.tip > summary .icos { opacity: .7; }
 .tip-why { border-left: 2px dashed rgba(242, 204, 92, .45); padding-left: 10px; color: var(--muted); font-style: italic; }
+
+/* site map as a night sky (sky.html, sky.js) */
+.sky { margin: 1rem 0 1.4rem; border: 2px solid rgba(var(--tint-rgb), .25); background: radial-gradient(ellipse at 50% 40%, #121624 0%, #07080d 75%); }
+.sky-svg { display: block; width: 100%; height: auto; }
+.sky-dust { fill: #c9d2e8; }
+.sky-lines line { stroke: rgba(200, 210, 230, .16); stroke-width: 1.5; stroke-dasharray: 3 5; }
+.sky-lines line.on { stroke: rgba(var(--c), .7); stroke-dasharray: none; stroke-width: 2; }
+.sky-sec { font: 700 19px var(--mono, monospace); fill: rgba(var(--c), .75); letter-spacing: .06em; text-transform: uppercase; }
+.sky-hit { fill: transparent; }
+.sky-core { fill: #7a8096; }
+.sky-star.on .sky-core, .sky-star.on .sky-ray { fill: rgb(var(--c)); }
+.sky-star.on .sky-core { fill: #fff8e6; }
+.sky-star.on { animation: sky-tw 4s var(--d, 0s) ease-in-out infinite; }
+@keyframes sky-tw { 0%, 100% { opacity: 1; } 50% { opacity: .62; } }
+@media (prefers-reduced-motion: reduce) { .sky-star.on { animation: none; } }
+.sky-name { font: 600 19px var(--mono, monospace); fill: #f1efe8; paint-order: stroke; stroke: #07080d; stroke-width: 4px; opacity: 0; pointer-events: none; }
+.sky-star:hover .sky-name, .sky-star:focus-visible .sky-name { opacity: 1; }
+.sky-star:focus-visible { outline: none; }
+.sky-star:focus-visible .sky-hit { stroke: #f1efe8; stroke-width: 2; }
+.sky-list { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem 1.6rem; }
+.sky-list ul { padding-left: 1.1em; margin: .3rem 0 0; }
+.sky-seen { color: var(--accent); }
