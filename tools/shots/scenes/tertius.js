@@ -38,5 +38,8 @@ module.exports = {
       localStorage.setItem("tertius.save", JSON.stringify(s));
     });
     await page.reload(); await wait(800); await k("continue"); for (let i = 0; i < 30 && !await has("[data-k=evening]"); i++) for (const x of ["letter", "onward", "more", "guest:", "say", "next"]) if (await has(`[data-k^="${x}"]`)) { await page.locator(`[data-k^="${x}"]`).first().click(); await wait(500); break; } await k("evening"); await wait(900); await shot("6-paper");
+    // and the telescope in the office before one goes to sleep
+    for (let i = 0; i < 30 && !await has('[data-k="toy:telescope"]'); i++) for (const x of ["guest:", "more", "onward"]) if (await has(`[data-k^="${x}"]`)) { await page.locator(`[data-k^="${x}"]`).first().click(); await wait(500); break; }
+    await k("toy:telescope"); const r = await page.locator(".toycanvas").boundingBox(); await page.mouse.move(r.x + (156 - 30) / 440 * r.width, r.y + (48 - 20) / 270 * r.height); await wait(2600); await shot("7-telescope");
   },
 };
