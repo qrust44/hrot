@@ -1,5 +1,6 @@
 // Tertius: the title, a cutscene, somebody across the table, the desk from above, a letter that came after the verdict and the evening paper.
 // The game starts from a prepared save, so it is always the same evening.
+const solve = require(require("path").join(__dirname, "../../../../tertius/test/solve.cjs"));
 module.exports = {
   phone: false, tries: 3, viewport: { width: 1280, height: 800 }, scheme: "dark", quality: 84,
   async run({ page, base, wait, shot }) {
@@ -21,7 +22,7 @@ module.exports = {
     await wait(6800); await shot("2-film");
     await start(8); await meet(); await wait(5200); await shot("3-hearing");
     await start(10); await meet(); while (await has("[data-k=next]")) { await wait(400); await k("next"); } await wait(400); await k("accept");
-    for (const s of await page.locator(".spot").evaluateAll((e) => e.map((x) => x.dataset.k))) await k(s, 300);
+    for (const s of await page.locator(".spot").evaluateAll((e) => e.map((x) => x.dataset.k))) { await k(s, 300); if (await has(".closeup")) { await solve(page, false); await wait(300); } }   // a trace is looked at from close up
     await k("open"); await wait(900);
     const l = await page.evaluate(async () => (await import("/js/cases/index.js")).default[10].links.map((x) => [x.a, x.b]));
     for (const [a, b] of l) if (await has(`[data-k="mark:${a}"]`) && await has(`[data-k="mark:${b}"]`)) { await k(`mark:${a}`, 200); await k(`mark:${b}`, 200); break; }

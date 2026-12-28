@@ -5,9 +5,17 @@
   <id>https://hrot.org/</id>
   <link rel="alternate" type="text/html" href="https://hrot.org/changelog.html"/>
   <link rel="self" type="application/atom+xml" href="https://hrot.org/feed.xml"/>
-  <updated>2026-12-28T19:35:00+01:00</updated>
+  <updated>2026-12-28T20:04:00+01:00</updated>
   <author><name>Hrot</name><uri>https://hrot.org/</uri></author>
   <icon>https://hrot.org/assets/ui/hrot-star-192.png</icon>
+  <entry>
+    <title>Tertius 1.8: looking around is a real search now. It is dark, you hold the lamp, every place hides four to…</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-28T20:04/0</id>
+    <link href="https://tertius.hrot.org/"/>
+    <updated>2026-12-28T20:04:00+01:00</updated>
+    <category term="new"/>
+    <content type="html">&lt;a href="https://tertius.hrot.org/"&gt;Tertius&lt;/a&gt; 1.8: looking around is a real search now. It is dark, you hold the lamp, every place hides four to seven things, and the ones that matter have to be looked at from close up: lit from the side, wiped, moved or turned over. And the street has come alive: clouds, people in twos, with children, dogs and shopping, cars that light up the wet road, lorries, leaves in the wind.</content>
+  </entry>
   <entry>
     <title>Tertius 1.7: the city can be heard. Every place has its own sound and echo, every person their own voice,…</title>
     <id>tag:hrot.org,2026:changelog/2026-12-28T19:35/0</id>
@@ -479,13 +487,5 @@
     <updated>2026-12-23T23:29:00+01:00</updated>
     <category term="fix"/>
     <content type="html">Projects and Development checked against each project: Hraz 1.0.13 is on its way to the stores, Kujon is on 0.7.1 with its new flashcard import and calendar, Sousto lists its restaurant meals and Panev its 523 recipes everywhere.</content>
-  </entry>
-  <entry>
-    <title>Development: Kujon, exam prep from your own notes, joins the apps. Each app and extension is now short:…</title>
-    <id>tag:hrot.org,2026:changelog/2026-12-23T19:56/0</id>
-    <link href="https://hrot.org/changelog.html"/>
-    <updated>2026-12-23T19:56:00+01:00</updated>
-    <category term="new"/>
-    <content type="html">Development: Kujon, exam prep from your own notes, joins the apps. Each app and extension is now short: two screenshots, what it does in four points and the buttons, with the full details under “More about”.</content>
   </entry>
 </feed>
