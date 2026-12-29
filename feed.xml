@@ -5,9 +5,17 @@
   <id>https://hrot.org/</id>
   <link rel="alternate" type="text/html" href="https://hrot.org/changelog.html"/>
   <link rel="self" type="application/atom+xml" href="https://hrot.org/feed.xml"/>
-  <updated>2026-12-29T01:45:00+01:00</updated>
+  <updated>2026-12-29T01:53:00+01:00</updated>
   <author><name>Hrot</name><uri>https://hrot.org/</uri></author>
   <icon>https://hrot.org/assets/ui/hrot-star-192.png</icon>
+  <entry>
+    <title>The sky behind every page now always grows from a star at the top right: its parts spread left, down and…</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-29T01:53/0</id>
+    <link href="https://hrot.org/changelog.html"/>
+    <updated>2026-12-29T01:53:00+01:00</updated>
+    <category term="fix"/>
+    <content type="html">The sky behind every page now always grows from a star at the top right: its parts spread left, down and towards the bottom left corner, across the whole page, and it is quieter.</content>
+  </entry>
   <entry>
     <title>The sky on the home page moves much more smoothly when you open a constellation or scroll back out: it no…</title>
     <id>tag:hrot.org,2026:changelog/2026-12-29T01:45/0</id>
@@ -479,13 +487,5 @@
     <updated>2026-12-25T20:41:00+01:00</updated>
     <category term="fix"/>
     <content type="html">&lt;a href="https://hrot.org/web-development.html"&gt;Development&lt;/a&gt; has fresh screenshots of every project as it looks today: Panev with its pan-and-egg logo and dish photos, Sousto with the bell and its new tagline, Kujon in English with its Today screen, Unruled in its new look, and Hraz from version 1.0.13 with 24 woods and 48 decorations. Sousto now also mentions reading a label from a photo, the month and year at a glance, and the optional encrypted backup.</content>
-  </entry>
-  <entry>
-    <title>Projects shows Unruled 1.5.1.</title>
-    <id>tag:hrot.org,2026:changelog/2026-12-25T01:53/0</id>
-    <link href="https://hrot.org/projects.html"/>
-    <updated>2026-12-25T01:53:00+01:00</updated>
-    <category term="fix"/>
-    <content type="html">&lt;a href="https://hrot.org/projects.html"&gt;Projects&lt;/a&gt; shows Unruled 1.5.1.</content>
   </entry>
 </feed>

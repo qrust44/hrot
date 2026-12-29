@@ -93,26 +93,30 @@
   }
 
   /* the open part of the sky, big in the background at the top right: the chapter you are in, its parts as stars */
-  const big = document.createElementNS("http://www.w3.org/2000/svg", "svg"); big.setAttribute("class", "st-big"); big.setAttribute("viewBox", "0 0 1000 800"); big.setAttribute("preserveAspectRatio", "xMidYMid slice"); big.setAttribute("aria-hidden", "true");
+  const big = document.createElementNS("http://www.w3.org/2000/svg", "svg"); big.setAttribute("class", "st-big");  big.setAttribute("aria-hidden", "true");
   b.insertBefore(big, b.firstChild.nextSibling);
   const drawBig = node => {
-    const root = node || S, kids = root.k || [], m = kids.length; q = [...(root.h + "big")].reduce((a, c) => a * 33 + c.charCodeAt(0) >>> 0, 5);
-    const cx = 600, cy = 400, P = [], lab = (x, y, t, cl, anchor) => `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" class="${cl}" text-anchor="${anchor}">${esc(t)}</text>`;
+    // drawn in screen pixels: the middle star always at the top right, the parts spreading left, down and most of all
+    // towards the bottom left corner, and what is in each part further out the same way, over the whole page
+    const W = innerWidth, H = Math.max(300, innerHeight - 56), root = node || S, kids = root.k || [], m = kids.length;
+    q = [...(root.h + "big")].reduce((a, c) => a * 33 + c.charCodeAt(0) >>> 0, 5);
+    big.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    const cx = W - Math.min(110, W * .12), cy = Math.min(90, H * .14), D = Math.hypot(cx, H - cy), P = [];
     let g = "", L = "", st = "";
-    for (let i = 0; i < 70; i++) st += `<rect class="d" x="${(rnd() * 1000) | 0}" y="${(rnd() * 800) | 0}" width="2" height="2" opacity="${(.2 + rnd() * .5).toFixed(2)}"/>`;
-    const a0 = rnd() * Math.PI * 2, few = kids.reduce((a, k) => a + 1 + (k.k || []).length, 0) < 26;
-    kids.forEach((k, i) => { const a = a0 + i / Math.max(1, m) * Math.PI * 2 + (rnd() - .5) * .5, r = 230 + rnd() * 150; P.push([cx + Math.cos(a) * r * 1.25, cy + Math.sin(a) * r * .9, a]); });
+    for (let i = 0; i < 90; i++) st += `<rect class="d" x="${(rnd() * W) | 0}" y="${(rnd() * H) | 0}" width="2" height="2" opacity="${(.2 + rnd() * .5).toFixed(2)}"/>`;
+    // angles between straight down (90°) and straight left (180°), bunched around the diagonal
+    kids.forEach((k, i) => { const f = m > 1 ? i / (m - 1) : .5, a = (95 + f * 80 + (rnd() - .5) * 14) * Math.PI / 180, r = D * (.28 + rnd() * .34);
+      P.push([cx + Math.cos(a) * r, cy + Math.sin(a) * r, a, r]); });
     P.forEach((p, i) => { L += `<line class="m" x1="${cx}" y1="${cy}" x2="${p[0].toFixed(1)}" y2="${p[1].toFixed(1)}"/>`; if (i) L += `<line class="c" x1="${P[i - 1][0].toFixed(1)}" y1="${P[i - 1][1].toFixed(1)}" x2="${p[0].toFixed(1)}" y2="${p[1].toFixed(1)}"/>`; });
-    kids.forEach((k, i) => { const [x, y, a] = P[i], here = has(k, page), right = Math.cos(a) > -.2;
-      (k.k || []).slice(0, 12).forEach((gk, j, arr) => { const aa = a + (j - (arr.length - 1) / 2) * .42, rr = 60 + (j % 3) * 24, gx = x + Math.cos(aa) * rr, gy = y + Math.sin(aa) * rr, gh = gk.h.split("#")[0] === page;
+    kids.forEach((k, i) => { const [x, y, a, r] = P[i], here = has(k, page);
+      (k.k || []).slice(0, 14).forEach((gk, j, arr) => { const aa = a + (j - (arr.length - 1) / 2) * .16 + (rnd() - .5) * .1, rr = D * (.08 + rnd() * .22), gx = x + Math.cos(aa) * rr, gy = y + Math.sin(aa) * rr, gp = gk.h.split("#")[0], gh = gp === page;
         L += `<line class="g" x1="${x.toFixed(1)}" y1="${y.toFixed(1)}" x2="${gx.toFixed(1)}" y2="${gy.toFixed(1)}"/>`;
-        g += `<rect class="s${gh ? " here" : seen.includes(gk.h.split("#")[0]) ? " seen" : ""}" x="${(gx - 2.5).toFixed(1)}" y="${(gy - 2.5).toFixed(1)}" width="5" height="5"/>`;
-         });
-      g += `<rect class="k${here ? " here" : ""}" x="${(x - 5).toFixed(1)}" y="${(y - 5).toFixed(1)}" width="10" height="10"/>`;
-      });
+        g += `<rect class="s${gh ? " here" : seen.includes(gp) ? " seen" : ""}" x="${(gx - 2.5).toFixed(1)}" y="${(gy - 2.5).toFixed(1)}" width="5" height="5"/>`; });
+      g += `<rect class="k${here ? " here" : ""}" x="${(x - 5).toFixed(1)}" y="${(y - 5).toFixed(1)}" width="10" height="10"/>`; });
     g += `<path class="hub" transform="translate(${cx - 16} ${cy - 16}) scale(4)" d="${STAR}"/>`;
     big.classList.remove("in"); big.innerHTML = st + `<g class="ln">${L}</g>` + g; void big.getBoundingClientRect(); big.classList.add("in");
   };
+  let bigW = innerWidth; addEventListener("resize", () => { if (Math.abs(innerWidth - bigW) > 40) { bigW = innerWidth; drawBig(big._ch === undefined ? myCh : big._ch); } });
   drawBig(myCh);
 
   /* chapters: a star on the line down the text for each, and "Chapter n of N" */
