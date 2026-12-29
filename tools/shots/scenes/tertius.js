@@ -19,7 +19,7 @@ module.exports = {
     await page.goto(base); await wait(4000); await shot("1-title");
     await k("new", 900);
     for (let i = 0; i < 3; i++) { await wait(1500); await page.keyboard.press("Enter"); }   // from the first film: two people and two crashed cars
-    await wait(6800); await shot("2-film");
+    await wait(12100); await shot("2-film");
     await start(8); await meet(); await wait(5200); await shot("3-hearing");
     await start(10); await meet(); while (await has("[data-k=next]")) { await wait(400); await k("next"); } await wait(400); await k("accept");
     for (const s of await page.locator(".spot").evaluateAll((e) => e.map((x) => x.dataset.k))) { await k(s, 300); if (await has(".closeup")) { await solve(page, false); await wait(300); } }   // a trace is looked at from close up

@@ -5,9 +5,17 @@
   <id>https://hrot.org/</id>
   <link rel="alternate" type="text/html" href="https://hrot.org/changelog.html"/>
   <link rel="self" type="application/atom+xml" href="https://hrot.org/feed.xml"/>
-  <updated>2026-12-29T01:11:00+01:00</updated>
+  <updated>2026-12-29T01:17:00+01:00</updated>
   <author><name>Hrot</name><uri>https://hrot.org/</uri></author>
   <icon>https://hrot.org/assets/ui/hrot-star-192.png</icon>
+  <entry>
+    <title>Tertius 1.11.0: the opening film now shows a whole case, from the crash to the verdict and the money. In…</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-29T01:17/0</id>
+    <link href="https://tertius.hrot.org/"/>
+    <updated>2026-12-29T01:17:00+01:00</updated>
+    <category term="new"/>
+    <content type="html">&lt;a href="https://tertius.hrot.org/"&gt;Tertius&lt;/a&gt; 1.11.0: the opening film now shows a whole case, from the crash to the verdict and the money. In all the films whoever speaks has a speech bubble at their head, in the quiet colour of their coat, and the light on the walls is smooth instead of blotchy.</content>
+  </entry>
   <entry>
     <title>Version 2.0.0: the site is a night sky. The home page opens with the Hrot star, and every section is a…</title>
     <id>tag:hrot.org,2026:changelog/2026-12-29T01:11/0</id>
@@ -479,13 +487,5 @@
     <updated>2026-12-24T17:55:00+01:00</updated>
     <category term="new"/>
     <content type="html">&lt;a href="https://panev.hrot.org/"&gt;Panev&lt;/a&gt; 1.17.1 shows a photo of the finished dish: large at the top of a recipe, with its author and licence, and small in lists instead of the number. The photos come from Wikimedia Commons under free licences and were picked by hand from the Wikipedia article about each dish. Each one downloads only when it is first shown and then stays on the phone. A switch in Settings turns them off. The recipe list in the plan sheet is also readable again in the dark look.</content>
-  </entry>
-  <entry>
-    <title>Panev 1.17.0 offers quick categories as soon as you tap the search box (sweet or savoury, breakfast,…</title>
-    <id>tag:hrot.org,2026:changelog/2026-12-24T15:30/0</id>
-    <link href="https://panev.hrot.org/"/>
-    <updated>2026-12-24T15:30:00+01:00</updated>
-    <category term="new"/>
-    <content type="html">&lt;a href="https://panev.hrot.org/"&gt;Panev&lt;/a&gt; 1.17.0 offers quick categories as soon as you tap the search box (sweet or savoury, breakfast, lunch, dinner or other), groups the features in Settings into four clear sections, keeps the tap feedback on for everyone, and every one of the 827 recipes has been reread so the Czech steps are clear.</content>
   </entry>
 </feed>
