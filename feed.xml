@@ -354,6 +354,14 @@
     <content type="html">Every other page has the same sky: a path of stars at the top shows where you are, the section sits on the side as a small constellation that lights up as you read, and each chapter is a star on a line down the text.</content>
   </entry>
   <entry>
+    <title>On a phone, an open constellation on the home page stays open while you swipe through its list; taps on…</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-29T00:09/0</id>
+    <link href="https://hrot.org/changelog.html"/>
+    <updated>2026-12-29T00:09:00+01:00</updated>
+    <category term="fix"/>
+    <content type="html">On a phone, an open constellation on the home page stays open while you swipe through its list; taps on empty sky do nothing, and the buttons at the bottom go back or open it. The name that pops up over a picked star opens it too. The Map on every other page shows what is in another section when you tap its name, instead of jumping there; its name at the top then opens it.</content>
+  </entry>
+  <entry>
     <title>A site map as a night sky: every page is a star, every section a constellation, and the pages you have…</title>
     <id>tag:hrot.org,2026:changelog/2026-12-28T23:33/0</id>
     <link href="https://hrot.org/sky.html"/>
@@ -480,13 +488,5 @@
     <updated>2026-12-28T20:04:00+01:00</updated>
     <category term="new"/>
     <content type="html">&lt;a href="https://tertius.hrot.org/"&gt;Tertius&lt;/a&gt; 1.8: looking around is a real search now. It is dark, you hold the lamp, every place hides four to seven things, and the ones that matter have to be looked at from close up: lit from the side, wiped, moved or turned over. And the street has come alive: clouds, people in twos, with children, dogs and shopping, cars that light up the wet road, lorries, leaves in the wind.</content>
-  </entry>
-  <entry>
-    <title>Tertius 1.7: the city can be heard. Every place has its own sound and echo, every person their own voice,…</title>
-    <id>tag:hrot.org,2026:changelog/2026-12-28T19:35/0</id>
-    <link href="https://tertius.hrot.org/"/>
-    <updated>2026-12-28T19:35:00+01:00</updated>
-    <category term="new"/>
-    <content type="html">&lt;a href="https://tertius.hrot.org/"&gt;Tertius&lt;/a&gt; 1.7: the city can be heard. Every place has its own sound and echo, every person their own voice, and glass, metal and wood all sound different. Twenty-six scenes have been shot again, so you see where you are before something happens and nobody moves like a puppet. Searching and finding contradictions now pays, and the calendar, faces and folders can be clicked.</content>
   </entry>
 </feed>

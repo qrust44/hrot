@@ -80,6 +80,7 @@ h1 { position: relative; } h1 .dot { color: var(--gold); } .ch { display: inline
 /* hover label */
 #tip { position: fixed; z-index: 6; pointer-events: none; font: 14px var(--dm); background: rgba(7,8,16,.92); border: 1px solid rgba(var(--c, 255,255,255), .7); padding: 5px 9px 6px; white-space: nowrap; opacity: 0; transform: translate(-50%, calc(-100% - 14px)) translateY(4px); transition: opacity .18s, transform .18s; }
 #tip.show { opacity: 1; transform: translate(-50%, calc(-100% - 14px)); }
+#tip.pick { pointer-events: auto; cursor: pointer; }
 #tip small { display: block; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: rgb(var(--c, 255,255,255)); }
 /* close up */
 #bar { position: fixed; left: 50%; bottom: 18px; z-index: 4; transform: translate(-50%, 16px); display: flex; gap: 8px; opacity: 0; pointer-events: none; transition: opacity .35s, transform .35s; }

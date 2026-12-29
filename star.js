@@ -43,10 +43,11 @@
   if (logo && logo.hasAttribute("data-nick")) hdr.querySelector(".st-home span").setAttribute("data-nick", "");
 
   /* the section as a small constellation: chapters with their pictures, what is in each, where you are */
-  const mini = (all) => {
-    let h = `<a class="st-hub" href="${href(S.h)}"><b></b>${esc(S.t)}</a><ol>`;
-    S.k.forEach(c => {
-      const on = myCh === c ? " on" : "";
+  const mini = (all, k) => {
+    const X = k && T[k] ? T[k] : S, mine = !k || k === sec;
+    let h = `<a class="st-hub" href="${href(X.h)}"><b></b>${esc(X.t)}</a><ol>`;
+    X.k.forEach(c => {
+      const on = mine && myCh === c ? " on" : "";
       h += `<li class="st-li${on}${all ? " open" : ""}" data-c="${esc(chId(c))}">${c.k.length ? `<button type="button" class="st-tog" aria-expanded="${all || !!on}" aria-label="Show what is in ${esc(c.t)}"></button>` : ""}<a class="st-cha" href="${href(c.h)}">${pic(chId(c))}<span>${esc(c.t)}</span></a>`;
       if (c.k.length) {
         h += `<div class="st-sub${all ? " all" : ""}"><div>`;
@@ -67,7 +68,11 @@
     li.classList.toggle("open", open); li.classList.toggle("shut", !open); t.setAttribute("aria-expanded", open); });
   const map = document.createElement("div"); map.className = "st-map"; map.setAttribute("role", "dialog"); map.setAttribute("aria-label", "Map of " + S.t); map.hidden = true;
   const others = Object.keys(T).filter(k => k !== sec);
-  map.innerHTML = `<button class="st-btn st-close" type="button">✕ Close</button><div class="st-mapin">${mini(true)}<p class="st-mapo">${others.map(k => `<a href="${href(T[k].h)}" style="--k:${RGB[k]}">${esc(T[k].t)}</a>`).join("")}</p></div>`;
+  /* the other sections at the bottom of the map show what is in them first (a tap does not leave the page); their name at the top opens them */
+  map.innerHTML = `<button class="st-btn st-close" type="button">✕ Close</button><div class="st-mapin"><div class="st-mapsec">${mini(true)}</div><p class="st-mapo">${[sec, ...others].map(k => `<button type="button" data-k="${k}" style="--k:${RGB[k]}"${k === sec ? ' aria-pressed="true"' : ' aria-pressed="false"'}>${esc(T[k] ? T[k].t : S.t)}</button>`).join("")}</p></div>`;
+  map.querySelector(".st-mapo").addEventListener("click", e => { const t = e.target.closest("button[data-k]"); if (!t) return; const k = t.dataset.k, box = map.querySelector(".st-mapsec");
+    box.innerHTML = mini(true, k); box.style.setProperty("--c", RGB[k]); map.querySelectorAll(".st-mapo button").forEach(x => x.setAttribute("aria-pressed", x === t ? "true" : "false"));
+    map.querySelector(".st-mapin").scrollTop = 0; box.querySelector(".st-hub").focus({ preventScroll: true }); });
   b.appendChild(map);
   const fab = document.createElement("button"); fab.type = "button"; fab.className = "st-fab"; fab.innerHTML = `<svg viewBox="0 0 8 8" aria-hidden="true"><path d="${STAR}"/></svg>Map`; b.appendChild(fab);
   let back = null;

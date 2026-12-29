@@ -327,8 +327,13 @@ sky.addEventListener("pointermove", e => {
     if (pinned && r < 1 && (!lastNear || lastNear === pinned) && (pinned.tt || 0) < .85) { const m = Math.min(.2, (1 - r) * 2); goal.x += (pinned.cx - (goal.x + goal.w / 2)) * m; goal.y += (pinned.cy - (goal.y + goal.h / 2)) * m; go(); }
     return; }
   const dx = e.clientX - last[0], dy = e.clientY - last[1]; if (!dragged && Math.hypot(e.clientX - last[0], e.clientY - last[1]) < 5) return;
-  if (!dragged) { dragged = true; pinned = null; sky.setPointerCapture(e.pointerId); sky.classList.add("drag"); }
-  if (goal.w < full.w - .5) { const s = goal.w / SW(); goal.x -= dx * s; goal.y -= dy * s; go(); } last = [e.clientX, e.clientY]; hideTip(); });
+  if (!dragged) { dragged = true; pinned = lastNear && (lastNear.tt || 0) > .5 ? lastNear : null; sky.setPointerCapture(e.pointerId); sky.classList.add("drag"); }
+  if (goal.w < full.w - .5) { const s = goal.w / SW(); goal.x -= dx * s; goal.y -= dy * s; keepOn(); go(); } last = [e.clientX, e.clientY]; hideTip(); });
+/* moving around an open constellation (a finger reading down a long list) never slides off to the next one: the middle of the view stays over its stars */
+function keepOn() { const c = pinned; if (!c) return; let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+  Object.values(c.cur).forEach(([x, y, o]) => { if (o < .3) return; x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); });
+  if (!isFinite(x0)) return; const mx = goal.x + goal.w / 2, my = goal.y + goal.h / 2, cx = Math.min(x1, Math.max(x0, mx)), cy = Math.min(y1, Math.max(y0, my));
+  goal.x += cx - mx; goal.y += cy - my; }
 const up = e => { ptr.delete(e.pointerId); if (ptr.size < 2) pinch = null; sky.classList.remove("drag"); };
 sky.addEventListener("pointerup", up); sky.addEventListener("pointercancel", up);
 sky.addEventListener("click", e => {
@@ -341,6 +346,7 @@ sky.addEventListener("click", e => {
   // the whole sky on a touch screen: a tap on a star only brings its constellation closer, it never opens a page yet
   const finger = (e.pointerType || lastPT) !== "mouse" || matchMedia("(pointer: coarse)").matches;
   if (star && goal.w >= full.w - .5 && finger) { e.preventDefault(); focusOn(star.dataset.s); return; }
+  if (star && finger && lastNear && (lastNear.tt || 0) > .5 && lastNear.s !== star.dataset.s) { e.preventDefault(); return; }   // a faint star of another constellation behind the open one: nothing
   if (star && finger && (!lastNear || lastNear.s !== star.dataset.s || lastNear.tt < .85)) { e.preventDefault(); focusOn(star.dataset.s); return; }   // a finger on a far star: come closer first
   // a finger in the open constellation never opens a page by itself: a star with more inside opens up (only bigger),
   // any other star is picked: its name shows and the bar at the bottom says "Open …"; a second tap on the same star opens it
@@ -351,6 +357,7 @@ sky.addEventListener("click", e => {
     sel = n; showTip(star, true); go(); return; }
   // looking closer, a click or tap on a star opens its page (the link does it); going deeper is for the wheel
   // looking closer and a tap on empty sky (not on a star or its name): one step back, like "← The whole sky"
+  if (!star && goal.w < full.w - .5 && finger && lastNear && (lastNear.tt || 0) > .5) return;
   if (!star && goal.w < full.w - .5) { if (cons && lastNear && cons.dataset.s !== lastNear.s && lastNear.tt > .85) focusOn(cons.dataset.s); else back(); return; }
   if (!star && cons) focusOn(cons.dataset.s);
 });
@@ -358,10 +365,15 @@ sky.addEventListener("dblclick", e => { e.preventDefault(); zoomAt(e.clientX, e.
 function hover(e) { const a = e.target.closest(".star"); if (a && (full.w / cam.w < 1.55 || a.classList.contains("more") && !a.classList.contains("gone"))) showTip(a); else hideTip(); }
 function showTip(a, picked) { const r = a.querySelector(".core").getBoundingClientRect(), s = a.dataset.s;
   tip.style.setProperty("--c", SEC[s][1]); tip.innerHTML = ""; const sm = document.createElement("small"); sm.textContent = SEC[s][0]; const nd = N[a.dataset.n]; if (nd.lv > 2) sm.textContent += " · " + N[nd.p].t; tip.append(sm, nd.lv === 1 ? "Main page" : nd.t);
-  if (picked) { const h = document.createElement("small"); h.className = "more"; h.textContent = "Tap again to open"; tip.append(h); }
+  tip.classList.toggle("pick", !!picked);
+  if (picked) { const h = document.createElement("small"); h.className = "more"; h.textContent = "Tap here or the star again to open"; tip.append(h); }
   else if (a.classList.contains("more") && full.w / cam.w > 1.15) { const h = document.createElement("small"); h.className = "more"; h.textContent = "Click or scroll to look inside"; tip.append(h); }
   tip.style.left = Math.min(innerWidth - 90, Math.max(90, r.left + r.width / 2)) + "px"; tip.style.top = (r.top) + "px"; tip.classList.add("show"); }
-function hideTip() { tip.classList.remove("show"); }
+function hideTip() { tip.classList.remove("show", "pick"); }
+{ let td = null; const openSel = () => { if (sel && N[sel] && tip.classList.contains("pick")) location.href = href(N[sel].h); };   // (a touch page swallows the click, so the lifted finger counts)
+  tip.addEventListener("pointerdown", e => { td = [e.clientX, e.clientY]; });
+  tip.addEventListener("pointerup", e => { if (td && Math.hypot(e.clientX - td[0], e.clientY - td[1]) < 10) openSel(); td = null; });
+  tip.addEventListener("click", openSel); }
 sky.addEventListener("pointerleave", hideTip);
 sky.addEventListener("focusin", e => { const a = e.target.closest(".star"); if (a) { showTip(a); const c = built.find(b => b.s === a.dataset.s); if (full.w / cam.w < 1.5) focusOn(c.s); } });
 sky.addEventListener("focusout", hideTip);

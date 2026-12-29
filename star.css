@@ -125,7 +125,8 @@ html.st-lock, html.st-lock body { overflow: hidden !important; overscroll-behavi
 .st-mapin { max-height: 84vh; max-height: 84dvh; overflow: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding: 10px 24px; width: min(560px, 92vw); transform: scale(.97); transition: transform .3s; }
 .st-map.show .st-mapin { transform: none; }
 .st-mapo { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 0; }
-.st-mapo a { color: rgb(var(--k)) !important; border: 1px solid rgba(var(--k), .4); padding: 5px 10px; text-decoration: none !important; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
+.st-mapo a, .st-mapo button { color: rgb(var(--k)) !important; background: none; border: 1px solid rgba(var(--k), .4); padding: 5px 10px; text-decoration: none !important; font: 12px var(--st-dm); letter-spacing: .06em; text-transform: uppercase; cursor: pointer; border-radius: 0; }
+.st-mapo button[aria-pressed="true"] { background: rgba(var(--k), .16); border-color: rgb(var(--k)); }
 .st-close { position: absolute; top: 14px; right: 16px; }
 .st-fab { display: none; position: fixed; right: 14px; bottom: 14px; z-index: 40; font: 14px var(--st-dm); background: rgb(var(--c)); color: #000; border: 0; padding: 11px 16px; box-shadow: 0 6px 24px rgba(0,0,0,.5); cursor: pointer; }
 .st-fab svg { width: 11px; height: 11px; vertical-align: -1px; margin-right: 6px; fill: currentColor; }
