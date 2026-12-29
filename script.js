@@ -607,12 +607,11 @@ document.querySelectorAll("[data-halving]").forEach(el => {
   document.querySelectorAll(".cols").forEach(row => {
     const tiles = [...row.querySelectorAll(".col-t")];
     const panel = t => document.getElementById(t.getAttribute("aria-controls"));
-    const open = (t, scroll) => {
+    // opening a set never moves the page: the tile that was clicked stays exactly where it was, so the other sets stay in reach
+    const open = (t, keep) => {
+      const y = keep ? t.getBoundingClientRect().top : 0;
       tiles.forEach(o => { const on = o === t; o.setAttribute("aria-expanded", on); panel(o).hidden = !on; });
-      if (scroll) {
-        const r = panel(t).getBoundingClientRect();
-        if (r.top > innerHeight * 0.6 || r.top < 0) panel(t).scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
-      }
+      if (keep) { const d = t.getBoundingClientRect().top - y; if (Math.abs(d) > 1) scrollBy(0, d); }
     };
     tiles.forEach(t => t.addEventListener("click", () => open(t, true)));
     const hashed = tiles.find(t => location.hash === "#" + t.getAttribute("aria-controls"));

@@ -326,8 +326,7 @@ sky.addEventListener("click", e => {
   // the whole sky on a touch screen: a tap on a star only brings its constellation closer, it never opens a page yet
   if (star && goal.w >= full.w - .5 && (e.pointerType !== "mouse" || matchMedia("(pointer: coarse)").matches)) { e.preventDefault(); focusOn(star.dataset.s); return; }
   if (star && e.pointerType !== "mouse" && (!lastNear || lastNear.s !== star.dataset.s || lastNear.tt < .85)) { e.preventDefault(); focusOn(star.dataset.s); return; }   // a finger on a far star: come closer first
-  if (star && star.classList.contains("more") && lastNear && lastNear.s === star.dataset.s && lastNear.tt > .85) { const c = lastNear, D = c.dstack[c.dstack.length - 1];
-    if (!D || D.n !== star.dataset.n) { e.preventDefault(); if (D && !D.set.has(star.dataset.n)) c.dstack = c.dstack.filter(x => x.n !== star.dataset.n && (x.set.has(star.dataset.n) || x === c.dstack[0] && false)); deepen(c, star.dataset.n); return; } }
+  // looking closer, a click or tap on a star opens its page (the link does it); going deeper is for the wheel
   // looking closer and a tap on empty sky (not on a star or its name): one step back, like "← The whole sky"
   if (!star && goal.w < full.w - .5) { if (cons && lastNear && cons.dataset.s !== lastNear.s && lastNear.tt > .85) focusOn(cons.dataset.s); else back(); return; }
   if (!star && cons) focusOn(cons.dataset.s);
