@@ -56,9 +56,12 @@ try { if (localStorage.getItem("qr:crt") === "1") document.documentElement.class
   link.rel = "icon";
   link.type = "image/svg+xml";
   link.href = "data:image/svg+xml," + encodeURIComponent(fav);
+  /* since 2.0 the tab shows the yellow Hrot star, the same as in the top bar; the changing marks stay only in the look before 2.0 */
+  var old1 = false; try { old1 = sessionStorage.getItem("qr:v1") === "1"; } catch (e) {}
+  if (!old1) link.href = "favicon.svg";
   document.head.appendChild(link);
   /* the header paints the mark in the section's own colour: once the page is styled, the tab icon follows it */
-  function syncFav() {
+  function syncFav() { if (!old1) return;
     const b = document.querySelector(".site-header .brand"); if (!b) return;
     const c = getComputedStyle(b, "::before").backgroundColor; if (!c || c === "rgba(0, 0, 0, 0)") return;
     link.href = "data:image/svg+xml," + encodeURIComponent(svg.replace("<path ", "<path fill='" + c + "' "));
