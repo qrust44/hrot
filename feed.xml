@@ -5,9 +5,17 @@
   <id>https://hrot.org/</id>
   <link rel="alternate" type="text/html" href="https://hrot.org/changelog.html"/>
   <link rel="self" type="application/atom+xml" href="https://hrot.org/feed.xml"/>
-  <updated>2026-12-29T13:17:00+01:00</updated>
+  <updated>2026-12-29T13:28:00+01:00</updated>
   <author><name>Hrot</name><uri>https://hrot.org/</uri></author>
   <icon>https://hrot.org/assets/ui/hrot-star-192.png</icon>
+  <entry>
+    <title>Section pages use the width of big screens: the map of the section on the left is bigger and easier to…</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-29T13:28/0</id>
+    <link href="https://hrot.org/changelog.html"/>
+    <updated>2026-12-29T13:28:00+01:00</updated>
+    <category term="fix"/>
+    <content type="html">Section pages use the width of big screens: the map of the section on the left is bigger and easier to read, the text runs wider, and the space on the left and right is the same.</content>
+  </entry>
   <entry>
     <title>The bigger app and tab icons (the PNGs some browsers prefer) still showed the very old star with an eye;…</title>
     <id>tag:hrot.org,2026:changelog/2026-12-29T13:17/0</id>
@@ -479,13 +487,5 @@
     <updated>2026-12-27T09:22:00+01:00</updated>
     <category term="new"/>
     <content type="html">A new game is out: &lt;a href="https://tertius.hrot.org/"&gt;Tertius&lt;/a&gt; 1.0, a short story about an arbiter in a city without a state. You go through 14 cases in seven days, question both sides and give verdicts nobody has to obey. It has its own place on &lt;a href="https://hrot.org/web-development.html#tertius"&gt;Development&lt;/a&gt; and &lt;a href="https://hrot.org/projects.html"&gt;Projects&lt;/a&gt;.</content>
-  </entry>
-  <entry>
-    <title>Four ready-made wallpapers for a computer, in 4K: the desert at night, space with peace, love and anarchy,…</title>
-    <id>tag:hrot.org,2026:changelog/2026-12-27T02:56/0</id>
-    <link href="https://hrot.org/wallpaper.html#pairs"/>
-    <updated>2026-12-27T02:56:00+01:00</updated>
-    <category term="new"/>
-    <content type="html">Four ready-made wallpapers for a computer, in 4K: the desert at night, space with peace, love and anarchy, a blueprint and dusk with the Hrot star. They are in the &lt;a href="https://hrot.org/wallpaper.html#pairs"&gt;wallpaper maker&lt;/a&gt;, where Make it here opens each one for editing, and in &lt;a href="https://hrot.org/lab.html#wallpapers"&gt;Free downloads&lt;/a&gt; with the zip.</content>
   </entry>
 </feed>
