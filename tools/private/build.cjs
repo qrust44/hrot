@@ -18,6 +18,13 @@ const inline = s => {
 const slug = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 let task = task0;
+// files to download, inside the encrypted page only: node build.cjs plan.md out.html password file.odt file.docx
+const MIME = { odt: "application/vnd.oasis.opendocument.text", docx: "application/vnd.openxmlformats-officedocument.wordprocessingml.document", pdf: "application/pdf" };
+function files() {
+  const fl = process.argv.slice(5); if (!fl.length) return "";
+  return `<h3>Plán ke stažení</h3>\n<div class="dl">` + fl.map(f => { const n = require("path").basename(f), x = n.split(".").pop(), b = fs.readFileSync(f);
+    return `<a download="${esc(n)}" href="data:${MIME[x] || "application/octet-stream"};base64,${b.toString("base64")}">${x.toUpperCase()} <small>${Math.round(b.length / 1024)} kB</small></a>`; }).join("") + `</div>\n`;
+}
 function block(lines) {   // markdown lines (no ## / ###) -> html
   let h = "", i = 0;
   while (i < lines.length) {
@@ -57,7 +64,7 @@ parts.push(cur);
 const intro = parts.shift();
 const chapters = parts.map(p => ({ t: p.t, id: slug(p.t), html: block(p.lines) }));
 const body =
-  `<section class="ch" id="prehled" data-title="Přehled"><h1>${inline(title)}</h1>\n${block(intro.lines)}</section>\n` +
+  `<section class="ch" id="prehled" data-title="Přehled"><h1>${inline(title)}</h1>\n${block(intro.lines)}${files()}</section>\n` +
   chapters.map(c => `<section class="ch" id="${c.id}" data-title="${esc(c.t)}"><h2>${inline(c.t)}</h2><div class="in">\n${c.html}</div></section>`).join("\n");
 
 // the shared savings box: the estimate per person and the exchange rates, from budget.json next to the plan,

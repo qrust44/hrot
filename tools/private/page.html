@@ -78,6 +78,19 @@
     .nav a:hover { background: rgba(255,255,255,.04); }
     .nav a.on { background: rgba(var(--k),.1); border-left-color: rgb(var(--k)); }
     .nav .sep { height: 1px; background: var(--line); margin: 8px 6px; }
+    .nav a.later { opacity: .78; }
+    .nav a.later:hover, .nav a.later.on { opacity: 1; }
+    .later-card { --k: 255,255,255; display: grid; grid-template-columns: 34px 1fr auto; gap: 12px; align-items: center; margin: -10px 0 22px; padding: 10px 14px; border: 1px dashed rgba(var(--k),.45); color: var(--fg); text-decoration: none; background: rgba(var(--k),.04); }
+    .later-card:hover { background: rgba(var(--k),.1); border-style: solid; }
+    .later-card .ic { color: rgb(var(--k)); display: grid; place-items: center; }
+    .later-card .ic svg { width: 24px; height: 24px; }
+    .later-card small { display: block; font-size: 12px; color: var(--dim); }
+    .later-card b { font-weight: 600; font-size: 15px; }
+    .later-card i { font-style: normal; color: var(--dim); }
+    .dl { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 4px; }
+    .dl a { display: inline-flex; gap: 8px; align-items: center; padding: 7px 12px; border: 1px solid var(--line); background: var(--card); color: var(--fg); text-decoration: none; font-size: 14px; }
+    .dl a:hover { border-color: rgba(255,255,255,.35); }
+    .dl a small { color: var(--dim); }
     .side .mini { margin: 18px 8px 0; }
 
     .view { padding: 28px clamp(16px, 4vw, 54px) 60px; min-width: 0; }
@@ -933,7 +946,15 @@
       if (it.id === "prehled") { var ft = el("div", "foot"); ft.innerHTML = '<span>Odškrtnuté úkoly, vlastní úkoly a poznámky se ukládají zašifrované a vidíme je oba.</span><span class="sp"></span><button type="button" id="exp">Stáhnout zálohu</button><button type="button" id="imp">Nahrát zálohu</button><input type="file" id="impf" accept=".json,application/json" hidden>'; v.appendChild(ft); }
       if (hid) v.dataset.hidden = "1";
       doc.appendChild(v); views.push(v); order.push(it.id);
-      if (hid) return;
+      if (hid) {   // a plan for later: at the bottom of the menu and under the tiles, apart from the chapters, and not in the checklist
+        var la = el("a", "later"); la.href = "#" + it.id; la.style.setProperty("--k", m.k);
+        la.innerHTML = '<span class="ic">' + icon(m.ic) + '</span><span></span><span class="cnt">později</span>'; la.children[1].textContent = v.dataset.short;
+        $("nav").appendChild(el("div", "sep")); $("nav").appendChild(la); navs[it.id] = la;
+        var lc = el("a", "later-card"); lc.href = "#" + it.id; lc.style.setProperty("--k", m.k);
+        lc.innerHTML = '<span class="ic">' + icon(m.ic) + '</span><span><small>Na později</small><b></b></span><i aria-hidden="true">→</i>';
+        lc.querySelector("b").textContent = v.dataset.short; $("tiles").after(lc);
+        return;
+      }
       // the sidebar and the tiles
       var short = v.dataset.short;
       var a = el("a"); a.href = "#" + it.id; a.style.setProperty("--k", m.k);
