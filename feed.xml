@@ -5,9 +5,57 @@
   <id>https://hrot.org/</id>
   <link rel="alternate" type="text/html" href="https://hrot.org/changelog.html"/>
   <link rel="self" type="application/atom+xml" href="https://hrot.org/feed.xml"/>
-  <updated>2026-12-29T12:19:00+01:00</updated>
+  <updated>2026-12-29T12:36:00+01:00</updated>
   <author><name>Hrot</name><uri>https://hrot.org/</uri></author>
   <icon>https://hrot.org/assets/ui/hrot-star-192.png</icon>
+  <entry>
+    <title>Moving between pages of a section no longer looks like a reload: the text slides up as you go further…</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-29T12:36/0</id>
+    <link href="https://hrot.org/changelog.html"/>
+    <updated>2026-12-29T12:36:00+01:00</updated>
+    <category term="new"/>
+    <content type="html">Moving between pages of a section no longer looks like a reload: the text slides up as you go further along the section and down as you go back, while the top bar and the map on the left stay where they are (in browsers that support it).</content>
+  </entry>
+  <entry>
+    <title>See what I make on the home page now opens the Development constellation right there, with its chapters…</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-29T12:36/1</id>
+    <link href="https://hrot.org/changelog.html"/>
+    <updated>2026-12-29T12:36:00+01:00</updated>
+    <category term="new"/>
+    <content type="html">See what I make on the home page now opens the Development constellation right there, with its chapters and projects to click straight into. Get in touch goes straight to Signal, email and profiles.</content>
+  </entry>
+  <entry>
+    <title>The home page sky is smoother again: it no longer rewrites lines, labels and sizes that haven't changed.</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-29T12:36/2</id>
+    <link href="https://hrot.org/changelog.html"/>
+    <updated>2026-12-29T12:36:00+01:00</updated>
+    <category term="fix"/>
+    <content type="html">The home page sky is smoother again: it no longer rewrites lines, labels and sizes that haven't changed.</content>
+  </entry>
+  <entry>
+    <title>Scrolling over a constellation first makes it bigger, towards its own middle. A part opens only at the…</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-29T12:36/3</id>
+    <link href="https://hrot.org/changelog.html"/>
+    <updated>2026-12-29T12:36:00+01:00</updated>
+    <category term="fix"/>
+    <content type="html">Scrolling over a constellation first makes it bigger, towards its own middle. A part opens only at the closest view, with the pointer right on it, and further scrolling keeps zooming in instead of drifting off into empty sky.</content>
+  </entry>
+  <entry>
+    <title>The footer under every page is one short line. Page stats, shortcuts and the signature are folded under More.</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-29T12:36/4</id>
+    <link href="https://hrot.org/changelog.html"/>
+    <updated>2026-12-29T12:36:00+01:00</updated>
+    <category term="fix"/>
+    <content type="html">The footer under every page is one short line. Page stats, shortcuts and the signature are folded under More.</content>
+  </entry>
+  <entry>
+    <title>The sky behind every page now has grey branches coming out of every part, not just the coloured lines.</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-29T12:36/5</id>
+    <link href="https://hrot.org/changelog.html"/>
+    <updated>2026-12-29T12:36:00+01:00</updated>
+    <category term="fix"/>
+    <content type="html">The sky behind every page now has grey branches coming out of every part, not just the coloured lines.</content>
+  </entry>
   <entry>
     <title>Unruled 1.8.0 is for a computer only. A phone gets a note with a link to send yourself, and can still save…</title>
     <id>tag:hrot.org,2026:changelog/2026-12-29T12:19/0</id>
@@ -439,53 +487,5 @@
     <updated>2026-12-27T01:22:00+01:00</updated>
     <category term="fix"/>
     <content type="html">The site check now makes sure anything marked CZ is actually in Czech, and the browser check that no heading or line in the map is missing its mark.</content>
-  </entry>
-  <entry>
-    <title>Development takes the numbers it gives about the projects (Panev recipes, Sousto foods, Hraz woods,…</title>
-    <id>tag:hrot.org,2026:changelog/2026-12-27T01:22/2</id>
-    <link href="https://hrot.org/web-development.html"/>
-    <updated>2026-12-27T01:22:00+01:00</updated>
-    <category term="new"/>
-    <content type="html">&lt;a href="https://hrot.org/web-development.html"&gt;Development&lt;/a&gt; takes the numbers it gives about the projects (Panev recipes, Sousto foods, Hraz woods, Unruled qualities, traits and acts) from each project, so they stay right on their own. Unruled now has more than 700 acts.</content>
-  </entry>
-  <entry>
-    <title>Kujon 2.1 grows up a little: a calmer heading font, plainer notebook covers and slimmer pencils. In dark…</title>
-    <id>tag:hrot.org,2026:changelog/2026-12-27T00:46/0</id>
-    <link href="https://hrot.org/projects.html"/>
-    <updated>2026-12-27T00:46:00+01:00</updated>
-    <category term="fix"/>
-    <content type="html">&lt;a href="https://hrot.org/projects.html"&gt;Kujon&lt;/a&gt; 2.1 grows up a little: a calmer heading font, plainer notebook covers and slimmer pencils. In dark mode you can now see the stripe under the option you picked. &lt;a href="https://hrot.org/web-development.html#kujon"&gt;New screenshots&lt;/a&gt; again.</content>
-  </entry>
-  <entry>
-    <title>Kujon 2.0 looks like a school desk: today is a tear-off pad, the days to your exams sit on a ruler,…</title>
-    <id>tag:hrot.org,2026:changelog/2026-12-27T00:32/0</id>
-    <link href="https://hrot.org/projects.html"/>
-    <updated>2026-12-27T00:32:00+01:00</updated>
-    <category term="new"/>
-    <content type="html">&lt;a href="https://hrot.org/projects.html"&gt;Kujon&lt;/a&gt; 2.0 looks like a school desk: today is a tear-off pad, the days to your exams sit on a ruler, subjects are notebooks with tabs and ways to study are pencils. There is a calendar across all subjects, and a bar at the bottom that never goes away. &lt;a href="https://hrot.org/web-development.html#kujon"&gt;New screenshots&lt;/a&gt; too.</content>
-  </entry>
-  <entry>
-    <title>Panev 2.1: more of the kitchen next to the pan, from a cookbook to salt and pepper, a picture of what each…</title>
-    <id>tag:hrot.org,2026:changelog/2026-12-26T23:46/0</id>
-    <link href="https://hrot.org/projects.html"/>
-    <updated>2026-12-26T23:46:00+01:00</updated>
-    <category term="new"/>
-    <content type="html">&lt;a href="https://hrot.org/projects.html"&gt;Panev&lt;/a&gt; 2.1: more of the kitchen next to the pan, from a cookbook to salt and pepper, a picture of what each cooking step needs, and a bottom bar that brings you back to where you left each tab.</content>
-  </entry>
-  <entry>
-    <title>Sousto 2.1 has a little more green in it, and adding food now lives in one place: the + in the middle of…</title>
-    <id>tag:hrot.org,2026:changelog/2026-12-26T23:14/0</id>
-    <link href="https://hrot.org/projects.html"/>
-    <updated>2026-12-26T23:14:00+01:00</updated>
-    <category term="new"/>
-    <content type="html">&lt;a href="https://hrot.org/projects.html"&gt;Sousto&lt;/a&gt; 2.1 has a little more green in it, and adding food now lives in one place: the + in the middle of the bottom bar, with scanning, recent foods, quick add and drinks inside. &lt;a href="https://hrot.org/web-development.html#sousto"&gt;New screenshots&lt;/a&gt; too.</content>
-  </entry>
-  <entry>
-    <title>Sousto 2.0 has a new look, black instead of green, and whatever you pick gets a bite taken out of it. A…</title>
-    <id>tag:hrot.org,2026:changelog/2026-12-26T22:56/0</id>
-    <link href="https://hrot.org/projects.html"/>
-    <updated>2026-12-26T22:56:00+01:00</updated>
-    <category term="new"/>
-    <content type="html">&lt;a href="https://hrot.org/projects.html"&gt;Sousto&lt;/a&gt; 2.0 has a new look, black instead of green, and whatever you pick gets a bite taken out of it. A bar at the bottom leads to Today, Ideas, Overview and Settings, every meal has its own +, and your week sits right above the ring. &lt;a href="https://hrot.org/web-development.html#sousto"&gt;New screenshots&lt;/a&gt; too.</content>
   </entry>
 </feed>

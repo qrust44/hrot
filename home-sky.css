@@ -98,3 +98,4 @@ h1 { position: relative; } h1 .dot { color: var(--gold); } .ch { display: inline
 .dsc:not(.show) { display: none; }
 .dsc.show { animation: dsc-in .5s ease; } @keyframes dsc-in { from { opacity: 0; } }
 #sky.moving .gl { animation-play-state: paused !important; }
+#sky.moving { text-rendering: optimizeSpeed; shape-rendering: optimizeSpeed; }

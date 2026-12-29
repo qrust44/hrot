@@ -5,7 +5,7 @@
    and the rest of the sky at the end. Data from home-sky-data.js (tools/sky/make.py). */
 (() => {
   const b = document.body;
-  if (!b || b.dataset.sec === "home" || b.classList.contains("star")) return;
+  if (!b || b.dataset.sec === "home" || b.classList.contains("star") || window.QR_V1) return;
   const T = window.QR_HOME || {}, SPR = window.QR_SPR || {}, MAP = window.QR_MAP || {};
   const RGB = { da: "79,220,123", web: "92,196,230", btc: "247,147,26", res: "237,162,98", lab: "230,122,169", con: "183,158,240", site: "169,187,160" };
   const sec = T[b.dataset.sec] ? b.dataset.sec : "site", S = T[sec] || { t: "This site", h: "site", k: [] };
@@ -109,7 +109,8 @@
       P.push([cx + Math.cos(a) * r, cy + Math.sin(a) * r, a, r]); });
     P.forEach((p, i) => { L += `<line class="m" x1="${cx}" y1="${cy}" x2="${p[0].toFixed(1)}" y2="${p[1].toFixed(1)}"/>`; if (i) L += `<line class="c" x1="${P[i - 1][0].toFixed(1)}" y1="${P[i - 1][1].toFixed(1)}" x2="${p[0].toFixed(1)}" y2="${p[1].toFixed(1)}"/>`; });
     kids.forEach((k, i) => { const [x, y, a, r] = P[i], here = has(k, page);
-      (k.k || []).slice(0, 14).forEach((gk, j, arr) => { const aa = a + (j - (arr.length - 1) / 2) * .16 + (rnd() - .5) * .1, rr = D * (.08 + rnd() * .22), gx = x + Math.cos(aa) * rr, gy = y + Math.sin(aa) * rr, gp = gk.h.split("#")[0], gh = gp === page;
+      const sub = (k.k || []).length ? k.k.slice(0, 14) : Array.from({ length: 2 + (rnd() * 3 | 0) }, () => ({ h: "", k: [] }));
+      sub.forEach((gk, j, arr) => { const aa = a + (j - (arr.length - 1) / 2) * .16 + (rnd() - .5) * .1, rr = D * (.08 + rnd() * .22), gx = x + Math.cos(aa) * rr, gy = y + Math.sin(aa) * rr, gp = gk.h.split("#")[0], gh = gp === page;
         L += `<line class="g" x1="${x.toFixed(1)}" y1="${y.toFixed(1)}" x2="${gx.toFixed(1)}" y2="${gy.toFixed(1)}"/>`;
         g += `<rect class="s${gh ? " here" : seen.includes(gp) ? " seen" : ""}" x="${(gx - 2.5).toFixed(1)}" y="${(gy - 2.5).toFixed(1)}" width="5" height="5"/>`;
         // and one level further: what is inside each of those, as fine grey twigs
@@ -157,10 +158,29 @@
     const o = document.createElement("nav"); o.className = "st-others"; o.setAttribute("aria-label", "The rest of the sky");
     o.innerHTML = `<p>The rest of the sky</p><div>${others.map(k => `<a href="${href(T[k].h)}" style="--k:${RGB[k]}"><i></i>${esc(T[k].t)}</a>`).join("")}</div>`;
     foot.before(o);
+    /* the footer: one short line, and the rest (page stats, shortcuts, signature) folded away under "More" */
+    const fw = foot.querySelector(".wrap") || foot;
+    const line = document.createElement("p"); line.className = "st-fline";
+    line.innerHTML = `Built by <a href="index.html">Hrot</a> and Claude <i>·</i> Version ${esc(window.SITE_REL || "")} <i>·</i> <a href="changelog.html">What's new</a> (<a href="feed.xml">RSS</a>) <i>·</i> <a href="sky.html">Site map</a> <i>·</i> <a href="site.html">This site</a> <i>·</i> <a href="https://github.com/qrust44/hrot" rel="noopener">Code on GitHub</a>`;
+    const more = document.createElement("details"); more.className = "st-fmore"; more.innerHTML = "<summary>More</summary><p class=\"st-fnote\">No rights reserved.</p>";
+    fw.prepend(line, more);
+    const tidy = () => fw.querySelectorAll(":scope > .lap, :scope > .pgp-end, .kbd-hint").forEach(n => { if (n.parentNode !== more) more.append(n); });
+    tidy(); new MutationObserver(tidy).observe(fw, { childList: true, subtree: true });
   }
 
+  /* moving between pages of the same section: the browser slides the text instead of reloading the look
+     (View Transitions; the header and the map on the left stay where they are). Further along the section
+     slides up, back slides down. */
+  const order = []; (function walk(n) { const p = n.h.split("#")[0]; if (!order.includes(p)) order.push(p); (n.k || []).forEach(walk); })(S);
+  document.addEventListener("click", e => { const a = e.target.closest && e.target.closest("a[href]"); if (!a || a.target || e.defaultPrevented) return;
+    let u; try { u = new URL(a.href); } catch (x) { return; } if (u.origin !== location.origin || u.pathname === location.pathname) return;
+    const to = (u.pathname.split("/").pop() || "").replace(/\.html$/, ""), i = order.indexOf(to), j = order.indexOf(page);
+    try { sessionStorage.setItem("qr:vt", i < 0 || j < 0 || i === j ? "st-fade" : i > j ? "st-fwd" : "st-back"); } catch (x) {} });
+  addEventListener("pageswap", e => { if (!e.viewTransition) return; try { const d = sessionStorage.getItem("qr:vt"); if (d) e.viewTransition.types.add(d); } catch (x) {} });
+
   /* coming in from the sky: the map's stars light up one after another */
-  if (!matchMedia("(prefers-reduced-motion: reduce)").matches && Element.prototype.animate) {
+  let slid = false; try { slid = !!sessionStorage.getItem("qr:vt"); } catch (x) {} setTimeout(() => { try { sessionStorage.removeItem("qr:vt"); } catch (x) {} }, 1500);   // came by sliding from a page of the section: the map is already there
+  if (!slid && !matchMedia("(prefers-reduced-motion: reduce)").matches && Element.prototype.animate) {
     document.querySelectorAll(".st-mini .st-li").forEach((li, i) => li.animate([{ opacity: 0, transform: "translateX(-8px)" }, { opacity: 1, transform: "none" }], { duration: 600, delay: 120 + i * 110, easing: "cubic-bezier(.22,.61,.36,1)", fill: "backwards" }));
   }
 })();

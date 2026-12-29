@@ -82,9 +82,33 @@ if (!window.QR_CATS) document.documentElement.classList.add("no-cats");
 try { localStorage.removeItem("qr:theme"); localStorage.removeItem("qr:lang"); } catch (e) {}
 /* Version line in every footer: which version of hrot.org this is and where the code is. Just the version, no state (Hrot's wish).
    SITE_VER is the date of the latest change; bump it with every change (Hrot's rule, with the changelog and sw.js). */
+/* The look before 2.0 (shown only to people Hrot shows it to, through a hidden way on the home page):
+   while it's on, pages drop the night-sky dress, "home" leads to the old home page, and a small note leads back. */
+var QR_V1 = false; try { QR_V1 = sessionStorage.getItem("qr:v1") === "1"; } catch (e) {}
+if (QR_V1) (function () {
+  var V1 = "v1-8c3e.html", kill = function () { document.querySelectorAll('link[href="star.css"]').forEach(function (l) { l.remove(); }); };
+  var mo = new MutationObserver(kill); mo.observe(document.documentElement, { childList: true, subtree: true });
+  document.addEventListener("click", function (e) { var a = e.target.closest && e.target.closest("a[href]"); if (!a || a.hasAttribute("data-v2")) return;
+    var u; try { u = new URL(a.href, location.href); } catch (x) { return; }
+    if (u.origin === location.origin && /(^|\/)(index\.html)?$/.test(u.pathname)) { e.preventDefault(); location.href = V1; } }, true);
+  document.addEventListener("DOMContentLoaded", function () { kill(); mo.disconnect();
+    var n = document.createElement("div"); n.setAttribute("style", "position:fixed;left:10px;bottom:10px;z-index:9999;font:12px/1.4 monospace;background:#111;color:#ddd;border:1px solid #444;padding:6px 10px");
+    n.innerHTML = 'hrot.org before 2.0 · <a data-v2 href="index.html" style="color:#ffc82e">back to 2.0</a>';
+    n.querySelector("a").addEventListener("click", function () { try { sessionStorage.removeItem("qr:v1"); } catch (x) {} });
+    document.body.appendChild(n); });
+})();
+/* Pages in the night-sky look: the first frame waits until the page is read to the end (where star.js dresses it),
+   so the plain look never flashes; and a slide coming in from another page of the section gets its direction. */
+(function () {
+  if (/(^|\/)(index\.html)?$/.test(location.pathname)) return;
+  try { if (sessionStorage.getItem("qr:v1") === "1") return; } catch (e) {}
+  try { document.write('<link rel="expect" href="#st-end" blocking="render">'); } catch (e) {}
+  addEventListener("pagereveal", function (e) { if (!e.viewTransition) return;
+    try { var d = sessionStorage.getItem("qr:vt"); sessionStorage.removeItem("qr:vt"); if (d) e.viewTransition.types.add(d); } catch (x) {} });
+})();
 var SITE_VER = "2026.12.29";
 /* SITE_REL is the release: 2.0.0 is the night-sky site (Hrot's call). Bump it by hand for a new look or a big change. */
-var SITE_REL = "2.0.0";
+var SITE_REL = QR_V1 ? "1 (before 2.0)" : "2.0.0";
 document.addEventListener("DOMContentLoaded", function () {
   document.querySelectorAll(".site-footer .colophon").forEach(function (c) {
     if (c.querySelector(".ver")) return;
