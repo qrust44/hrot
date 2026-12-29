@@ -31,7 +31,7 @@
   /* the path at the top */
   const logo = document.querySelector(".site-header .brand");
   const hdr = document.createElement("header"); hdr.className = "st-path";
-  hdr.innerHTML = `<a class="st-home" href="index.html" aria-label="Hrot, the whole sky"><img src="favicon.svg" width="26" height="26" alt=""><span>Hrot</span></a>
+  hdr.innerHTML = `<a class="st-home" href="index.html" aria-label="Hrot, the whole sky"><img src="assets/ui/hrot-logo.svg" width="26" height="26" alt=""><span>Hrot</span></a>
     <nav class="st-crumbs" aria-label="Where you are"><i></i><a href="${href(S.h)}">${esc(S.t)}</a>${myCh ? `<i></i><a class="st-ch" href="${href(myCh.h)}">${esc(myCh.t)}</a>` : ""}<i class="st-ni"></i><span class="st-now"></span></nav>
     <span class="st-sp"></span>
     <button class="st-btn st-mapb" type="button" aria-haspopup="dialog"><svg viewBox="0 0 8 8" aria-hidden="true"><path d="${STAR}"/></svg>Map</button>
@@ -167,6 +167,30 @@
     const tidy = () => fw.querySelectorAll(":scope > .lap, :scope > .pgp-end, .kbd-hint").forEach(n => { if (n.parentNode !== more) more.append(n); });
     tidy(); new MutationObserver(tidy).observe(fw, { childList: true, subtree: true });
   }
+
+  /* a link to something that is already on this page (a chapter that also has its own page, like Guides or
+     Makers, or an anchor here): glide down to it instead of loading the page again */
+  const PART = { stack: "digital-autonomy#stack", guides: "digital-autonomy#guides", makers: "lab#makers", toys: "lab#toys", sites: "lab#sites",
+    downloads: "lab#downloads", custody: "bitcoin-monero#custody", tax: "bitcoin-monero#tax", verify: "contact#verify" };
+  document.addEventListener("click", e => { const a = e.target.closest && e.target.closest("a[href]");
+    if (!a || a.target || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    let u; try { u = new URL(a.href); } catch (x) { return; } if (u.origin !== location.origin) return;
+    const to = (u.pathname.split("/").pop() || "index.html").replace(/\.html$/, ""), here = (location.pathname.split("/").pop() || "index.html").replace(/\.html$/, "");
+    let id = "";
+    if (to === here && u.hash) id = decodeURIComponent(u.hash.slice(1));
+    else if (!u.hash && PART[to] && PART[to].split("#")[0] === here) id = PART[to].split("#")[1];
+    else if (u.hash && (to === here || Object.keys(PART).some(k => k === here && PART[k].split("#")[0] === to))) id = decodeURIComponent(u.hash.slice(1));
+    const el = id && document.getElementById(id); if (!el) return;
+    e.preventDefault();
+    if (el.tagName === "DETAILS") el.open = true;
+    el.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+    if (location.hash !== "#" + id) history.pushState({ st: 1 }, "", "#" + id);
+    if (!map.hidden && map.contains(a)) { document.documentElement.classList.remove("st-lock"); map.classList.remove("show"); setTimeout(() => { map.hidden = true; }, 300); }
+  });
+
+  addEventListener("popstate", () => { const id = decodeURIComponent(location.hash.slice(1)), el = id && document.getElementById(id);
+    const sm = matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+    if (el) el.scrollIntoView({ behavior: sm, block: "start" }); else if (!id) scrollTo({ top: 0, behavior: sm }); });
 
   /* moving between pages of the same section: the browser slides the text instead of reloading the look
      (View Transitions; the header and the map on the left stay where they are). Further along the section

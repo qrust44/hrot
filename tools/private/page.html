@@ -2,124 +2,382 @@
 <html lang="cs">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Soukromé</title>
   <meta name="robots" content="noindex, nofollow, noarchive">
   <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#070810">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <!-- A private page. What is below is encrypted (AES-256-GCM, key from the password via PBKDF2-SHA256):
-       without the password nobody can read it, not even in the source. Not linked from anywhere. -->
+       without the password nobody can read it, not even in the source. Not linked from anywhere.
+       What the two of us tick and write is encrypted in the browser with the same key and kept on
+       hrot-sync (tools/private/sync/worker.js), which only ever sees ciphertext. -->
   <style>
-    :root { color-scheme: dark; --bg: #070810; --fg: #e6e4dc; --dim: #9a9cab; --line: rgba(255,255,255,.1); --acc: #ec685a; --card: #0e1018; }
+    @font-face { font-family: "Redaction 10"; font-weight: 400; font-display: swap; src: url("fonts/redaction-10-latin-400-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Redaction 10"; font-weight: 700; font-display: swap; src: url("fonts/redaction-10-latin-700-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Departure Mono"; font-display: swap; src: url("fonts/departure-mono-400.woff2") format("woff2"); }
+    :root { color-scheme: dark; --bg: #070810; --fg: #e6e4dc; --dim: #a3a5b4; --line: rgba(255,255,255,.1); --acc: #ec685a; --c: 236,104,90;
+      --card: rgba(13,15,24,.88); --dm: "Departure Mono", ui-monospace, monospace; --serif: "Redaction 10", Georgia, serif; --gold: #ffc82e; }
     * { box-sizing: border-box; }
     [hidden] { display: none !important; }
-    html { background: var(--bg); }
-    body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-text-size-adjust: 100%; }
-    main { max-width: 860px; margin: 0 auto; padding: 24px 16px 80px; }
-    a { color: #ffb0a6; } a:hover { color: #fff; }
-    h1 { font-size: clamp(24px, 6vw, 34px); line-height: 1.2; margin: 8px 0 12px; }
-    h2 { font-size: 19px; margin: 0; display: inline; }
+    html { background: var(--bg); scroll-padding-top: 118px; }
+    body { margin: 0; color: var(--fg); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-text-size-adjust: 100%; min-height: 100vh; }
+    /* night sky with a low red sun, the way the rest of hrot.org looks, only quieter */
+    body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+      background: radial-gradient(circle at 92% 0%, rgba(var(--c),.26), rgba(var(--c),.07) 18vmax, transparent 34vmax), __STARS__, var(--bg); }
+    a { color: #ffb0a6; text-underline-offset: 2px; } a:hover { color: #fff; }
+    .k { font: 12px var(--dm); letter-spacing: .14em; text-transform: uppercase; color: rgb(var(--c)); }
+
+    header.top { position: sticky; top: 0; z-index: 5; height: 52px; display: flex; align-items: center; gap: 10px; padding: 0 max(14px, env(safe-area-inset-left));
+      background: rgba(7,8,16,.84); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); font: 13px var(--dm); }
+    header.top .home { display: flex; align-items: center; gap: 8px; color: var(--fg); text-decoration: none; }
+    header.top .home img { width: 22px; height: 22px; image-rendering: pixelated; }
+    header.top .path { color: var(--dim); }
+    header.top .sp { flex: 1; }
+    .sync { display: flex; align-items: center; gap: 7px; color: var(--dim); white-space: nowrap; }
+    .sync i { width: 8px; height: 8px; background: #7ad39b; flex: none; }
+    .sync.wait i { background: var(--gold); } .sync.off i { background: var(--acc); }
+    button { font: 13px var(--dm); padding: 7px 11px; background: rgba(255,255,255,.03); color: var(--fg); border: 1px solid rgba(255,255,255,.2); cursor: pointer; border-radius: 0; }
+    button:hover { border-color: rgba(var(--c),.8); }
+    button.go { background: var(--acc); border-color: var(--acc); color: #1a0806; }
+
+    main { max-width: 880px; margin: 0 auto; padding: 26px 16px 90px; }
+    h1 { font: 700 clamp(30px, 7vw, 46px)/1.08 var(--serif); margin: 10px 0 14px; letter-spacing: -.01em; }
+    h2 { font: 400 22px/1.25 var(--serif); margin: 0; display: inline; }
     h3 { font-size: 16.5px; margin: 26px 0 8px; color: #fff; }
     p { margin: 10px 0; }
-    .lock { min-height: 80vh; display: grid; place-items: center; }
-    .lock form { width: min(360px, 100%); display: grid; gap: 12px; }
+
+    .lock { min-height: 78vh; display: grid; place-items: center; }
+    .lock form { width: min(380px, 100%); display: grid; gap: 12px; padding: 26px 22px; background: var(--card); border: 1px solid var(--line); }
+    .lock .star { width: 44px; height: 44px; image-rendering: pixelated; filter: drop-shadow(0 0 14px rgba(255,200,46,.45)); }
+    .lock h1 { font-size: 30px; margin: 4px 0 0; }
     .lock label { color: var(--dim); font-size: 14px; }
-    .lock input[type=password] { font: inherit; padding: 12px; background: var(--card); color: var(--fg); border: 1px solid var(--line); border-radius: 6px; width: 100%; }
+    .lock input[type=password] { font: 16px var(--dm); padding: 12px; background: rgba(0,0,0,.4); color: var(--fg); border: 1px solid rgba(255,255,255,.2); width: 100%; }
     .lock .rem { display: flex; gap: 8px; align-items: center; }
-    button { font: inherit; font-size: 14px; padding: 9px 14px; background: var(--card); color: var(--fg); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
-    button.go { background: var(--acc); border-color: var(--acc); color: #1a0806; font-weight: 600; }
     .err { color: #ff9b8f; min-height: 1.4em; font-size: 14px; margin: 0; }
-    .toc { position: sticky; top: 0; z-index: 2; display: flex; gap: 6px; overflow-x: auto; padding: 10px 0; margin: 18px 0 6px; background: var(--bg); border-bottom: 1px solid var(--line); scrollbar-width: none; }
+
+    .prog { margin: 18px 0 6px; }
+    .prog .row { display: flex; justify-content: space-between; font: 13px var(--dm); color: var(--dim); }
+    .prog .row b { color: var(--fg); font-weight: 400; }
+    .bar { height: 10px; margin-top: 7px; background: rgba(255,255,255,.07); position: relative; overflow: hidden; }
+    .bar span { position: absolute; inset: 0 auto 0 0; width: 0; background: repeating-linear-gradient(90deg, var(--acc) 0 8px, rgba(var(--c),.75) 8px 10px); transition: width .5s; }
+
+    .toc { position: sticky; top: 52px; z-index: 4; display: flex; gap: 6px; overflow-x: auto; padding: 10px 0; margin: 18px 0 6px;
+      background: linear-gradient(var(--bg) 82%, rgba(7,8,16,0)); scrollbar-width: none; }
     .toc::-webkit-scrollbar { display: none; }
-    .toc a { flex: none; font-size: 13.5px; text-decoration: none; color: var(--fg); padding: 6px 11px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); white-space: nowrap; }
-    .toc a.on { border-color: var(--acc); color: #fff; }
+    .toc a { flex: none; font: 13px var(--dm); text-decoration: none; color: var(--fg); padding: 6px 10px; border: 1px solid rgba(255,255,255,.16); background: rgba(13,15,24,.95); white-space: nowrap; }
+    .toc a.on { border-color: var(--acc); color: #fff; box-shadow: inset 0 -2px 0 var(--acc); }
+    .toc a.board { color: var(--gold); }
     .tools { display: flex; gap: 8px; justify-content: flex-end; margin: 6px 0 10px; }
-    .tools button { font-size: 13px; padding: 6px 10px; }
-    details.ch { border: 1px solid var(--line); border-radius: 8px; background: var(--card); margin: 10px 0; scroll-margin-top: 64px; }
-    details.ch > summary { cursor: pointer; padding: 14px 16px; list-style: none; display: flex; justify-content: space-between; gap: 12px; align-items: center; }
+
+    details.ch { border: 1px solid var(--line); background: var(--card); margin: 12px 0; scroll-margin-top: 112px; }
+    details.ch[open] { border-color: rgba(255,255,255,.16); }
+    details.ch > summary { cursor: pointer; padding: 15px 16px; list-style: none; display: flex; gap: 12px; align-items: center; }
     details.ch > summary::-webkit-details-marker { display: none; }
-    details.ch > summary::after { content: "+"; font-size: 22px; line-height: 1; color: var(--acc); flex: none; }
+    details.ch > summary .n { font: 12px var(--dm); color: var(--dim); margin-left: auto; white-space: nowrap; }
+    details.ch > summary .n.all { color: #7ad39b; }
+    details.ch > summary::after { content: "+"; font: 20px var(--dm); line-height: 1; color: var(--acc); flex: none; width: 14px; text-align: center; }
     details.ch[open] > summary::after { content: "−"; }
-    details.ch .in { padding: 0 16px 16px; border-top: 1px solid var(--line); }
+    details.ch > summary:hover h2 { color: #fff; }
+    details.ch .in { padding: 0 16px 18px; border-top: 1px solid var(--line); }
+    details.board { border-color: rgba(255,200,46,.35); }
+    details.board h2 { color: var(--gold); }
+
     .tw { overflow-x: auto; margin: 12px 0; -webkit-overflow-scrolling: touch; }
     table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
     th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--line); }
-    thead th { color: var(--dim); font-weight: 600; font-size: 13px; white-space: nowrap; }
+    thead th { color: var(--dim); font: 12px var(--dm); letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
     table.kv th { width: 32%; color: var(--dim); font-weight: 600; }
     td { min-width: 110px; }
     table.kv td { min-width: 0; }
     ul, ol { padding-left: 22px; } li { margin: 5px 0; }
     ul.tasks { list-style: none; padding: 0; }
-    ul.tasks label { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; padding: 6px 0; }
-    ul.tasks input { width: 20px; height: 20px; flex: none; margin: 2px 0 0; accent-color: var(--acc); }
+    ul.tasks li { display: flex; gap: 10px; align-items: flex-start; margin: 0; }
+    ul.tasks label { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; padding: 7px 0; flex: 1; min-width: 0; }
+    ul.tasks input { appearance: none; -webkit-appearance: none; width: 20px; height: 20px; flex: none; margin: 2px 0 0; border: 2px solid rgba(255,255,255,.4); background: transparent; cursor: pointer; display: grid; place-items: center; }
+    ul.tasks input:checked { background: var(--acc); border-color: var(--acc); }
+    ul.tasks input:checked::after { content: ""; width: 8px; height: 4px; border: solid #1a0806; border-width: 0 0 3px 3px; transform: translateY(-1px) rotate(-45deg); }
+    ul.tasks input:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
     ul.tasks input:checked + span { color: var(--dim); text-decoration: line-through; text-decoration-color: rgba(255,255,255,.3); }
-    .bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; color: var(--dim); font-size: 13px; }
-    @media (max-width: 600px) { body { font-size: 15.5px; } table { font-size: 14px; } table.kv th { width: 38%; }
+    ul.tasks .by { font: 11.5px var(--dm); color: var(--dim); white-space: nowrap; margin-left: 6px; text-decoration: none; display: inline-block; }
+    ul.tasks .del { padding: 2px 8px; margin-top: 5px; font-size: 13px; color: var(--dim); border-color: transparent; }
+    ul.tasks .del:hover { color: var(--acc); border-color: rgba(var(--c),.5); }
+
+    .ours { margin-top: 22px; padding: 14px 14px 12px; border: 1px dashed rgba(255,200,46,.3); background: rgba(255,200,46,.025); }
+    .ours .k { color: var(--gold); display: block; margin-bottom: 4px; }
+    .ours ul.tasks:empty { display: none; }
+    .add { display: flex; gap: 8px; margin: 6px 0 12px; }
+    .add input, .ours textarea, .who input { font: 15px/1.5 system-ui, sans-serif; color: var(--fg); background: rgba(0,0,0,.35); border: 1px solid rgba(255,255,255,.18); padding: 8px 10px; min-width: 0; }
+    .add input { flex: 1; }
+    .add input:focus, .ours textarea:focus, .who input:focus { outline: none; border-color: rgba(255,200,46,.6); }
+    .ours textarea { width: 100%; resize: vertical; min-height: 70px; display: block; margin-top: 6px; }
+    .who { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 14px; padding: 10px 12px; border: 1px solid rgba(255,200,46,.35); font-size: 14.5px; }
+    .who input { width: 150px; }
+    .foot { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; color: var(--dim); font-size: 13.5px; }
+    .foot .sp { flex: 1; min-width: 10px; }
+    .flash { animation: fl 1.4s ease-out; }
+    @keyframes fl { from { box-shadow: 0 0 0 2px rgba(255,200,46,.7); } to { box-shadow: 0 0 0 2px rgba(255,200,46,0); } }
+
+    @media (max-width: 600px) {
+      body { font-size: 15.5px; } table { font-size: 14px; } table.kv th { width: 38%; }
+      header.top .path { display: none; }
+      .sync span { display: none; }
       /* on a phone, every row of a wide table becomes a small card with its labels */
       table:not(.kv) thead { display: none; }
       table:not(.kv), table:not(.kv) tbody, table:not(.kv) tr { display: block; width: 100%; }
-      table:not(.kv) tr { border: 1px solid var(--line); border-radius: 6px; margin: 0 0 10px; padding: 4px 0; }
+      table:not(.kv) tr { border: 1px solid var(--line); margin: 0 0 10px; padding: 4px 0; }
       table:not(.kv) td { display: grid; grid-template-columns: 38% 1fr; gap: 10px; min-width: 0; border: 0; padding: 5px 10px; }
-      table:not(.kv) td::before { content: attr(data-l); color: var(--dim); font-size: 12.5px; }
+      table:not(.kv) td::before { content: attr(data-l); color: var(--dim); font: 11.5px var(--dm); letter-spacing: .04em; text-transform: uppercase; padding-top: 2px; }
       table:not(.kv) td:first-child { font-weight: 600; }
       table:not(.kv) td:empty { display: none; } }
+    @media (prefers-reduced-motion: reduce) { .bar span { transition: none; } .flash { animation: none; } }
   </style>
 </head>
 <body>
+<header class="top">
+  <a class="home" href="index.html"><img src="assets/ui/hrot-logo.svg" alt="" width="22" height="22">hrot.org</a><span class="path">/ soukromé</span>
+  <span class="sp"></span>
+  <span class="sync" id="sync" hidden role="status"><i></i><span id="synct"></span></span>
+  <button type="button" id="out" hidden>Zamknout</button>
+</header>
 <main id="main">
   <div class="lock" id="lock">
     <form id="f" autocomplete="off">
-      <h1 style="font-size:20px;margin:0">Soukromá stránka</h1>
-      <label for="pw">Tahle stránka je zamčená. Heslo:</label>
+      <img class="star" src="favicon.svg" alt="" width="44" height="44">
+      <p class="k" style="margin:0">Soukromé</p>
+      <h1>Zamčeno</h1>
+      <label for="pw">Heslo:</label>
       <input type="password" id="pw" autocomplete="current-password" required>
-      <label class="rem"><input type="checkbox" id="rem"> Zapamatovat na tomhle zařízení</label>
+      <label class="rem"><input type="checkbox" id="rem" checked> Zapamatovat na tomhle zařízení</label>
       <button class="go" type="submit">Otevřít</button>
       <p class="err" id="err" role="alert"></p>
     </form>
   </div>
-  <div id="plan" hidden>
-    <div class="bar"><span>Odškrtnuté úkoly se ukládají jen v tomhle prohlížeči.</span><button type="button" id="out">Zamknout</button></div>
-    <div id="doc"></div>
+  <div id="plan" hidden><div id="doc"></div>
+    <div class="foot"><span>Odškrtnuté úkoly, vlastní úkoly a poznámky se ukládají zašifrované a vidíme je oba.</span><span class="sp"></span>
+      <button type="button" id="exp">Stáhnout zálohu</button><button type="button" id="imp">Nahrát zálohu</button><input type="file" id="impf" accept=".json,application/json" hidden></div>
   </div>
 </main>
 <script type="application/json" id="box">__BOX__</script>
 <script>
 (function () {
-  var box = JSON.parse(document.getElementById("box").textContent), K = "jp28:key", T = "jp28:tasks";
+  "use strict";
+  var box = JSON.parse(document.getElementById("box").textContent);
+  var K = "jp28:key", ST = "jp28:s", VER = "jp28:ver", ME = "jp28:me", OLD = "jp28:tasks";
+  var API = "https://hrot-sync.hrot.workers.dev/r/";
   var b64 = function (s) { return Uint8Array.from(atob(s), function (c) { return c.charCodeAt(0); }); };
-  var toB64 = function (u) { return btoa(String.fromCharCode.apply(null, new Uint8Array(u))); };
+  var toB64 = function (u) { u = new Uint8Array(u); var s = ""; for (var i = 0; i < u.length; i += 8192) s += String.fromCharCode.apply(null, u.subarray(i, i + 8192)); return btoa(s); };
+  var hex = function (b) { return Array.prototype.map.call(new Uint8Array(b), function (x) { return ("0" + x.toString(16)).slice(-2); }).join(""); };
   var $ = function (id) { return document.getElementById(id); };
+  var ls = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+             set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
+             del: function (k) { try { localStorage.removeItem(k); } catch (e) {} } };
+  var te = new TextEncoder(), td = new TextDecoder();
+
   function derive(pw) {
-    return crypto.subtle.importKey("raw", new TextEncoder().encode(pw.normalize("NFC")), "PBKDF2", false, ["deriveBits"])
+    return crypto.subtle.importKey("raw", te.encode(pw.normalize("NFC")), "PBKDF2", false, ["deriveBits"])
       .then(function (k) { return crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt: b64(box.salt), iterations: box.iter }, k, 256); });
   }
   function open(raw) {
     return crypto.subtle.importKey("raw", raw, "AES-GCM", false, ["decrypt"])
       .then(function (k) { return crypto.subtle.decrypt({ name: "AES-GCM", iv: b64(box.iv) }, k, b64(box.ct)); })
-      .then(function (pt) { show(new TextDecoder().decode(pt)); return raw; });
+      .then(function (pt) { return start(td.decode(pt), raw).then(function () { return raw; }); });
   }
-  function show(html) {
-    var doc = $("doc"); doc.innerHTML = html; $("lock").hidden = true; $("plan").hidden = false; document.title = "Japonsko 2028";
-    var done = {}; try { done = JSON.parse(localStorage.getItem(T) || "{}"); } catch (e) {}
-    doc.querySelectorAll("input[data-t]").forEach(function (c) { c.checked = !!done[c.dataset.t];
-      c.addEventListener("change", function () { done[c.dataset.t] = c.checked; try { localStorage.setItem(T, JSON.stringify(done)); } catch (e) {} }); });
-    var chs = [].slice.call(doc.querySelectorAll("details.ch")), toc = [].slice.call(doc.querySelectorAll(".toc a"));
+
+  /* ---------- shared state: a map key -> { v, t, by }, merged key by key, newest wins ----------
+     t:<n>   a task from the plan        i:<id>  our own task { ch, text, done, at }, null = deleted
+     n:<ch>  notes for a chapter                                                                   */
+  var S = {}, ver = 0, room, auth, dkey, me = ls.get(ME) || "";
+  try { S = JSON.parse(ls.get(ST) || "{}") || {}; } catch (e) { S = {}; }
+  ver = parseInt(ls.get(VER) || "0", 10) || 0;
+  var val = function (k) { return S[k] ? S[k].v : undefined; };
+  function put(k, v) { S[k] = { v: v, t: Math.max(Date.now(), S[k] ? S[k].t + 1 : 0), by: me || undefined }; keep(); render(); later(); }
+  function keep() { ls.set(ST, JSON.stringify(S)); }
+  function newer(a, b) { return !a || b.t > a.t || (b.t === a.t && JSON.stringify(b) > JSON.stringify(a)); }
+  function merge(R) { var ch = false; Object.keys(R || {}).forEach(function (k) { if (newer(S[k], R[k])) { S[k] = R[k]; ch = true; } }); if (ch) keep(); return ch; }
+
+  function hm(raw, label) {
+    return crypto.subtle.importKey("raw", raw, { name: "HMAC", hash: "SHA-256" }, false, ["sign"])
+      .then(function (k) { return crypto.subtle.sign("HMAC", k, te.encode(label)); });
+  }
+  function keys(raw) {
+    return Promise.all([hm(raw, "jp-room"), hm(raw, "jp-auth"), hm(raw, "jp-data")]).then(function (r) {
+      room = hex(r[0]); auth = hex(r[1]);
+      return crypto.subtle.importKey("raw", r[2], "AES-GCM", false, ["encrypt", "decrypt"]).then(function (k) { dkey = k; });
+    });
+  }
+  function enc(obj) {
+    var iv = crypto.getRandomValues(new Uint8Array(12));
+    return crypto.subtle.encrypt({ name: "AES-GCM", iv: iv }, dkey, te.encode(JSON.stringify(obj)))
+      .then(function (ct) { return JSON.stringify({ iv: toB64(iv), ct: toB64(ct) }); });
+  }
+  function dec(s) { var o = JSON.parse(s);
+    return crypto.subtle.decrypt({ name: "AES-GCM", iv: b64(o.iv) }, dkey, b64(o.ct)).then(function (pt) { return JSON.parse(td.decode(pt)); }); }
+
+  /* ---------- sync ---------- */
+  var busy = false, again = false, timer = 0, lastOk = 0;
+  function status(kind, text) { var s = $("sync"); s.hidden = false; s.className = "sync " + kind; $("synct").textContent = text; s.title = text; }
+  function hhmm(t) { var d = new Date(t); return d.getHours() + ":" + ("0" + d.getMinutes()).slice(-2); }
+  function later() { status("wait", "Ukládám…"); clearTimeout(timer); timer = setTimeout(sync, 900); }
+  function req(method, body) {
+    var h = { "X-Auth": auth }; if (method === "PUT") { h["If-Match"] = String(ver); h["Content-Type"] = "text/plain"; }
+    return fetch(API + room, { method: method, headers: h, body: body, cache: "no-store", referrerPolicy: "no-referrer" });
+  }
+  function sync() {
+    if (!room) return;
+    if (busy) { again = true; return; }
+    busy = true; clearTimeout(timer);
+    req("GET").then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (j) { return (j.data ? dec(j.data) : Promise.resolve({})).then(function (R) {
+        if (merge(R)) render();
+        ver = j.ver; ls.set(VER, String(ver));
+        var mine = Object.keys(S).some(function (k) { return !R[k] || S[k].t > R[k].t; });
+        if (!mine) return true;
+        return enc(S).then(function (d) { return req("PUT", d); }).then(function (r) {
+          if (r.status === 409) { again = true; return false; }
+          if (!r.ok) throw new Error(r.status);
+          return r.json().then(function (j2) { ver = j2.ver; ls.set(VER, String(ver)); return true; });
+        });
+      }); })
+      .then(function (ok) { if (ok) { lastOk = Date.now(); status("ok", "Společné · " + hhmm(lastOk)); } })
+      .catch(function () { status("off", navigator.onLine === false ? "Offline, uloží se později" : "Nepřipojeno, zkusím znovu"); })
+      .then(function () { busy = false; if (again) { again = false; setTimeout(sync, 150); } });
+  }
+
+  /* ---------- page ---------- */
+  var doc, chs, toc;
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+
+  function ours(ch, label) {
+    var box = el("section", "ours"); box.dataset.ch = ch;
+    box.appendChild(el("span", "k", label || "Naše úkoly a poznámky"));
+    var ul = el("ul", "tasks own"); box.appendChild(ul);
+    var f = el("form", "add"), inp = el("input"); inp.placeholder = "Přidat úkol…"; inp.setAttribute("aria-label", "Přidat úkol"); inp.maxLength = 300;
+    var b = el("button", null, "Přidat"); b.type = "submit"; f.appendChild(inp); f.appendChild(b); box.appendChild(f);
+    f.addEventListener("submit", function (e) { e.preventDefault(); var t = inp.value.trim(); if (!t) return;
+      put("i:" + uid(), { ch: ch, text: t, done: false, at: Date.now(), who: me || undefined }); inp.value = ""; inp.focus(); });
+    var ta = el("textarea"); ta.id = "n-" + ch; ta.rows = 3; ta.placeholder = "Poznámky, nápady, odkazy…";
+    var lb = el("label", "k", "Poznámky"); lb.htmlFor = ta.id; lb.style.marginTop = "10px";
+    box.appendChild(lb); box.appendChild(ta);
+    var nt = 0; ta.addEventListener("input", function () { clearTimeout(nt); nt = setTimeout(function () { put("n:" + ch, ta.value); }, 500); });
+    ta.addEventListener("blur", function () { if ((val("n:" + ch) || "") !== ta.value) put("n:" + ch, ta.value); });
+    return box;
+  }
+
+  function render() {
+    if (!doc) return;
+    // tasks from the plan
+    doc.querySelectorAll("input[data-t]").forEach(function (c) {
+      var e = S["t:" + c.dataset.t]; c.checked = !!(e && e.v);
+      var by = c.parentNode.querySelector(".by"); if (by) by.remove();
+      if (e && e.v && e.by) c.nextSibling.appendChild(el("span", "by", "✓ " + e.by));
+    });
+    // our own tasks
+    var items = Object.keys(S).filter(function (k) { return k.indexOf("i:") === 0 && S[k].v; })
+      .map(function (k) { return { k: k, v: S[k].v, by: S[k].by }; }).sort(function (a, b) { return a.v.at - b.v.at; });
+    doc.querySelectorAll(".ours").forEach(function (box) {
+      var ch = box.dataset.ch, ul = box.querySelector("ul.own"), ta = box.querySelector("textarea");
+      ul.textContent = "";
+      items.filter(function (it) { return it.v.ch === ch; }).forEach(function (it) {
+        var li = el("li"), lab = el("label"), c = el("input"), sp = el("span", null, it.v.text);
+        c.type = "checkbox"; c.checked = !!it.v.done;
+        c.addEventListener("change", function () { var v = Object.assign({}, it.v, { done: c.checked }); put(it.k, v); });
+        if (it.v.who) sp.appendChild(el("span", "by", it.v.who));
+        lab.appendChild(c); lab.appendChild(sp); li.appendChild(lab);
+        var d = el("button", "del", "×"); d.type = "button"; d.setAttribute("aria-label", "Smazat: " + it.v.text);
+        d.addEventListener("click", function () { if (confirm("Smazat „" + it.v.text + "“?")) put(it.k, null); });
+        li.appendChild(d); ul.appendChild(li);
+      });
+      var n = val("n:" + ch) || "";
+      if (document.activeElement !== ta && ta.value !== n) { ta.value = n; if (n) { ta.classList.remove("flash"); void ta.offsetWidth; ta.classList.add("flash"); } }
+      ta.style.height = ""; ta.style.height = Math.min(Math.max(ta.scrollHeight + 2, 70), 480) + "px";
+    });
+    // progress
+    var tot = 0, done = 0;
+    chs.forEach(function (d) {
+      var cs = d.querySelectorAll("ul.tasks input[type=checkbox]"), n = 0;
+      cs.forEach(function (c) { if (c.checked) n++; });
+      tot += cs.length; done += n;
+      var s = d.querySelector("summary .n"); if (s) { s.textContent = cs.length ? n + "/" + cs.length : ""; s.classList.toggle("all", cs.length > 0 && n === cs.length); }
+    });
+    $("pd").textContent = done; $("pt").textContent = tot; $("pb").style.width = (tot ? done / tot * 100 : 0) + "%";
+  }
+
+  function start(html, raw) {
+    doc = $("doc"); doc.innerHTML = html;
+    $("lock").hidden = true; $("plan").hidden = false; $("out").hidden = false; document.title = "Japonsko 2028";
+    // progress bar under the intro
+    var prog = el("div", "prog"); prog.innerHTML = '<div class="row"><span>Hotovo <b id="pd">0</b> z <b id="pt">0</b> úkolů</span><span id="pp"></span></div><div class="bar"><span id="pb"></span></div>';
+    var nav = doc.querySelector(".toc"); doc.insertBefore(prog, nav);
+    // our board, first in the list of chapters
+    var board = el("details", "ch board"); board.id = "nastenka";
+    board.innerHTML = '<summary><h2>Naše nástěnka</h2><span class="n"></span></summary><div class="in"></div>';
+    var bin = board.querySelector(".in");
+    if (!me) {
+      var who = el("form", "who"); who.innerHTML = '<label for="me">Kdo jsi? Ať je vidět, kdo co odškrtl.</label><input id="me" maxlength="24" autocomplete="nickname"><button type="submit">Uložit</button>';
+      who.addEventListener("submit", function (e) { e.preventDefault(); var v = who.querySelector("input").value.trim(); if (!v) return; me = v; ls.set(ME, v); who.remove(); });
+      bin.appendChild(who);
+    }
+    bin.appendChild(el("p", null, "Společné místo na všechno, co se nevejde do kapitol. Co tu přidáme nebo odškrtneme, uvidíme oba."));
+    bin.appendChild(ours("board", "Společné úkoly a poznámky"));
+    var tools = doc.querySelector(".tools"); doc.insertBefore(board, tools.nextSibling);
+    var a0 = el("a", "board", "★ Nástěnka"); a0.href = "#nastenka"; nav.insertBefore(a0, nav.firstChild);
+    // our block at the end of every chapter, a counter in every heading
+    chs = [].slice.call(doc.querySelectorAll("details.ch"));
+    chs.forEach(function (d) {
+      if (d !== board) d.querySelector(".in").appendChild(ours(d.id));
+      if (!d.querySelector("summary .n")) d.querySelector("summary").appendChild(el("span", "n"));
+    });
+    toc = [].slice.call(nav.querySelectorAll("a"));
+    // migrate ticks saved before sharing existed
+    try { var old = JSON.parse(ls.get(OLD) || "{}"); Object.keys(old).forEach(function (n) { if (old[n] && !S["t:" + n]) S["t:" + n] = { v: true, t: 1 }; }); ls.del(OLD); keep(); } catch (e) {}
+    doc.querySelectorAll("input[data-t]").forEach(function (c) { c.addEventListener("change", function () { put("t:" + c.dataset.t, c.checked); }); });
+
     function go(id, scroll) { var d = document.getElementById(id); if (!d) return; d.open = true; if (scroll) d.scrollIntoView({ block: "start" });
       toc.forEach(function (a) { a.classList.toggle("on", a.getAttribute("href") === "#" + id); }); }
-    toc.forEach(function (a) { a.addEventListener("click", function (e) { e.preventDefault(); var id = a.getAttribute("href").slice(1); go(id, true); history.replaceState(null, "", "#" + id); }); });
+    toc.forEach(function (a) { a.addEventListener("click", function (e) { e.preventDefault(); var id = a.getAttribute("href").slice(1); go(id, true); history.replaceState(null, "", "#" + id);
+      a.scrollIntoView({ inline: "center", block: "nearest" }); }); });
     doc.querySelectorAll("[data-all]").forEach(function (bt) { bt.addEventListener("click", function () { chs.forEach(function (d) { d.open = bt.dataset.all === "1"; }); }); });
-    if (location.hash) go(location.hash.slice(1), true); else if (chs[0]) chs[0].open = true;
+    // the chip of the chapter you are reading lights up
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) toc.forEach(function (a) { a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id); }); }); }, { rootMargin: "-120px 0px -60% 0px" });
+      chs.forEach(function (d) { io.observe(d); });
+    }
+    if (location.hash && document.getElementById(location.hash.slice(1))) go(location.hash.slice(1), true); else { board.open = true; }
+    render();
+    status("wait", "Připojuji…");
+    return keys(raw).then(function () {
+      sync();
+      setInterval(function () { if (!document.hidden) sync(); }, 15000);
+      document.addEventListener("visibilitychange", function () { if (!document.hidden) sync(); });
+      window.addEventListener("online", sync);
+      window.addEventListener("pagehide", function () { if (timer) { clearTimeout(timer); sync(); } });
+    });
   }
-  var saved = null; try { saved = localStorage.getItem(K); } catch (e) {}
-  if (saved) open(b64(saved).buffer).catch(function () { try { localStorage.removeItem(K); } catch (e) {} });
+
+  /* ---------- backup ---------- */
+  $("exp").addEventListener("click", function () {
+    var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(S, null, 1)], { type: "application/json" }));
+    a.download = "japonsko-zaloha-" + new Date().toISOString().slice(0, 10) + ".json"; document.body.appendChild(a); a.click(); a.remove();
+  });
+  $("imp").addEventListener("click", function () { $("impf").click(); });
+  $("impf").addEventListener("change", function () { var f = this.files[0]; if (!f) return;
+    f.text().then(function (t) { var R = JSON.parse(t); if (merge(R)) render(); later(); alert("Záloha nahraná a spojená s tím, co tu už je."); })
+      .catch(function () { alert("Tohle není záloha z téhle stránky."); }); this.value = ""; });
+
+  /* ---------- lock ---------- */
+  var saved = ls.get(K);
+  if (saved) open(b64(saved).buffer).catch(function () { ls.del(K); });
   $("f").addEventListener("submit", function (e) {
     e.preventDefault(); $("err").textContent = "Otevírám…";
     derive($("pw").value).then(open).then(function (raw) { $("pw").value = ""; $("err").textContent = "";
-      if ($("rem").checked) try { localStorage.setItem(K, toB64(raw)); } catch (x) {} })
+      if ($("rem").checked) ls.set(K, toB64(raw)); })
       .catch(function () { $("err").textContent = "Špatné heslo."; });
   });
-  $("out").addEventListener("click", function () { try { localStorage.removeItem(K); } catch (e) {} location.replace(location.pathname); });
+  $("out").addEventListener("click", function () {
+    ls.del(K); ls.del(ST); ls.del(VER); location.replace(location.pathname);
+  });
 })();
 </script>
 </body>

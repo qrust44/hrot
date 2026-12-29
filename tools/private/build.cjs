@@ -58,15 +58,24 @@ const body =
   `<h1>${inline(title)}</h1>\n${block(intro.lines)}` +
   `<nav class="toc" aria-label="Kapitoly">${chapters.map(c => `<a href="#${c.id}">${inline(c.t)}</a>`).join("")}</nav>\n` +
   `<p class="tools"><button type="button" data-all="1">Rozbalit vše</button> <button type="button" data-all="0">Sbalit vše</button></p>\n` +
-  chapters.map(c => `<details class="ch" id="${c.id}"><summary><h2>${inline(c.t)}</h2></summary><div class="in">\n${c.html}</div></details>`).join("\n");
+  chapters.map(c => `<details class="ch" id="${c.id}"><summary><h2>${inline(c.t)}</h2><span class="n"></span></summary><div class="in">\n${c.html}</div></details>`).join("\n");
 
 // encrypt
-const salt = crypto.randomBytes(16), iv = crypto.randomBytes(12), iter = 600000;
+// keep the salt of the page already built, so the key (and with it the shared notes and "remember me") survives a rebuild
+let salt = crypto.randomBytes(16), iter = 600000;
+try { const old = JSON.parse(fs.readFileSync(out, "utf8").match(/id="box">(.*?)<\/script>/)[1]); salt = Buffer.from(old.salt, "base64"); iter = old.iter; } catch (e) {}
+const iv = crypto.randomBytes(12);
 const key = crypto.pbkdf2Sync(Buffer.from(pass.normalize("NFC")), salt, iter, 32, "sha256");
 const c = crypto.createCipheriv("aes-256-gcm", key, iv);
 const ct = Buffer.concat([c.update(Buffer.from(body, "utf8")), c.final(), c.getAuthTag()]);
 const box = { v: 1, kdf: "PBKDF2-SHA256", iter, salt: salt.toString("base64"), iv: iv.toString("base64"), ct: ct.toString("base64") };
 
+// a tile of small pixel stars for the background, always the same
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+let st = "";
+for (let i = 0; i < 46; i++) { const x = Math.floor(rnd() * 420), y = Math.floor(rnd() * 420), z = rnd() < .15 ? 2 : 1, o = (.25 + rnd() * .55).toFixed(2);
+  st += `<rect x='${x}' y='${y}' width='${z}' height='${z}' fill='%23fff' opacity='${o}'/>`; }
+const stars = `url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='420' height='420'>${st}</svg>")`;
 const tpl = fs.readFileSync(__dirname + "/page.html", "utf8");
-fs.writeFileSync(out, tpl.replace("__BOX__", JSON.stringify(box)));
+fs.writeFileSync(out, tpl.replace("__STARS__", stars).replace("__BOX__", JSON.stringify(box)));
 console.log("tasks:", task, "chapters:", chapters.length, "bytes:", ct.length);

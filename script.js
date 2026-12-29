@@ -165,6 +165,7 @@ if (!reducedMotion) {
     if (a.target === "_blank" || a.hasAttribute("download")) return;
     if (!/^(https?:|file:)$/.test(a.protocol) || a.origin !== location.origin) return;
     if (a.pathname === location.pathname && a.hash) return;   // in-page anchor
+    if (document.querySelector('link[rel=stylesheet][href*="star.css"]')) return;   // the 2.0 look slides pages itself (star.js), no fade to black
     e.preventDefault();
     document.body.classList.add("leaving");
     setTimeout(() => { location.href = a.href; }, 240);

@@ -5,9 +5,25 @@
   <id>https://hrot.org/</id>
   <link rel="alternate" type="text/html" href="https://hrot.org/changelog.html"/>
   <link rel="self" type="application/atom+xml" href="https://hrot.org/feed.xml"/>
-  <updated>2026-12-29T12:38:00+01:00</updated>
+  <updated>2026-12-29T13:13:00+01:00</updated>
   <author><name>Hrot</name><uri>https://hrot.org/</uri></author>
   <icon>https://hrot.org/assets/ui/hrot-star-192.png</icon>
+  <entry>
+    <title>Moving inside a section is smooth: Guides, My stack, Makers, Toys and the other chapters that are already…</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-29T13:13/0</id>
+    <link href="https://hrot.org/changelog.html"/>
+    <updated>2026-12-29T13:13:00+01:00</updated>
+    <category term="fix"/>
+    <content type="html">Moving inside a section is smooth: Guides, My stack, Makers, Toys and the other chapters that are already on the section page now glide down to it instead of loading the page again, and the old fade to black before every link is gone, so pages slide instead of blinking.</content>
+  </entry>
+  <entry>
+    <title>The favicon is the whole Hrot star, as big as the browser tab allows, so it can be seen.</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-29T13:13/1</id>
+    <link href="https://hrot.org/changelog.html"/>
+    <updated>2026-12-29T13:13:00+01:00</updated>
+    <category term="new"/>
+    <content type="html">The favicon is the whole Hrot star, as big as the browser tab allows, so it can be seen.</content>
+  </entry>
   <entry>
     <title>The icon in the browser tab is now always the yellow Hrot star, the same as in the top bar, instead of a…</title>
     <id>tag:hrot.org,2026:changelog/2026-12-29T12:38/0</id>
@@ -471,21 +487,5 @@
     <updated>2026-12-27T02:53:00+01:00</updated>
     <category term="new"/>
     <content type="html">Fresh screenshots of &lt;a href="https://hrot.org/web-development.html#sousto"&gt;Sousto&lt;/a&gt; and &lt;a href="https://hrot.org/web-development.html#panev"&gt;Panev&lt;/a&gt; on Development, now all made by one script that plays through each project (tools/shots).</content>
-  </entry>
-  <entry>
-    <title>Kujon 2.3 reads notes and syllabuses far better, including bold text, colour, frames and tables, and tells…</title>
-    <id>tag:hrot.org,2026:changelog/2026-12-27T01:34/0</id>
-    <link href="https://hrot.org/web-development.html#kujon"/>
-    <updated>2026-12-27T01:34:00+01:00</updated>
-    <category term="new"/>
-    <content type="html">&lt;a href="https://hrot.org/web-development.html#kujon"&gt;Kujon&lt;/a&gt; 2.3 reads notes and syllabuses far better, including bold text, colour, frames and tables, and tells you what it takes as important before you upload. You can rate how well it did and, only if you tick a box, send it your notes to improve the reading. Nothing else leaves your browser. New screenshots with coloured notebook tabs.</content>
-  </entry>
-  <entry>
-    <title>Projects shows Kujon 2.2.</title>
-    <id>tag:hrot.org,2026:changelog/2026-12-27T01:22/0</id>
-    <link href="https://hrot.org/projects.html"/>
-    <updated>2026-12-27T01:22:00+01:00</updated>
-    <category term="fix"/>
-    <content type="html">&lt;a href="https://hrot.org/projects.html"&gt;Projects&lt;/a&gt; shows Kujon 2.2.</content>
   </entry>
 </feed>
