@@ -5,9 +5,17 @@
   <id>https://hrot.org/</id>
   <link rel="alternate" type="text/html" href="https://hrot.org/changelog.html"/>
   <link rel="self" type="application/atom+xml" href="https://hrot.org/feed.xml"/>
-  <updated>2026-12-29T13:13:00+01:00</updated>
+  <updated>2026-12-29T13:17:00+01:00</updated>
   <author><name>Hrot</name><uri>https://hrot.org/</uri></author>
   <icon>https://hrot.org/assets/ui/hrot-star-192.png</icon>
+  <entry>
+    <title>The bigger app and tab icons (the PNGs some browsers prefer) still showed the very old star with an eye;…</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-29T13:17/0</id>
+    <link href="https://hrot.org/changelog.html"/>
+    <updated>2026-12-29T13:17:00+01:00</updated>
+    <category term="fix"/>
+    <content type="html">The bigger app and tab icons (the PNGs some browsers prefer) still showed the very old star with an eye; they are the pixel Hrot star now, like everywhere else.</content>
+  </entry>
   <entry>
     <title>Moving inside a section is smooth: Guides, My stack, Makers, Toys and the other chapters that are already…</title>
     <id>tag:hrot.org,2026:changelog/2026-12-29T13:13/0</id>
@@ -479,13 +487,5 @@
     <updated>2026-12-27T02:56:00+01:00</updated>
     <category term="new"/>
     <content type="html">Four ready-made wallpapers for a computer, in 4K: the desert at night, space with peace, love and anarchy, a blueprint and dusk with the Hrot star. They are in the &lt;a href="https://hrot.org/wallpaper.html#pairs"&gt;wallpaper maker&lt;/a&gt;, where Make it here opens each one for editing, and in &lt;a href="https://hrot.org/lab.html#wallpapers"&gt;Free downloads&lt;/a&gt; with the zip.</content>
-  </entry>
-  <entry>
-    <title>Fresh screenshots of Sousto and Panev on Development, now all made by one script that plays through each…</title>
-    <id>tag:hrot.org,2026:changelog/2026-12-27T02:53/0</id>
-    <link href="https://hrot.org/web-development.html#sousto"/>
-    <updated>2026-12-27T02:53:00+01:00</updated>
-    <category term="new"/>
-    <content type="html">Fresh screenshots of &lt;a href="https://hrot.org/web-development.html#sousto"&gt;Sousto&lt;/a&gt; and &lt;a href="https://hrot.org/web-development.html#panev"&gt;Panev&lt;/a&gt; on Development, now all made by one script that plays through each project (tools/shots).</content>
   </entry>
 </feed>
