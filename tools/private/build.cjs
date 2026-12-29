@@ -55,10 +55,8 @@ parts.push(cur);
 const intro = parts.shift();
 const chapters = parts.map(p => ({ t: p.t, id: slug(p.t), html: block(p.lines) }));
 const body =
-  `<h1>${inline(title)}</h1>\n${block(intro.lines)}` +
-  `<nav class="toc" aria-label="Kapitoly">${chapters.map(c => `<a href="#${c.id}">${inline(c.t)}</a>`).join("")}</nav>\n` +
-  `<p class="tools"><button type="button" data-all="1">Rozbalit vše</button> <button type="button" data-all="0">Sbalit vše</button></p>\n` +
-  chapters.map(c => `<details class="ch" id="${c.id}"><summary><h2>${inline(c.t)}</h2><span class="n"></span></summary><div class="in">\n${c.html}</div></details>`).join("\n");
+  `<section class="ch" id="prehled" data-title="Přehled"><h1>${inline(title)}</h1>\n${block(intro.lines)}</section>\n` +
+  chapters.map(c => `<section class="ch" id="${c.id}" data-title="${esc(c.t)}"><h2>${inline(c.t)}</h2><div class="in">\n${c.html}</div></section>`).join("\n");
 
 // encrypt
 // keep the salt of the page already built, so the key (and with it the shared notes and "remember me") survives a rebuild
