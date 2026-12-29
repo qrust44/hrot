@@ -54,7 +54,7 @@
     T("Development", "development/", "web-development.html", "What I build and how: apps, games, browser extensions and website designs. I design and test, AI writes the code.", [
       T("Approach", "approach", "web-development.html#approach", "How I work: what it's for first, then the design, the code and a lot of testing."),
       T("Apps", "apps", "web-development.html#apps", "Sousto, a calorie tracker with meal ideas, Panev, recipes cooked step by step, and Kujon, exam prep from your notes. No account."),
-      T("Games", "games", "web-development.html#games", "Tertius, verdicts in a city without a state, and Unruled, a valley drawn in ink where nobody rules."),
+      T("Games", "games", "web-development.html#games", "Tertius, verdicts in a city without a state, and Unruled, a paper world where nobody rules."),
       T("Browser extensions", "extensions", "web-development.html#extensions", "Hraz, a dam against distracting sites, for Chrome and Firefox."),
       T("Website design", "websites", "web-development.html#websites", "Before / after redesigns."),
     ], "web"),
