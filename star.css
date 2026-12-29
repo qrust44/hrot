@@ -11,7 +11,11 @@ body.star {
   --hair: rgba(255,255,255,.09); --line: rgba(255,255,255,.12); --faint: rgba(236,234,226,.3); --dim: rgba(236,234,226,.66); --muted: var(--st-mute);
   background: var(--st-bg) !important; color: var(--st-text);
 }
-html:has(body.star) { background: #070810 !important; scroll-padding-top: 76px; }
+html { background: #070810 !important; scroll-padding-top: 76px; }
+/* until star.js has put the page under the sky, nothing of the old look shows (and if it never runs, the page comes anyway) */
+body:not(.star) { background: #070810 !important; }
+body:not(.star) > * { visibility: hidden; animation: st-show 0s 1.6s forwards; }
+@keyframes st-show { to { visibility: visible; } }
 body.star::before { content: "" !important; position: fixed !important; inset: 0 !important; height: auto !important; z-index: 0; pointer-events: none; -webkit-mask: none !important; mask: none !important;
   background: radial-gradient(70% 50% at 70% -10%, rgba(var(--c), .10), transparent 70%), radial-gradient(60% 50% at 0% 110%, rgba(60,70,140,.18), transparent 70%) !important; }
 body.star::after { display: none !important; }
@@ -27,7 +31,7 @@ body.star .sec-intro { margin-left: 0 !important; width: auto !important; displa
 /* the path at the top: where you are, star by star */
 .st-path { position: sticky; top: 0; z-index: 30; height: 56px; display: flex; align-items: center; gap: 14px; padding: 0 22px; background: rgba(7,8,16,.82); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid rgba(255,255,255,.06); font: 14px var(--st-dm); color: var(--st-text); }
 .st-home { display: flex; align-items: center; gap: 9px; text-decoration: none !important; color: var(--st-text) !important; font: 22px "Redaction 50", Georgia, serif; flex: none; }
-.st-home svg { width: 22px; height: 22px; fill: var(--gold); filter: drop-shadow(0 0 6px rgba(255,200,46,.45)); }
+.st-home img { width: 28px; height: 28px; display: block; filter: drop-shadow(0 0 6px rgba(255,200,46,.45)); }
 .st-crumbs { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 0 1 auto; overflow: hidden; }
 .st-crumbs i { width: 5px; height: 5px; background: rgba(var(--c), .9); flex: none; box-shadow: 0 0 6px rgba(var(--c), .8); }
 .st-crumbs i[hidden] { display: none; }
@@ -61,7 +65,7 @@ body.star main > .st-page > .content { padding: 0 !important; margin: 0 !importa
 .st-li.on .st-cha, .st-cha:hover { color: rgb(var(--c)) !important; }
 .st-li .st-sub { list-style: none; margin: 6px 0 0; padding: 0; display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s ease; }
 .st-li .st-sub > div { overflow: hidden; min-height: 0; }
-.st-li.on .st-sub, .st-li .st-sub.all { grid-template-rows: 1fr; }
+.st-li.on:not(.shut) .st-sub, .st-li.open .st-sub, .st-li .st-sub.all { grid-template-rows: 1fr; }
 .st-li .st-sub a { display: flex; align-items: center; gap: 8px; padding: 2px 0; color: #c9c8c0 !important; text-decoration: none !important; font-size: 12.5px; line-height: 1.35; }
 .st-li .st-sub a::before { content: ""; width: 3px; height: 3px; background: #9aa0b6; flex: none; }
 .st-li .st-sub a.seen::before { background: #fff6df; box-shadow: 0 0 6px #fff6df; }
@@ -77,11 +81,11 @@ body.star main > .st-page > .content { padding: 0 !important; margin: 0 !importa
 .st-spine > b.on { background: rgb(var(--c)); box-shadow: 0 0 12px rgba(var(--c), .9); }
 .st-fig { position: absolute; right: -10px; top: -14px; width: 210px; height: 150px; opacity: .85; pointer-events: none; }
 .st-fig line { stroke: rgba(var(--c), .55); stroke-width: 1.4; } .st-fig rect { fill: #dfe3f0; } .st-fig rect.c { fill: rgb(var(--c)); } .st-fig rect.d { fill: #9aa0b6; }
-.st-kick { font: 12.5px var(--st-dm) !important; letter-spacing: .16em; text-transform: uppercase; color: rgb(var(--c)) !important; margin: 0 0 12px !important; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; position: relative; max-width: calc(100% - 200px); }
+.st-kick { font: 12.5px var(--st-dm) !important; letter-spacing: .16em; text-transform: uppercase; color: rgb(var(--c)) !important; margin: 0 0 12px !important; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; position: relative; }
 .st-kick::before { content: ""; width: 26px; height: 1px; background: rgba(var(--c), .6); }
 .st-kick a { color: rgb(var(--c)) !important; text-decoration: none !important; }
 .st-kick a:hover { text-decoration: underline !important; }
-body.star .content h1 { font: 400 clamp(44px, 6.5vw, 74px)/1.02 "Redaction 50", Georgia, serif !important; color: var(--st-text) !important; margin: 0 0 18px !important; position: relative; letter-spacing: 0 !important; text-transform: none !important; background: none !important; padding: 0 !important; border: 0 !important; max-width: calc(100% - 150px); }
+body.star .content h1 { font: 400 clamp(44px, 6.5vw, 74px)/1.02 "Redaction 50", Georgia, serif !important; color: var(--st-text) !important; margin: 0 0 18px !important; position: relative; letter-spacing: 0 !important; text-transform: none !important; background: none !important; padding: 0 !important; border: 0 !important; }
 body.star .content h1::after { content: "." !important; color: rgb(var(--c)); display: inline !important; position: static !important; background: none !important; width: auto !important; height: auto !important; }
 body.star .content h1:has(.dot)::after { content: none !important; }
 body.star .content h1 .dot { color: rgb(var(--c)) !important; }
@@ -147,3 +151,29 @@ body.star .content h2.st-h .pxd::before, body.star .content h2.st-h .pxd::after 
 /* small notes that pop up (achievements, eggs) */
 body.star .egg-toast { background: rgba(12,14,28,.96) !important; color: var(--st-text) !important; border: 1px solid rgba(var(--c), .5) !important; box-shadow: 0 10px 30px rgba(0,0,0,.6), 0 0 18px rgba(var(--c), .15) !important; font-family: var(--st-dm) !important; }
 body.star .egg-toast a { background: rgb(var(--c)) !important; color: #000 !important; border: 0 !important; }
+/* each chapter in the small map opens with its star */
+.st-tog { position: absolute; left: -11px; top: 3px; width: 20px; height: 20px; padding: 0; margin: 0; border: 0; background: none; cursor: pointer; z-index: 1; }
+.st-tog:hover + .st-cha, .st-tog:focus-visible + .st-cha { color: rgb(var(--c)) !important; }
+.st-tog:focus-visible { outline: 2px solid rgb(var(--c)); outline-offset: 0; }
+.st-li:has(.st-tog:hover)::before, .st-li.open::before { background: rgba(var(--c), .85); }
+.st-li.shut::before { background: rgba(var(--c), .45); box-shadow: none; }
+.st-li.shut .st-sub { grid-template-rows: 0fr !important; }
+/* the open part of the sky, big behind the page */
+.st-big { position: fixed; right: 0; top: 56px; width: min(70vw, 1100px); height: calc(100vh - 56px); z-index: 0; pointer-events: none; opacity: 0; transition: opacity .8s ease;
+  -webkit-mask: radial-gradient(70% 75% at 82% 26%, #000 30%, transparent 75%); mask: radial-gradient(70% 75% at 82% 26%, #000 30%, transparent 75%); }
+.st-big.in { opacity: .42; }
+.st-fig { display: none !important; }
+.st-big .d { fill: #cfd6ee; }
+.st-big line.m { stroke: rgba(var(--c), .45); stroke-width: 1.6; } .st-big line.c { stroke: rgba(var(--c), .22); stroke-width: 1.2; stroke-dasharray: 3 5; } .st-big line.g { stroke: rgba(var(--c), .22); stroke-width: 1; }
+.st-big .ln { stroke-dasharray: 2000; stroke-dashoffset: 0; }
+.st-big.in .ln { animation: st-draw 1.6s cubic-bezier(.22,.61,.36,1); } @keyframes st-draw { from { stroke-dashoffset: 2000; } }
+.st-big rect.k { fill: rgba(var(--c), .8); } .st-big rect.k.here { fill: rgb(var(--c)); filter: drop-shadow(0 0 6px rgb(var(--c))); }
+.st-big rect.s { fill: #9aa0b6; } .st-big rect.s.seen { fill: #fff6df; } .st-big rect.s.here { fill: #fff; filter: drop-shadow(0 0 6px rgb(var(--c))); }
+.st-big .hub { fill: rgb(var(--c)); filter: drop-shadow(0 0 10px rgba(var(--c), .9)); }
+.st-big text { font-family: var(--st-dm); fill: rgba(236,234,226,.55); font-size: 13px; letter-spacing: .04em; }
+.st-big text.t1 { fill: rgb(var(--c)); font-size: 15px; letter-spacing: .16em; text-transform: uppercase; }
+.st-big text.t2 { fill: rgba(var(--c), .85); font-family: var(--st-serif); font-size: 20px; letter-spacing: 0; }
+.st-big text.t3 { font-size: 11px; fill: rgba(236,234,226,.4); } .st-big text.here { fill: #fff; }
+@media (max-width: 1020px) { .st-big { width: 100vw; height: 60vh; } .st-big.in { opacity: .3; } }
+@media (prefers-reduced-motion: reduce) { .st-big.in .ln { animation: none; } .st-big { transition: none; } }
+@media print { .st-big { display: none !important; } }

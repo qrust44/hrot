@@ -147,8 +147,22 @@ function openLayout(c) {
   const cols = chapters.map(col);
   if (phone) { let y = 50; cols.forEach(cl => { cl.rows.forEach(([n, x, yy]) => X[n] = [x - sw * .36, y + yy]); y += cl.h + 18; }); X[c.hub] = [-sw * .36 - 14 + 14, 0]; }
   else {   // around the middle, like the constellation itself: chapters at loose angles, pushed apart until nothing overlaps
-    let q = Math.floor(hash(c.s + "open") * 1e9) || 3; const rnd = () => (q = (Math.imul(q, 1103515245) + 12345) >>> 0) / 4294967296;
-    const hw = labW(c.hub), n = cols.length, a0 = -Math.PI / 2 + (rnd() - .5) * .8, Bx = [];
+    Object.assign(X, ring(cols, labW(c.hub), c.s + "open"));
+    X[c.hub] = [0, 0]; }
+  let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; Object.keys(X).forEach(n => { const [x, y] = X[n]; x0 = Math.min(x0, x - 14); x1 = Math.max(x1, x + labW(n)); y0 = Math.min(y0, y - 16); y1 = Math.max(y1, y + 12); });
+  const u = full.w / sw, upx = Math.min(u / 1.12, Math.max((x1 - x0) / (sw * .92), (y1 - y0) / (sh - (phone ? 190 : 170))) * u);   // user units per pixel at this zoom
+  const bw = (x1 - x0) * upx, bh = (y1 - y0) * upx;
+  let ox = c.cx - (x0 + x1) / 2 * upx, oy = c.cy - (y0 + y1) / 2 * upx;
+  const L0 = ox + x0 * upx, T0 = oy + y0 * upx;   // keep the whole thing on the sky
+  ox += Math.min(full.x + full.w - (L0 + bw), Math.max(full.x - L0, 0)); oy += Math.min(full.y + full.h - (T0 + bh), Math.max(full.y - T0, 0));
+  const P = {}; c.list.forEach(n => { if (X[n]) P[n] = [ox + X[n][0] * upx, oy + X[n][1] * upx]; }); c.list.forEach(n => { if (!P[n]) P[n] = P[N[n].p]; }); c.upx = upx;
+  const w = upx * sw, vh = upx * (sh - (phone ? 150 : 120)), top = oy + y0 * upx;
+  c.open = P; c.fit = { w, mx: ox + (x0 + x1) / 2 * upx, my: bh > vh ? top + vh / 2 + 10 * upx : oy + (y0 + y1) / 2 * upx + 10 * upx }; c.fitK = full.w / w;
+}
+function ring(cols, hw, seed) {   // boxes at loose angles around a middle label, pushed apart until nothing overlaps
+  const X = {};
+  let q = Math.floor(hash(seed) * 1e9) || 3; const rnd = () => (q = (Math.imul(q, 1103515245) + 12345) >>> 0) / 4294967296;
+    const n = cols.length, a0 = -Math.PI / 2 + (rnd() - .5) * .8, Bx = [];
     // the tallest chapters go to the sides, where there is room; the short ones above and below
     const slots = cols.map((_, i) => a0 + (i + .5) * 2 * Math.PI / n + (rnd() - .5) * .9 / Math.max(1, n / 3)).sort((a, b) => Math.abs(Math.sin(a)) - Math.abs(Math.sin(b)));
     const byH = cols.map((cl, i) => i).sort((a, b) => cols[b].h - cols[a].h), ang = []; byH.forEach((ci, j) => ang[ci] = slots[j]);
@@ -165,18 +179,23 @@ function openLayout(c) {
       all.forEach(b => { if (!b.fixed) { b.x -= (b.x + b.w / 2) * .025; b.y -= (b.y + b.h / 2) * .025; } });
       if (!moved && it > 60) break; }
     Bx.forEach(b => b.cl.rows.forEach(([nn, dx, yy]) => X[nn] = [b.x + 12 + dx, b.y + 20 + yy]));
-    X[c.hub] = [0, 0]; }
-  let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; Object.keys(X).forEach(n => { const [x, y] = X[n]; x0 = Math.min(x0, x - 14); x1 = Math.max(x1, x + labW(n)); y0 = Math.min(y0, y - 16); y1 = Math.max(y1, y + 12); });
-  const u = full.w / sw, upx = Math.min(u / 1.12, Math.max((x1 - x0) / (sw * .92), (y1 - y0) / (sh - (phone ? 190 : 170))) * u);   // user units per pixel at this zoom
-  const bw = (x1 - x0) * upx, bh = (y1 - y0) * upx;
-  let ox = c.cx - (x0 + x1) / 2 * upx, oy = c.cy - (y0 + y1) / 2 * upx;
-  const L0 = ox + x0 * upx, T0 = oy + y0 * upx;   // keep the whole thing on the sky
-  ox += Math.min(full.x + full.w - (L0 + bw), Math.max(full.x - L0, 0)); oy += Math.min(full.y + full.h - (T0 + bh), Math.max(full.y - T0, 0));
-  const P = {}; c.list.forEach(n => { if (X[n]) P[n] = [ox + X[n][0] * upx, oy + X[n][1] * upx]; }); c.list.forEach(n => { if (!P[n]) P[n] = P[N[n].p]; }); c.upx = upx;
-  const w = upx * sw, vh = upx * (sh - (phone ? 150 : 120)), top = oy + y0 * upx;
-  c.open = P; c.fit = { w, mx: ox + (x0 + x1) / 2 * upx, my: bh > vh ? top + vh / 2 + 10 * upx : oy + (y0 + y1) / 2 * upx + 10 * upx }; c.fitK = full.w / w;
+  return X;
 }
 function deepLayout(c, n) {
+  const sw0 = sky.clientWidth, sh0 = sky.clientHeight;
+  // a chapter opens all the way, like the section did: its parts around it, each with everything in it
+  if (N[n].lv === 2 && sw0 >= 700 && (c.kids[n] || []).some(k => (c.kids[k] || []).length)) {
+    const cols = (c.kids[n] || []).map(k => { const rows = [[k, 0, 0]]; let y = 0; (c.kids[k] || []).forEach(g => { y += 21; rows.push([g, 16, y]); });
+      return { rows, w: Math.max(...rows.map(([m, x]) => x + labW(m))) + 30, h: y + 8 }; });
+    const X = ring(cols, labW(n), c.s + n); X[n] = [0, 0];
+    let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; Object.keys(X).forEach(m => { const [x, y] = X[m]; x0 = Math.min(x0, x - 14); x1 = Math.max(x1, x + labW(m)); y0 = Math.min(y0, y - 16); y1 = Math.max(y1, y + 12); });
+    const u = full.w / sw0, upx = Math.min(c.upx / 1.25, Math.max((x1 - x0) / (sw0 * .92), (y1 - y0) / (sh0 - 170)) * u), bw = (x1 - x0) * upx, bh = (y1 - y0) * upx;
+    let ox = c.open[n][0] - (x0 + x1) / 2 * upx, oy = c.open[n][1] - (y0 + y1) / 2 * upx; const L0 = ox + x0 * upx, T0 = oy + y0 * upx;
+    ox += Math.min(full.x + full.w - (L0 + bw), Math.max(full.x - L0, 0)); oy += Math.min(full.y + full.h - (T0 + bh), Math.max(full.y - T0, 0));
+    const P = {}; Object.keys(X).forEach(m => { if (m !== n) P[m] = [ox + X[m][0] * upx, oy + X[m][1] * upx]; });
+    const up = []; for (let a = N[n].p; a; a = N[a].p) up.push(a);
+    return { n, P, at: [ox, oy], set: new Set(Object.keys(P)), up: new Set(up), ring: 1, fit: { w: upx * sw0, mx: ox + (x0 + x1) / 2 * upx, my: oy + (y0 + y1) / 2 * upx + 10 * upx } };
+  }
   const sw = sky.clientWidth, sh = sky.clientHeight, rows = []; let y = 0;
   (c.kids[n] || []).forEach(k => { y += N[k].d ? 40 : 27; rows.push([k, 24, y]);
     if (!N[k].deep) (c.kids[k] || []).filter(g => !N[g].deep).forEach(g => { y += N[g].d ? 37 : 23; rows.push([g, 44, y]); }); });
@@ -192,11 +211,11 @@ function place(c, t, now) {   // where every star should be, and how bright; the
   const D = c.dstack[c.dstack.length - 1]; let moving = false;
   c.stars.forEach(a => { const n = a.dataset.n, nd = N[n], b = c.base[n], o = c.open[n];
     let x = b[0] + (o[0] - b[0]) * t, y = b[1] + (o[1] - b[1]) * t, op = nd.deep ? 0 : nd.lv === 4 ? t : nd.lv === 3 ? .7 + .3 * t : 1;
-    if (D) { if (D.set.has(n)) { [x, y] = D.P[n]; op = 1; } else if (n === D.n) op = 1; else op = D.up.has(n) ? .3 : (nd.deep ? 0 : .07); }
+    if (D) { if (D.set.has(n)) { [x, y] = D.P[n]; op = 1; } else if (n === D.n) { op = 1; if (D.at) [x, y] = D.at; } else op = D.up.has(n) ? .3 : (nd.deep ? 0 : .07); }
     const cu = c.cur[n] || (c.cur[n] = [x, y, op]), f = now || reduce ? 1 : .22;
     for (const [i, v] of [[0, x], [1, y], [2, op]]) { const d = v - cu[i]; if (Math.abs(d) > (i === 2 ? .004 : .02)) { cu[i] += d * f; moving = true; } else cu[i] = v; }
     a.setAttribute("transform", `translate(${cu[0].toFixed(1)} ${cu[1].toFixed(1)})`); a.w.style.opacity = cu[2].toFixed(3); a.classList.toggle("gone", cu[2] < .05);
-    if (a.dsc) a.dsc.classList.toggle("show", !!(D && D.set.has(n))); });
+    if (a.dsc) a.dsc.classList.toggle("show", !!(D && !D.ring && D.set.has(n))); });
   c.tlines.forEach(([ln, a, b]) => { const p = c.cur[a], q = c.cur[b]; ln.setAttribute("x1", p[0]); ln.setAttribute("y1", p[1]); ln.setAttribute("x2", q[0]); ln.setAttribute("y2", q[1]); ln.style.opacity = (Math.min(p[2], q[2]) * smooth(.3, 1, t)).toFixed(3); });
   const fo = (1 - smooth(0, .5, t)).toFixed(3); c.lines.forEach(([ln]) => ln.style.opacity = fo); c.title.style.opacity = fo;
   return moving;
@@ -323,4 +342,6 @@ function again() { whole(); render(true); B.classList.add("intro"); $("skip").te
 $("skip").onclick = () => finish();
 if (matchMedia("(pointer: coarse)").matches) $("hint").textContent = "Every constellation is a part of the site. Tap or pinch one to look closer.";
 let rw; addEventListener("resize", () => { clearTimeout(rw); rw = setTimeout(() => { const i = B.classList.contains("intro"); if (i) finish(); build(); built.forEach(c => { c.stars.forEach(a => a.style.opacity = 1); c.lines.forEach(([ln]) => { ln.style.strokeDashoffset = 0; ln.style.strokeDasharray = "none"; }); }); dustEls.forEach(([r, o]) => r.style.opacity = o); }, 200); });
-(document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { build(); intro(); });
+/* the opening plays once per visit: coming back from a page goes straight to the sky */
+let played = false; try { played = sessionStorage.getItem("qr:sky-intro") === "1"; sessionStorage.setItem("qr:sky-intro", "1"); } catch (e) {}
+(document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { build(); intro(); if (played) finish(); });
