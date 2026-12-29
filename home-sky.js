@@ -127,7 +127,8 @@ function render(now) {
   dust.style.transform = `translate(${(-pk * (vx - full.x) * sx).toFixed(1)}px, ${(-pk * (vy - full.y) * sx).toFixed(1)}px) scale(${pk.toFixed(4)})`;
   const ss = u * Math.pow(k, .45) * (innerWidth < 700 ? .72 : 1), settled = now || (Math.abs(goal.w - cam.w) < .06 && Math.abs(goal.x - cam.x) < .06);
   // the sizes of labels and stars change in small steps while moving (each change makes the browser re-lay every label), exactly at rest
-  if (settled || Math.abs(u / lastU - 1) > .03) { SV(sky, "--u", u.toFixed(5)); lastU = u; }
+  const lc = lastNear && !lastNear.dstack.length && lastNear.ls > 1 ? lastNear : null, ue = lc ? u * (1 + (lc.ls - 1) * smooth(0, 1, lc.tt || 0)) : u;
+  if (settled || Math.abs(ue / lastU - 1) > .03) { SV(sky, "--u", ue.toFixed(5)); lastU = ue; }
   if (settled || Math.abs(ss / lastSS - 1) > .02) { SV(sky, "--ss", ss.toFixed(4)); lastSS = ss; } SV(sky, "--lo", smooth(1.3, 1.7, k).toFixed(2));
   const co = (1 - smooth(1.04, 1.22, k)) * (1 - Math.min(1, Math.max(0, ...built.map(c => c.tt || 0)) * 2)); SV(center, "--co", co.toFixed(2)); SV(center, "--cs", (1 + (k - 1) * .25).toFixed(3)); center.classList.toggle("off", co < .5);
   // close up: which constellation is in the middle
@@ -197,6 +198,9 @@ function openLayout(c) {
     Object.assign(X, ring(cols, labW(c.hub), c.s + "open"));
     X[c.hub] = [0, 0]; }
   let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; Object.keys(X).forEach(n => { const [x, y] = X[n]; x0 = Math.min(x0, x - 14); x1 = Math.max(x1, x + labW(n)); y0 = Math.min(y0, y - 16); y1 = Math.max(y1, y + 12); });
+  // on a big screen a small constellation is drawn bigger, names and gaps alike, so it fills the view
+  const ls = phone ? 1 : Math.max(1, Math.min(1.6, sw * .78 / (x1 - x0), (sh - 210) / (y1 - y0))); c.ls = ls;
+  if (ls > 1) { Object.keys(X).forEach(n => { X[n] = [X[n][0] * ls, X[n][1] * ls]; }); x0 *= ls; x1 *= ls; y0 *= ls; y1 *= ls; }
   const u = full.w / sw, upx = Math.min(u / 1.12, Math.max((x1 - x0) / (sw * .92), (y1 - y0) / (sh - (phone ? 190 : 170))) * u);   // user units per pixel at this zoom
   const bw = (x1 - x0) * upx, bh = (y1 - y0) * upx;
   let ox = c.cx - (x0 + x1) / 2 * upx, oy = c.cy - (y0 + y1) / 2 * upx;

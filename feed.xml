@@ -5,16 +5,17 @@
   <id>https://hrot.org/</id>
   <link rel="alternate" type="text/html" href="https://hrot.org/changelog.html"/>
   <link rel="self" type="application/atom+xml" href="https://hrot.org/feed.xml"/>
-  <updated>2026-12-29T15:17:00+01:00</updated>
+  <updated>2026-12-29T16:21:00+01:00</updated>
   <author><name>Hrot</name><uri>https://hrot.org/</uri></author>
   <icon>https://hrot.org/assets/ui/hrot-star-192.png</icon>
   <entry>
-    <title>In a constellation you have zoomed into on the home page, a tap on a star now opens its page straight…</title>
-    <id>tag:hrot.org,2026:changelog/2026-12-29T15:17/0</id>
+    <title>On a big screen, a small constellation on the home page (like Development after “See what I can make”) now…</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-29T16:21/0</id>
     <link href="https://hrot.org/lab.html#banners"/>
-    <updated>2026-12-29T15:17:00+01:00</updated>
+    <updated>2026-12-29T16:21:00+01:00</updated>
     <category term="fix"/>
-    <content type="html">In a constellation you have zoomed into on the home page, a tap on a star now opens its page straight away. Opening a set of downloads in the &lt;a href="https://hrot.org/lab.html#banners"&gt;Lab&lt;/a&gt; no longer moves the page.</content>
+    <content type="html">On a big screen, a small constellation on the home page (like Development after “See what I can make”) now opens bigger, names and all, so it fills the view.
+&lt;li&gt;&lt;span class="lg-k fix"&gt;Fix&lt;/span&gt; &lt;time datetime="2026-12-29T15:17"&gt;29 Dec 2026, 15:17&lt;/time&gt; In a constellation you have zoomed into on the home page, a tap on a star now opens its page straight away. Opening a set of downloads in the &lt;a href="https://hrot.org/lab.html#banners"&gt;Lab&lt;/a&gt; no longer moves the page.</content>
   </entry>
   <entry>
     <title>Unruled 2.1: the whole world is made of paper now and gets its colours as you walk through it. You play…</title>
