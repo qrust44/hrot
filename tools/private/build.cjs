@@ -81,5 +81,5 @@ for (let i = 0; i < 46; i++) { const x = Math.floor(rnd() * 420), y = Math.floor
   st += `<rect x='${x}' y='${y}' width='${z}' height='${z}' fill='%23fff' opacity='${o}'/>`; }
 const stars = `url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='420' height='420'>${st}</svg>")`;
 const tpl = fs.readFileSync(__dirname + "/page.html", "utf8");
-fs.writeFileSync(out, tpl.replace("__STARS__", stars).replace("__BOX__", JSON.stringify(box)));
+fs.writeFileSync(out, tpl.split("__STARS__").join(stars).replace("__BOX__", JSON.stringify(box)));
 console.log("tasks:", task, "chapters:", chapters.length, "bytes:", ct.length);
