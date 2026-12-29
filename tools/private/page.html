@@ -57,7 +57,6 @@
     /* lock */
     .lock { min-height: 80vh; display: grid; place-items: center; padding: 20px 16px; }
     .lock form { width: min(380px, 100%); display: grid; gap: 12px; padding: 28px 22px; background: var(--card); border: 1px solid var(--line); position: relative; overflow: hidden; }
-    .lock form::before { content: "日本"; position: absolute; right: -6px; top: -14px; font: 96px/1 var(--jp); color: rgba(var(--c),.1); writing-mode: vertical-rl; pointer-events: none; }
     .lock .sun { width: 54px; height: 54px; border-radius: 50%; background: var(--red); box-shadow: 0 0 40px rgba(var(--c),.5); }
     .lock h1 { font: 600 32px/1.1 var(--px); margin: 2px 0 0; }
     .lock label { color: var(--dim); font-size: 14px; }
@@ -88,7 +87,7 @@
     .vhead .t { min-width: 0; }
     .vhead .num { font-size: 13px; color: var(--dim); }
     .vhead h1 { font: 600 clamp(24px, 4.4vw, 34px)/1.15 var(--px); margin: 2px 0 0; }
-    .vhead .kj { margin-left: auto; font: 54px/1 var(--jp); color: rgba(var(--k),.35); flex: none; }
+    .vhead .kj { margin-left: auto; font: 44px/1 var(--jp); color: rgba(var(--k),.35); flex: none; }
     .back { display: none; }
 
     h1 { font: 700 clamp(32px, 6.4vw, 52px)/1.05 var(--px); margin: 6px 0 14px; letter-spacing: -.01em; }
@@ -99,7 +98,6 @@
     /* the overview */
     .hero { position: relative; padding: 26px 22px 22px; margin: 0 0 22px; background: linear-gradient(160deg, rgba(var(--c),.18), rgba(20,18,30,.85) 55%); border: 1px solid rgba(var(--c),.3); overflow: hidden; }
     .hero::before { content: ""; position: absolute; right: 26px; top: 24px; width: 92px; height: 92px; border-radius: 50%; background: var(--red); box-shadow: 0 0 60px rgba(var(--c),.55); }
-    .hero::after { content: "日本"; position: absolute; right: 52px; top: 132px; font: 42px/1.05 var(--jp); color: rgba(255,255,255,.16); writing-mode: vertical-rl; letter-spacing: .1em; }
     .hero h1 { position: relative; max-width: calc(100% - 120px); }
     .hero .k { color: #ffb4a8; }
     #prehled .in-intro > p:first-child { font: 13px var(--dm); color: var(--dim); }
@@ -116,7 +114,7 @@
     .tiles a b { font: 600 15.5px/1.25 "Plex", sans-serif; }
     .tiles a .cnt { font-size: 12.5px; color: var(--dim); margin-top: auto; }
     .tiles a .cnt.all { color: #7ad39b; }
-    .tiles a .kj { position: absolute; right: 8px; top: 4px; font: 40px/1 var(--jp); color: rgba(var(--k),.18); }
+    .tiles a .kj { position: absolute; right: 8px; top: 6px; font: 30px/1 var(--jp); color: rgba(var(--k),.18); }
     .next { background: var(--card); border: 1px solid var(--line); padding: 14px 16px; margin: 18px 0; }
     .next .k { display: block; margin-bottom: 6px; }
     .next ul { list-style: none; margin: 0; padding: 0; }
@@ -184,14 +182,13 @@
       .back .bt { font-size: 14px; color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
       #v-prehled .back { display: none; }
       #v-prehled { padding-top: 16px; }
-      .vhead .kj { font-size: 40px; }
+      .vhead .kj { font-size: 30px; }
       .tiles { grid-template-columns: 1fr 1fr; gap: 8px; }
       .tiles a { min-height: 104px; padding: 12px 11px 10px; }
       .tiles a b { font-size: 14px; }
       .hero { padding: 20px 16px 18px; }
       .hero::before { width: 64px; height: 64px; right: 16px; top: 18px; }
-      .hero::after { font-size: 30px; right: 33px; top: 92px; }
-      .hero h1 { max-width: calc(100% - 76px); }
+        .hero h1 { max-width: calc(100% - 76px); }
       .prog { max-width: none; }
     }
     @media (max-width: 600px) {
@@ -346,15 +343,15 @@
     ["prehled", "229,72,77", "日本", "torii", "Přehled"],
     ["nastenka", "242,193,78", "共", "chat", "Naše nástěnka"],
     ["nez-zacneme", "244,114,182", "始", "check"],
-    ["vizum", "229,72,77", "証", "pass"],
-    ["casovy", "129,140,248", "暦", "cal"],
+    ["vizum", "229,72,77", "査証", "pass"],
+    ["casovy", "129,140,248", "日程", "cal"],
     ["hostitele", "122,211,155", "宿", "house"],
-    ["ukazkova", "45,212,191", "道", "train"],
-    ["rozpocet", "250,204,21", "円", "yen"],
-    ["kdy-co", "177,140,255", "買", "ticket"],
-    ["prakticky", "56,189,248", "旅", "pack"],
-    ["rizika", "251,146,60", "備", "warn"],
-    ["zdroje", "170,170,190", "本", "book"]
+    ["ukazkova", "45,212,191", "旅程", "train"],
+    ["rozpocet", "250,204,21", "予算", "yen"],
+    ["kdy-co", "177,140,255", "予約", "ticket"],
+    ["prakticky", "56,189,248", "生活", "pack"],
+    ["rizika", "251,146,60", "対策", "warn"],
+    ["zdroje", "170,170,190", "出典", "book"]
   ];
   function meta(id) { for (var i = 0; i < META.length; i++) if (id.indexOf(META[i][0]) === 0) return { k: META[i][1], kj: META[i][2], ic: META[i][3], t: META[i][4] }; return { k: "200,200,210", kj: "", ic: "check" }; }
 
