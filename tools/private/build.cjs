@@ -58,6 +58,12 @@ const body =
   `<section class="ch" id="prehled" data-title="Přehled"><h1>${inline(title)}</h1>\n${block(intro.lines)}</section>\n` +
   chapters.map(c => `<section class="ch" id="${c.id}" data-title="${esc(c.t)}"><h2>${inline(c.t)}</h2><div class="in">\n${c.html}</div></section>`).join("\n");
 
+// the shared savings box: the estimate per person and the exchange rates, from budget.json next to the plan,
+// inside the encrypted part too (nothing about the money is readable without the password)
+let budget = "";
+try { budget = `<template id="kasa-data">${esc(JSON.stringify(JSON.parse(fs.readFileSync(require("path").join(require("path").dirname(src), "budget.json"), "utf8"))))}</template>`; } catch (e) { console.error("no budget.json next to the plan: the savings box stays empty"); }
+const body2 = body + budget;
+
 // encrypt
 // keep the salt of the page already built, so the key (and with it the shared notes and "remember me") survives a rebuild
 let salt = crypto.randomBytes(16), iter = 600000;
@@ -65,7 +71,7 @@ try { const old = JSON.parse(fs.readFileSync(out, "utf8").match(/id="box">(.*?)<
 const iv = crypto.randomBytes(12);
 const key = crypto.pbkdf2Sync(Buffer.from(pass.normalize("NFC")), salt, iter, 32, "sha256");
 const c = crypto.createCipheriv("aes-256-gcm", key, iv);
-const ct = Buffer.concat([c.update(Buffer.from(body, "utf8")), c.final(), c.getAuthTag()]);
+const ct = Buffer.concat([c.update(Buffer.from(body2, "utf8")), c.final(), c.getAuthTag()]);
 const box = { v: 1, kdf: "PBKDF2-SHA256", iter, salt: salt.toString("base64"), iv: iv.toString("base64"), ct: ct.toString("base64") };
 
 // a tile of small pixel stars for the background, always the same

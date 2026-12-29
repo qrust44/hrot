@@ -172,6 +172,85 @@
     .foot .sp { flex: 1; min-width: 10px; }
 
     /* phones: no sidebar; the overview is a board of tiles, a chapter fills the screen with a way back */
+
+    /* the shared savings box */
+    .kasa { --k: 242,193,78; }
+    #v-kasa .vhead .kj { color: rgba(var(--k),.5); }
+    .kx-top { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 14px; }
+    .kx-seg { display: inline-flex; border: 1px solid rgba(255,255,255,.2); }
+    .kx-seg button { border: 0; border-right: 1px solid rgba(255,255,255,.14); padding: 7px 13px; min-width: 44px; }
+    .kx-seg button:last-child { border-right: 0; }
+    .kx-seg button[aria-pressed="true"] { background: rgb(var(--k)); color: #17130a; }
+    .kx-top .sp { flex: 1; }
+    #kx-split[aria-pressed="true"] { border-color: rgb(var(--k)); color: rgb(var(--k)); }
+    .kx-card { position: relative; padding: 20px 20px 16px; background: linear-gradient(160deg, rgba(var(--k),.14), rgba(20,18,30,.88) 60%); border: 1px solid rgba(var(--k),.35); overflow: hidden; }
+    .kx-card::after { content: "貯金"; position: absolute; right: 14px; top: 8px; font: 64px/1 var(--jp); color: rgba(var(--k),.1); pointer-events: none; }
+    .kx-sum { position: relative; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; }
+    .kx-sum .l { width: 100%; font-size: 14px; color: var(--dim); }
+    .kx-sum b { font: 600 clamp(32px, 7vw, 46px)/1.05 "Pixelify", "Plex", sans-serif; color: rgb(var(--k)); letter-spacing: .01em; }
+    .kx-sum span.of { font-size: 14.5px; color: var(--dim); }
+    .kx-bar { position: relative; height: 22px; margin: 18px 0 4px; background: repeating-linear-gradient(90deg, rgba(255,255,255,.06) 0 10px, rgba(255,255,255,.03) 10px 12px); }
+    .kx-bar .seg { position: absolute; top: 0; bottom: 0; transition: left .5s, width .5s; background: repeating-linear-gradient(90deg, rgb(var(--p)) 0 10px, rgba(var(--p),.72) 10px 12px); }
+    .kx-bar .mk { position: absolute; top: -5px; bottom: -5px; width: 2px; background: var(--fg); opacity: .75; }
+    .kx-bar .mk.hi { opacity: .45; }
+    .kx-scale { position: relative; height: 34px; font-size: 12.5px; color: var(--dim); }
+    .kx-scale span { position: absolute; top: 4px; transform: translateX(-50%); white-space: nowrap; text-align: center; line-height: 1.25; }
+    .kx-scale span.r { transform: translateX(-100%); text-align: right; }
+    .kx-scale span.z { transform: none; }
+    .kx-left { position: relative; margin: 8px 0 0; font-size: 15px; }
+    .kx-left b { color: rgb(var(--k)); }
+    .kx-people { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin: 12px 0 0; }
+    .kx-p { --p: 242,193,78; padding: 14px 14px 12px; background: var(--card); border: 1px solid var(--line); border-top: 3px solid rgb(var(--p)); }
+    .kx-p .n { display: flex; align-items: baseline; gap: 8px; font-weight: 600; }
+    .kx-p .n i { width: 10px; height: 10px; background: rgb(var(--p)); flex: none; align-self: center; }
+    .kx-p .n .sh { margin-left: auto; font-weight: 400; font-size: 13px; color: var(--dim); }
+    .kx-p .v { font: 600 26px/1.15 "Pixelify", "Plex", sans-serif; color: rgb(var(--p)); margin: 4px 0 8px; }
+    .kx-p .mini { height: 8px; background: rgba(255,255,255,.07); position: relative; }
+    .kx-p .mini span { position: absolute; inset: 0 auto 0 0; background: rgb(var(--p)); transition: width .5s; }
+    .kx-p small { display: block; margin-top: 6px; font-size: 12.5px; color: var(--dim); line-height: 1.4; }
+    .kx-add { display: grid; grid-template-columns: minmax(0, 170px) minmax(0, 1fr) auto; gap: 8px; margin: 18px 0 6px; padding: 12px; border: 1px dashed rgba(var(--k),.45); background: rgba(var(--k),.04); }
+    .kx-add label { grid-column: 1 / -1; font-size: 14px; color: var(--dim); }
+    .kx-add .amt { display: flex; align-items: stretch; }
+    .kx-add input { font: 15px/1.5 "Plex", system-ui, sans-serif; color: var(--fg); background: rgba(0,0,0,.35); border: 1px solid rgba(255,255,255,.18); padding: 9px 10px; min-width: 0; width: 100%; border-radius: 0; }
+    .kx-add input:focus { outline: none; border-color: rgba(var(--k),.7); }
+    .kx-add .amt input { font-weight: 600; text-align: right; }
+    .kx-add .amt span { display: grid; place-items: center; padding: 0 10px; background: rgba(var(--k),.16); color: rgb(var(--k)); font-weight: 600; border: 1px solid rgba(255,255,255,.18); border-left: 0; }
+    .kx-add button { background: rgb(var(--k)); border-color: rgb(var(--k)); color: #17130a; }
+    .kx-msg { min-height: 20px; font-size: 13.5px; color: #ffb4a8; margin: 0 0 6px; }
+    .kx-msg.ok { color: rgb(var(--k)); }
+    .kx-cats { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+    .kx-cats li { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 4px 10px; align-items: center; padding: 8px 12px; background: var(--card); border-left: 3px solid rgba(var(--k),.25); }
+    .kx-cats li.ok { border-left-color: rgb(var(--k)); }
+    .kx-cats .ck { width: 16px; height: 16px; border: 2px solid rgba(255,255,255,.3); display: grid; place-items: center; font-size: 11px; line-height: 1; }
+    .kx-cats li.ok .ck { background: rgb(var(--k)); border-color: rgb(var(--k)); color: #17130a; }
+    .kx-cats .am { font-size: 13.5px; color: var(--dim); white-space: nowrap; }
+    .kx-cats .mini { grid-column: 2 / -1; height: 5px; background: rgba(255,255,255,.07); position: relative; }
+    .kx-cats .mini span { position: absolute; inset: 0 auto 0 0; background: rgba(var(--k),.85); }
+    .kx-log { list-style: none; margin: 0; padding: 0; background: var(--card); border: 1px solid var(--line); }
+    .kx-log:empty { display: none; }
+    .kx-log li { --p: 242,193,78; display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; gap: 4px 12px; align-items: baseline; padding: 9px 12px; border-bottom: 1px dashed var(--line); }
+    .kx-log li:last-child { border-bottom: 0; }
+    .kx-log .w { color: rgb(var(--p)); font-weight: 600; white-space: nowrap; }
+    .kx-log .w::before { content: ""; display: inline-block; width: 8px; height: 8px; background: rgb(var(--p)); margin-right: 7px; }
+    .kx-log .nt { color: var(--dim); font-size: 14px; overflow-wrap: anywhere; }
+    .kx-log .a { font-weight: 600; white-space: nowrap; text-align: right; }
+    .kx-log .a.neg { color: #ffb4a8; }
+    .kx-log .a small { display: block; font-weight: 400; font-size: 12px; color: var(--dim); }
+    .kx-log .x { padding: 2px 8px; font-size: 13px; color: var(--dim); }
+    .kx-empty { color: var(--dim); font-size: 14.5px; }
+    .kx-note { font-size: 13.5px; color: var(--dim); margin-top: 18px; }
+    .kx-mini { display: block; position: relative; margin: 14px 0 0; max-width: calc(100% - 110px); color: var(--fg); text-decoration: none; font-size: 14px; }
+    .kx-mini .row { display: flex; justify-content: space-between; gap: 10px; color: var(--dim); }
+    .kx-mini .row b { color: #f2c14e; font-weight: 600; }
+    .kx-mini .bar span { background: repeating-linear-gradient(90deg, #f2c14e 0 8px, rgba(242,193,78,.7) 8px 10px); }
+    .kx-mini:hover .row { color: var(--fg); }
+    @media (max-width: 640px) {
+      .kx-add { grid-template-columns: 1fr; }
+      .kx-card { padding: 16px 14px 12px; } .kx-card::after { font-size: 44px; }
+      .kx-log li { grid-template-columns: minmax(0, 1fr) auto auto; } .kx-log .d { grid-column: 1 / -1; }
+      .kx-mini { max-width: none; }
+      .kx-scale span { font-size: 11.5px; }
+    }
     @media (max-width: 900px) {
       .app { grid-template-columns: minmax(0, 1fr); }
       .side { display: none; }
@@ -335,6 +414,7 @@
     ticket:["............", "############", "#....#.....#", "#.##...###.#", ".....#......", "#....#.###.#", "#.##.......#", "#....#.....#", "############", "............", "............", "............"],
     pack:  ["....####....", "...#....#...", "..########..", ".#........#.", ".#.######.#.", ".#.#....#.#.", ".#.######.#.", ".#........#.", ".#........#.", ".#........#.", "..########..", "............"],
     warn:  [".....##.....", ".....##.....", "....####....", "....#..#....", "...##..##...", "...#.##.#...", "..##.##.##..", "..#..##..#..", ".##......##.", ".#...##...#.", "############", "............"],
+    coin:  ["...######...", "..#......#..", ".#..####..#.", "#..#....#..#", "#..#.##.#..#", "#..#.##.#..#", "#..#....#..#", "#...####...#", ".#........#.", "..#......#..", "...######...", "............"],
     book:  ["............", ".####..####.", "#....##....#", "#.##.##.##.#", "#....##....#", "#.##.##.##.#", "#....##....#", "#.##.##.##.#", "#....##....#", ".####..####.", "............", "............"]
   };
   function icon(n) { var d = ""; (ICONS[n] || ICONS.check).forEach(function (r, y) { for (var x = 0; x < r.length; x++) if (r[x] === "#") d += "M" + x + " " + y + "h1v1h-1z"; });
@@ -342,6 +422,7 @@
   var META = [
     ["prehled", "229,72,77", "日本", "torii", "Přehled"],
     ["nastenka", "242,193,78", "共", "chat", "Naše nástěnka"],
+    ["kasa", "242,193,78", "貯金", "coin", "Kasička"],
     ["nez-zacneme", "244,114,182", "始", "check"],
     ["vizum", "229,72,77", "査証", "pass"],
     ["casovy", "129,140,248", "日程", "cal"],
@@ -355,6 +436,119 @@
   ];
   function meta(id) { for (var i = 0; i < META.length; i++) if (id.indexOf(META[i][0]) === 0) return { k: META[i][1], kj: META[i][2], ic: META[i][3], t: META[i][4] }; return { k: "200,200,210", kj: "", ic: "check" }; }
 
+
+  /* ---------- the shared savings box: what each of us puts aside for the trip ----------
+     every amount is its own entry (m:<id> = {czk, cur, amt, who, note, at}), so the box can always be
+     shown as one sum or split by who put in what; the estimate and the rates come inside the encrypted plan */
+  var KB = null, kcur = ls.get("jp28:cur") || "CZK", ksplit = ls.get("jp28:split") === "1";
+  var PAL = ["229,72,77", "45,212,191", "129,140,248", "251,146,60"];
+  var SYM = { CZK: "Kč", EUR: "€", USD: "$" };
+  function rate(c) { return c === "CZK" ? 1 : (KB && KB.rates[c]) || 1; }
+  function money(czk, c, short) { c = c || kcur; var v = czk / rate(c);
+    if (short && Math.abs(v) >= 10000 && c === "CZK") return (Math.round(v / 1000)).toLocaleString("cs-CZ") + " tis. Kč";
+    return new Intl.NumberFormat("cs-CZ", { style: "currency", currency: c, maximumFractionDigits: c === "CZK" ? 0 : (Math.abs(v) < 100 ? 2 : 0), minimumFractionDigits: 0 }).format(v); }
+  function range(lo, hi, c) { c = c || kcur;
+    if (c === "CZK") return Math.round(lo / 1000) + "–" + Math.round(hi / 1000) + " tis. Kč";
+    return money(lo, c).replace(/\s?[€$]/, "") + "–" + money(hi, c); }
+  function entries() { return Object.keys(S).filter(function (k) { return k.indexOf("m:") === 0 && S[k].v && isFinite(S[k].v.czk); })
+    .map(function (k) { return { k: k, v: S[k].v }; }).sort(function (a, b) { return a.v.at - b.v.at; }); }
+  function people(es) { var o = [], seen = {}; es.forEach(function (e) { var w = e.v.who || "?"; if (!seen[w]) { seen[w] = { who: w, sum: 0, col: PAL[o.length % PAL.length] }; o.push(seen[w]); } seen[w].sum += e.v.czk; }); return o; }
+  function parseAmt(t) { t = String(t).replace(/\s|\u00a0/g, "").replace(/(Kč|€|\$|kc|czk|eur|usd)/gi, "").replace(",", "."); if (!/^-?\d+(\.\d+)?$/.test(t)) return NaN; return parseFloat(t); }
+  function kasa(src) {
+    var t = src.querySelector("#kasa-data"); try { KB = JSON.parse(t.innerHTML.replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&")); } catch (e) { KB = null; }
+    var box = el("div", "in kasa"); box.id = "kasa-root";
+    if (!KB) { box.appendChild(el("p", null, "Rozpočet se nenačetl.")); return box; }
+    KB.lo = KB.cats.reduce(function (a, c) { return a + c[1]; }, 0); KB.hi = KB.cats.reduce(function (a, c) { return a + c[2]; }, 0);
+    if (!me) box.appendChild(whoForm("Kdo jsi? U každé částky bude vidět, kdo ji přidal."));
+    box.appendChild(el("p", null, "Sem si zapisujeme peníze, které jsme na cestu dali stranou. Každá částka se uloží i se jménem, takže kasičku jde kdykoli rozdělit a vidět, kolik dal kdo."));
+    var top = el("div", "kx-top"), seg = el("div", "kx-seg"); seg.setAttribute("role", "group"); seg.setAttribute("aria-label", "Měna");
+    ["CZK", "EUR", "USD"].forEach(function (c) { var b = el("button", null, SYM[c]); b.type = "button"; b.dataset.c = c; b.setAttribute("aria-label", { CZK: "Koruny", EUR: "Eura", USD: "Dolary" }[c]);
+      b.addEventListener("click", function () { kcur = c; ls.set("jp28:cur", c); renderKasa(); }); seg.appendChild(b); });
+    var sp = el("button", null, ""); sp.type = "button"; sp.id = "kx-split";
+    sp.addEventListener("click", function () { ksplit = !ksplit; ls.set("jp28:split", ksplit ? "1" : "0"); renderKasa(); });
+    top.appendChild(seg); top.appendChild(el("span", "sp")); top.appendChild(sp); box.appendChild(top);
+    var card = el("div", "kx-card");
+    card.innerHTML = '<div class="kx-sum"><span class="l">Máme našetřeno</span><b id="kx-total"></b><span class="of" id="kx-of"></span></div>' +
+      '<div class="kx-bar" id="kx-bar" role="img"></div><div class="kx-scale" id="kx-scale"></div><p class="kx-left" id="kx-left"></p>';
+    box.appendChild(card);
+    var pp = el("div", "kx-people"); pp.id = "kx-people"; box.appendChild(pp);
+    var f = el("form", "kx-add"); f.innerHTML = '<label for="kx-amt">Přidat do kasičky</label><div class="amt"><input id="kx-amt" inputmode="decimal" autocomplete="off" placeholder="500" aria-label="Částka"><span id="kx-unit"></span></div>' +
+      '<input id="kx-nt" maxlength="80" autocomplete="off" placeholder="Poznámka, třeba „z výplaty“ (nepovinné)" aria-label="Poznámka"><button type="submit">Přidat</button>';
+    var msg = el("p", "kx-msg"); msg.setAttribute("role", "status");
+    f.addEventListener("submit", function (e) { e.preventDefault(); var a = parseAmt($("kx-amt").value);
+      if (!me) { msg.className = "kx-msg"; msg.textContent = "Nejdřív napiš nahoře, kdo jsi."; return; }
+      if (!isFinite(a) || a === 0) { msg.className = "kx-msg"; msg.textContent = "Napiš částku číslem, třeba 500 nebo 1 250. Výběr zpátky se píše s minusem."; return; }
+      var czk = Math.round(a * rate(kcur));
+      put("m:" + uid(), { czk: czk, cur: kcur, amt: a, who: me, note: $("kx-nt").value.trim(), at: Date.now() });
+      $("kx-amt").value = ""; $("kx-nt").value = ""; msg.className = "kx-msg ok"; msg.textContent = (czk < 0 ? "Vybráno " : "Přidáno ") + money(Math.abs(czk), kcur) + "."; });
+    box.appendChild(f); box.appendChild(msg);
+    box.appendChild(el("h2", "h3", "Na co už máme")); var cl = el("ul", "kx-cats"); cl.id = "kx-cats"; box.appendChild(cl);
+    box.appendChild(el("h2", "h3", "Kdo kdy co přidal")); var lg = el("ul", "kx-log"); lg.id = "kx-log"; box.appendChild(lg);
+    var em = el("p", "kx-empty", "Zatím tu nic není. První částka se objeví tady."); em.id = "kx-empty"; box.appendChild(em);
+    var n = el("p", "kx-note"); n.id = "kx-note"; box.appendChild(n);
+    return box;
+  }
+  function renderKasa() {
+    if (!KB || !$("kasa-root")) return;
+    var es = entries(), ps = people(es), tot = es.reduce(function (a, e) { return a + e.v.czk; }, 0), P = KB.people || 2;
+    var lo = KB.lo * P, hi = KB.hi * P, max = Math.max(hi, tot) * 1.04;
+    document.querySelectorAll(".kx-seg button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.c === kcur ? "true" : "false"); });
+    var sp = $("kx-split"); sp.textContent = ksplit ? "Zobrazit dohromady" : "Rozdělit podle nás"; sp.setAttribute("aria-pressed", ksplit ? "true" : "false");
+    $("kx-unit").textContent = SYM[kcur];
+    $("kx-total").textContent = money(tot);
+    $("kx-of").textContent = "z odhadu " + range(lo, hi) + " pro oba";
+    var bar = $("kx-bar"); bar.innerHTML = ""; var x = 0;
+    (ksplit && ps.length ? ps : [{ sum: tot, col: "242,193,78" }]).forEach(function (p) { if (p.sum <= 0) return; var s = el("span", "seg"); s.style.setProperty("--p", p.col);
+      s.style.left = (x / max * 100) + "%"; s.style.width = (p.sum / max * 100) + "%"; x += p.sum; bar.appendChild(s); });
+    [[lo, "lo"], [hi, "hi"]].forEach(function (m) { var i = el("i", "mk " + m[1]); i.style.left = (m[0] / max * 100) + "%"; bar.appendChild(i); });
+    bar.setAttribute("aria-label", "Našetřeno " + money(tot) + " z odhadu " + range(lo, hi));
+    var sc = $("kx-scale"); sc.innerHTML = "";
+    [[0, "0", "z"], [lo, "levnější varianta<br>" + money(lo, null, true), ""], [hi, "dražší varianta<br>" + money(hi, null, true), hi / max > .86 ? "r" : ""]].forEach(function (m) {
+      var s = el("span", m[2]); s.style.left = (m[0] / max * 100) + "%"; s.innerHTML = m[1]; sc.appendChild(s); });
+    var left = $("kx-left");
+    if (tot >= hi) left.innerHTML = "<b>Máme na celou cestu</b>, i na dražší variantu letenek.";
+    else if (tot >= lo) left.innerHTML = "Na levnější variantu máme. Do dražší chybí ještě zhruba <b>" + money(hi - tot) + "</b>.";
+    else left.innerHTML = "Zbývá zhruba <b>" + money(lo - tot) + "</b> až <b>" + money(hi - tot) + "</b>, podle toho, za kolik seženeme letenky.";
+    var pp = $("kx-people"); pp.innerHTML = ""; pp.hidden = !ksplit;
+    if (ksplit) {
+      if (!ps.length) pp.appendChild(el("p", "kx-empty", "Až něco přidáme, uvidíme tady, kolik dal kdo."));
+      ps.forEach(function (p) { var c = el("div", "kx-p"); c.style.setProperty("--p", p.col);
+        var share = tot > 0 ? Math.round(p.sum / tot * 100) : 0, need = Math.max(0, KB.proof - p.sum);
+        c.innerHTML = '<div class="n"><i></i><span></span><span class="sh"></span></div><div class="v"></div><div class="mini"><span></span></div><small></small>';
+        c.querySelector(".n span").textContent = p.who; c.querySelector(".sh").textContent = share + " % kasičky";
+        c.querySelector(".v").textContent = money(p.sum);
+        c.querySelector(".mini span").style.width = Math.min(100, Math.max(0, p.sum / KB.hi * 100)) + "%";
+        c.querySelector("small").textContent = "Na osobu počítáme s " + range(KB.lo, KB.hi) + ". " +
+          (need ? "Na doklad k vízu (" + money(KB.proof) + " na účtu " + KB.proofWhen + ") chybí " + money(need) + "." : "Na doklad k vízu (" + money(KB.proof) + ") už by to stačilo.");
+        pp.appendChild(c); });
+    }
+    // the costs in order, filled by what we have, counted for both of us in the dearer variant
+    var cl = $("kx-cats"); cl.innerHTML = ""; var rest = tot;
+    KB.cats.forEach(function (c) { var need = c[2] * P, got = Math.max(0, Math.min(need, rest)); rest -= got;
+      var li = el("li", got >= need ? "ok" : ""); li.innerHTML = '<span class="ck" aria-hidden="true">' + (got >= need ? "✓" : "") + '</span><span></span><span class="am"></span><span class="mini"><span></span></span>';
+      li.children[1].textContent = c[0]; li.querySelector(".am").textContent = (got >= need ? "" : money(got, null, true) + " z ") + (c[1] === c[2] ? money(need, null, true) : "až " + money(need, null, true));
+      li.querySelector(".mini span").style.width = (got / need * 100) + "%"; cl.appendChild(li); });
+    var lg = $("kx-log"); lg.innerHTML = ""; var cols = {}; ps.forEach(function (p) { cols[p.who] = p.col; });
+    es.slice().reverse().forEach(function (e) { var li = el("li"); li.style.setProperty("--p", cols[e.v.who || "?"]);
+      var d = new Date(e.v.at), a = el("span", "a" + (e.v.czk < 0 ? " neg" : ""), (e.v.czk > 0 ? "+" : "−") + money(Math.abs(e.v.czk)));
+      if (e.v.cur && e.v.cur !== kcur) a.appendChild(el("small", null, "zadáno " + money(Math.abs(e.v.amt) * rate(e.v.cur), e.v.cur).replace(/^-/, "")));
+      li.appendChild(el("span", "w", e.v.who || "?")); li.appendChild(el("span", "nt", (e.v.note ? e.v.note + " · " : "") + d.getDate() + ". " + (d.getMonth() + 1) + ". " + d.getFullYear()));
+      li.appendChild(a);
+      var x = el("button", "x", "×"); x.type = "button"; x.setAttribute("aria-label", "Smazat " + money(e.v.czk));
+      x.addEventListener("click", function () { if (confirm("Smazat " + money(e.v.czk) + " (" + (e.v.who || "?") + ")?")) put(e.k, null); }); li.appendChild(x);
+      lg.appendChild(li); });
+    $("kx-empty").hidden = es.length > 0;
+    $("kx-note").textContent = "Odhad podle kapitoly Rozpočet ke " + KB.asof + ": " + range(KB.lo, KB.hi, "CZK") + " na osobu, bez útraty na výlety. Kvůli inflaci a cenám letenek ho budeme průběžně přepočítávat. " +
+      "Částky se ukládají v korunách; eura a dolary jsou přepočtené kurzem ČNB ke " + KB.rates.date + " (1 € = " + KB.rates.EUR.toLocaleString("cs-CZ") + " Kč, 1 $ = " + KB.rates.USD.toLocaleString("cs-CZ") + " Kč).";
+    if ($("kxm-t")) { $("kxm-t").innerHTML = "<b>" + money(tot) + "</b> z " + range(lo, hi); $("kxm-b").style.width = Math.min(100, tot / hi * 100) + "%"; }
+    [tiles.kasa, navs.kasa].forEach(function (n) { var c = n && n.querySelector(".cnt"); if (c) { c.textContent = es.length ? money(tot, null, true) : ""; c.classList.toggle("all", tot >= hi); } });
+  }
+  function whoForm(label) {
+    var who = el("form", "who"); who.innerHTML = '<label></label><input maxlength="24" autocomplete="nickname" aria-label="Jméno"><button type="submit">Uložit</button>';
+    who.querySelector("label").textContent = label;
+    who.addEventListener("submit", function (e) { e.preventDefault(); var w = who.querySelector("input").value.trim(); if (!w) return; me = w; ls.set(ME, w); document.querySelectorAll("form.who").forEach(function (x) { x.remove(); }); });
+    return who;
+  }
   var doc, views = [], order = [], navs = {}, tiles = {}, heads = {}, cur = "";
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
@@ -433,10 +627,10 @@
     doc = $("doc"); var src = $("src"); src.innerHTML = html;
     $("lock").hidden = true; $("plan").hidden = false; $("out").hidden = false;
     var secs = [].slice.call(src.querySelectorAll("section.ch"));
-    var list = [{ id: "prehled" }, { id: "nastenka" }].concat(secs.slice(1).map(function (s) { return { id: s.id, sec: s }; }));
+    var list = [{ id: "prehled" }, { id: "nastenka" }, { id: "kasa" }].concat(secs.slice(1).map(function (s) { return { id: s.id, sec: s }; }));
     list.forEach(function (it, i) {
       var m = meta(it.id), v = el("div", "view"); v.id = "v-" + it.id; v.style.setProperty("--k", m.k);
-      var title = it.id === "prehled" ? "Přehled" : it.id === "nastenka" ? m.t : it.sec.dataset.title;
+      var title = it.id === "prehled" ? "Přehled" : !it.sec ? m.t : it.sec.dataset.title;
       v.dataset.short = m.t || title.split(":")[0];
       // a bar to go back, on phones
       var bk = el("div", "back"), bb = el("button", null, "← Přehled"); bb.type = "button"; bb.addEventListener("click", function () { location.hash = "prehled"; });
@@ -454,18 +648,20 @@
         hero.appendChild(h1);
         var first = sec0.querySelector("p"); if (first) { first.style.cssText = "font-size:14px;color:var(--dim);position:relative"; hero.appendChild(first); }
         var prog = el("div", "prog"); prog.innerHTML = '<div class="row"><span>Hotovo <b id="pd">0</b> z <b id="pt">0</b> úkolů</span></div><div class="bar"><span id="pb"></span></div>';
-        hero.appendChild(prog); v.appendChild(hero);
+        hero.appendChild(prog);
+        var km = el("a", "kx-mini"); km.href = "#kasa"; km.id = "kxm"; km.innerHTML = '<div class="row"><span>Kasička</span><span id="kxm-t"></span></div><div class="bar"><span id="kxm-b"></span></div>'; hero.appendChild(km);
+        v.appendChild(hero);
         var tl = el("nav", "tiles"); tl.setAttribute("aria-label", "Kapitoly"); tl.id = "tiles"; v.appendChild(tl);
         var nxt = el("div", "next"); nxt.innerHTML = '<h2 class="h3" style="margin-top:0">Na řadě</h2><ul id="nx"></ul>'; v.appendChild(nxt);
         var sum = el("div", "in in-intro"); sum.appendChild(el("h2", "h3", "V kostce"));
         while (sec0.firstChild) sum.appendChild(sec0.firstChild);
         v.appendChild(sum);
+      } else if (it.id === "kasa") {
+        v.appendChild(kasa(src));
       } else if (it.id === "nastenka") {
         var bin = el("div", "in");
         if (!me) {
-          var who = el("form", "who"); who.innerHTML = '<label for="me">Kdo jsi? Ať je vidět, kdo co odškrtl.</label><input id="me" maxlength="24" autocomplete="nickname"><button type="submit">Uložit</button>';
-          who.addEventListener("submit", function (e) { e.preventDefault(); var w = who.querySelector("input").value.trim(); if (!w) return; me = w; ls.set(ME, w); who.remove(); });
-          bin.appendChild(who);
+          bin.appendChild(whoForm("Kdo jsi? Ať je vidět, kdo co odškrtl."));
         }
         bin.appendChild(el("p", null, "Společné místo na všechno, co se nevejde do kapitol. Co tu přidáme nebo odškrtneme, uvidíme oba."));
         bin.appendChild(ours("board", "Společné úkoly a poznámky")); v.appendChild(bin);
@@ -486,7 +682,7 @@
       var a = el("a"); a.href = "#" + it.id; a.style.setProperty("--k", m.k);
       a.innerHTML = '<span class="ic">' + icon(m.ic) + '</span><span></span><span class="cnt"></span>'; a.children[1].textContent = short;
       $("nav").appendChild(a); navs[it.id] = a;
-      if (i === 1) $("nav").appendChild(el("div", "sep"));
+      if (i === 2) $("nav").appendChild(el("div", "sep"));
       if (it.id !== "prehled") {
         var tt = el("a"); tt.href = "#" + it.id; tt.style.setProperty("--k", m.k);
         tt.innerHTML = '<span class="ic">' + icon(m.ic) + '</span><b></b><span class="cnt"></span><span class="kj" aria-hidden="true"></span>';
@@ -496,7 +692,7 @@
     });
     src.remove();
     var side = document.querySelector(".side"); var mp = el("div", "mini"); mp.innerHTML = '<div class="row" style="display:flex;justify-content:space-between;font-size:13px;color:var(--dim)"><span>Hotovo</span><span id="sp2"></span></div><div class="bar"><span id="sb2"></span></div>'; side.appendChild(mp);
-    var _r = render; render = function () { _r(); var d = $("pd").textContent, t = $("pt").textContent; $("sp2").textContent = d + "/" + t; $("sb2").style.width = $("pb").style.width; };
+    var _r = render; render = function () { _r(); renderKasa(); var d = $("pd").textContent, t = $("pt").textContent; $("sp2").textContent = d + "/" + t; $("sb2").style.width = $("pb").style.width; };
     // migrate ticks saved before sharing existed
     try { var old = JSON.parse(ls.get(OLD) || "{}"); Object.keys(old).forEach(function (n) { if (old[n] && !S["t:" + n]) S["t:" + n] = { v: true, t: 1 }; }); ls.del(OLD); keep(); } catch (e) {}
     doc.querySelectorAll("input[data-t]").forEach(function (c) { c.addEventListener("change", function () { put("t:" + c.dataset.t, c.checked); }); });
