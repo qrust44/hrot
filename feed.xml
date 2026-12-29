@@ -5,9 +5,33 @@
   <id>https://hrot.org/</id>
   <link rel="alternate" type="text/html" href="https://hrot.org/changelog.html"/>
   <link rel="self" type="application/atom+xml" href="https://hrot.org/feed.xml"/>
-  <updated>2026-12-29T02:06:00+01:00</updated>
+  <updated>2026-12-29T02:16:00+01:00</updated>
   <author><name>Hrot</name><uri>https://hrot.org/</uri></author>
   <icon>https://hrot.org/assets/ui/hrot-star-192.png</icon>
+  <entry>
+    <title>On a phone, tapping a constellation on the home page opens that one: a constellation near the edge of the…</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-29T02:16/0</id>
+    <link href="https://hrot.org/changelog.html"/>
+    <updated>2026-12-29T02:16:00+01:00</updated>
+    <category term="fix"/>
+    <content type="html">On a phone, tapping a constellation on the home page opens that one: a constellation near the edge of the sky (like Digital Autonomy) used to give way to its neighbour.</content>
+  </entry>
+  <entry>
+    <title>The line of links at the top of the home page is gone, it overlapped the sky on a phone. Everything in it…</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-29T02:16/1</id>
+    <link href="https://hrot.org/changelog.html"/>
+    <updated>2026-12-29T02:16:00+01:00</updated>
+    <category term="fix"/>
+    <content type="html">The line of links at the top of the home page is gone, it overlapped the sky on a phone. Everything in it is in the This site constellation.</content>
+  </entry>
+  <entry>
+    <title>While the map of a section is open on a phone, scrolling moves the map, not the page behind it.</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-29T02:16/2</id>
+    <link href="https://hrot.org/changelog.html"/>
+    <updated>2026-12-29T02:16:00+01:00</updated>
+    <category term="fix"/>
+    <content type="html">While the map of a section is open on a phone, scrolling moves the map, not the page behind it.</content>
+  </entry>
   <entry>
     <title>The home page sky moves by time instead of by frames, so on a slower computer it still arrives on time…</title>
     <id>tag:hrot.org,2026:changelog/2026-12-29T02:06/0</id>
@@ -463,29 +487,5 @@
     <updated>2026-12-26T19:14:00+01:00</updated>
     <category term="new"/>
     <content type="html">&lt;a href="https://hrot.org/projects.html"&gt;Panev&lt;/a&gt; 1.21: the bottom bar stays on every screen, a second tap on Recipes clears the search, cooking can be ended for good, favourites are split by course, an adjusted recipe keeps its place in favourites, and an ingredient you take out leaves the steps too.</content>
-  </entry>
-  <entry>
-    <title>Phone wallpapers have their own mark and colour in the map and on the page, like the other kinds of free…</title>
-    <id>tag:hrot.org,2026:changelog/2026-12-26T16:49/0</id>
-    <link href="https://hrot.org/lab.html#downloads"/>
-    <updated>2026-12-26T16:49:00+01:00</updated>
-    <category term="fix"/>
-    <content type="html">Phone wallpapers have their own mark and colour in the map and on the page, like the other kinds of &lt;a href="https://hrot.org/lab.html#downloads"&gt;free downloads&lt;/a&gt;.</content>
-  </entry>
-  <entry>
-    <title>Three handmade logos: a linocut carved out of a cream block, an embroidered patch for a jacket and chalk…</title>
-    <id>tag:hrot.org,2026:changelog/2026-12-26T16:44/0</id>
-    <link href="https://hrot.org/lab.html#logos"/>
-    <updated>2026-12-26T16:44:00+01:00</updated>
-    <category term="new"/>
-    <content type="html">Three handmade &lt;a href="https://hrot.org/lab.html#logos"&gt;logos&lt;/a&gt;: a linocut carved out of a cream block, an embroidered patch for a jacket and chalk on a wall. The plain trio is gone.</content>
-  </entry>
-  <entry>
-    <title>The phone wallpapers are now in Free downloads too, all nine lock and home screen pairs, with a zip of all…</title>
-    <id>tag:hrot.org,2026:changelog/2026-12-26T13:48/0</id>
-    <link href="https://hrot.org/lab.html#wallpapers"/>
-    <updated>2026-12-26T13:48:00+01:00</updated>
-    <category term="fix"/>
-    <content type="html">The phone wallpapers are now in &lt;a href="https://hrot.org/lab.html#wallpapers"&gt;Free downloads&lt;/a&gt; too, all nine lock and home screen pairs, with a zip of all 18. Tapping a set that was already open no longer closes it, so the pictures don&amp;#39;t vanish on the first tap, in the Lab, the wallpaper maker and everywhere else with sets.</content>
   </entry>
 </feed>

@@ -119,8 +119,10 @@ body.star .foot-av { display: none; }
 /* the map, full screen */
 .st-map { position: fixed; inset: 0; z-index: 70; background: rgba(5,6,12,.95); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); display: grid; place-items: center; opacity: 0; transition: opacity .3s; font: 13px var(--st-dm); }
 .st-map[hidden] { display: none; }
+/* while the map is open, a finger scrolls the map, never the page behind it */
+html.st-lock, html.st-lock body { overflow: hidden !important; overscroll-behavior: none; } .st-map { overscroll-behavior: contain; touch-action: pan-y; }
 .st-map.show { opacity: 1; }
-.st-mapin { max-height: 84vh; overflow: auto; padding: 10px 24px; width: min(560px, 92vw); transform: scale(.97); transition: transform .3s; }
+.st-mapin { max-height: 84vh; max-height: 84dvh; overflow: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding: 10px 24px; width: min(560px, 92vw); transform: scale(.97); transition: transform .3s; }
 .st-map.show .st-mapin { transform: none; }
 .st-mapo { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 0; }
 .st-mapo a { color: rgb(var(--k)) !important; border: 1px solid rgba(var(--k), .4); padding: 5px 10px; text-decoration: none !important; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }

@@ -92,7 +92,7 @@ function measure() { const u = full.w / sky.clientWidth; built.forEach(c => { c.
 /* ---------- the camera: everything eases towards where it should be ---------- */
 /* the sky's width on screen, read once and on resize: reading it every frame made the browser lay the page out again each time */
 let skyW = 0; const SW = () => skyW || (skyW = sky.clientWidth || innerWidth); addEventListener("resize", () => { skyW = 0; });
-const UNIT = () => cam.w / SW(); let lastNear = null, lastU = 0, lastSS = 0;
+const UNIT = () => cam.w / SW(); let pinned = null, lastNear = null, lastU = 0, lastSS = 0;
 function render(now) {
   if (now) cam = { ...goal };
   sky.setAttribute("viewBox", `${cam.x} ${cam.y} ${cam.w} ${cam.h}`);
@@ -109,7 +109,8 @@ function render(now) {
   if (settled || Math.abs(ss / lastSS - 1) > .02) { sky.style.setProperty("--ss", ss.toFixed(4)); lastSS = ss; } sky.style.setProperty("--lo", smooth(1.3, 1.7, k).toFixed(3));
   const co = (1 - smooth(1.04, 1.22, k)) * (1 - Math.min(1, Math.max(0, ...built.map(c => c.tt || 0)) * 2)); center.style.setProperty("--co", co.toFixed(3)); center.style.setProperty("--cs", (1 + (k - 1) * .25).toFixed(3)); center.classList.toggle("off", co < .5);
   // close up: which constellation is in the middle
-  let near = built.find(c => c.dstack.length) || null; if (!near && k > 1.07) { const mx = cam.x + cam.w / 2, my = cam.y + cam.h / 2; const dd = c => Math.hypot(c.fit.mx - mx, c.fit.my - my); near = built.reduce((a, b) => dd(b) < dd(a) ? b : a); }
+  // a constellation you tapped stays the open one, even when the edge of the sky keeps it from the very middle
+  let near = built.find(c => c.dstack.length) || null; if (!near && pinned && k > 1.07) near = pinned; if (!near && k > 1.07) { const mx = cam.x + cam.w / 2, my = cam.y + cam.h / 2; const dd = c => Math.hypot(c.fit.mx - mx, c.fit.my - my); near = built.reduce((a, b) => dd(b) < dd(a) ? b : a); }
   const focusNow = near;
   if (focusNow !== lastNear) { sky.classList.toggle("focus", !!focusNow); built.forEach(c => { c.g.classList.toggle("near", c === focusNow); c.stars.forEach(a => a.setAttribute("tabindex", c === focusNow ? 0 : -1)); }); lastNear = focusNow; }
   sky.style.setProperty("--l2", smooth(1.15, 1.45, k).toFixed(3));
@@ -142,7 +143,7 @@ function tick(t) { raf = 0; const now = t || performance.now(), dt = Math.min(64
   for (const k of ["x", "y", "w", "h"]) { const d = goal[k] - cam[k]; if (Math.abs(d) > eps) { cam[k] += d * f; moving = true; } else cam[k] = goal[k]; }
   render(); const on = moving || render.busy; if (sky._mv !== on) { sky._mv = on; sky.classList.toggle("moving", on); } if (on) raf = requestAnimationFrame(tick); }
 const go = () => { clampGoal(); if (!raf) { lastT = 0; raf = requestAnimationFrame(tick); } };
-function zoomAt(px, py, factor) {   // px, py: a point on the screen that stays where it is
+function zoomAt(px, py, factor) { pinned = null;   // px, py: a point on the screen that stays where it is
   const r = sky.getBoundingClientRect(), fx = (px - r.left) / r.width, fy = (py - r.top) / r.height, X = goal.x + fx * goal.w, Y = goal.y + fy * goal.h;
   goal.w *= factor; goal.h = goal.w * full.h / full.w; goal.x = X - fx * goal.w; goal.y = Y - fy * goal.h;
   const c = lastNear; if (c && !c.dstack.length && factor < 1 && goal.w < c.fit.w) { fitTo(c.fit); hideTip(); return; }
@@ -238,10 +239,10 @@ function deepen(c, n) { const D = deepLayout(c, n); c.dstack.push(D); fitTo(D.fi
 function shallower(c) { c.dstack.pop(); const D = c.dstack[c.dstack.length - 1]; fitTo(D ? D.fit : c.fit); }
 function fitTo(f) { const asp = full.w / full.h, w = f.w, h = w / asp; goal = { x: f.mx - w / 2, y: f.my - h / 2 + h * .04, w, h }; go(); }
 function focusOn(s) {
-  const c = built.find(b => b.s === s); c.dstack = []; fitTo(c.fit); hideTip();
+  const c = built.find(b => b.s === s); c.dstack = []; pinned = c; fitTo(c.fit); hideTip();
   setTimeout(() => { const a = c.stars[0]; if (document.activeElement === c.g) a.focus({ preventScroll: true }); }, 500);
 }
-function whole() { built.forEach(c => c.dstack = []); goal = { ...full }; go(); }
+function whole() { pinned = null; built.forEach(c => c.dstack = []); goal = { ...full }; go(); }
 function back() { const c = built.find(c => c.dstack.length); if (c) shallower(c); else whole(); }
 $("whole").addEventListener("click", back);
 
@@ -270,13 +271,17 @@ sky.addEventListener("pointermove", e => {
   ptr.set(e.pointerId, [e.clientX, e.clientY]);
   if (ptr.size === 2 && pinch) { const [a, b] = [...ptr.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); zoomAt((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, pinch.d / d); pinch.d = d; dragged = true; return; }
   const dx = e.clientX - last[0], dy = e.clientY - last[1]; if (!dragged && Math.hypot(e.clientX - last[0], e.clientY - last[1]) < 5) return;
-  if (!dragged) { dragged = true; sky.setPointerCapture(e.pointerId); sky.classList.add("drag"); }
+  if (!dragged) { dragged = true; pinned = null; sky.setPointerCapture(e.pointerId); sky.classList.add("drag"); }
   if (goal.w < full.w - .5) { const s = goal.w / SW(); goal.x -= dx * s; goal.y -= dy * s; go(); } last = [e.clientX, e.clientY]; hideTip(); });
 const up = e => { ptr.delete(e.pointerId); if (ptr.size < 2) pinch = null; sky.classList.remove("drag"); };
 sky.addEventListener("pointerup", up); sky.addEventListener("pointercancel", up);
 sky.addEventListener("click", e => {
   if (dragged) { e.preventDefault(); return; }
-  const k = full.w / cam.w, star = e.target.closest(".star"), cons = e.target.closest(".cons");
+  const k = full.w / cam.w, star = e.target.closest(".star");
+  // the invisible areas around the constellations overlap on a narrow screen, so a tap goes to the one whose middle is nearest
+  let cons = e.target.closest(".cons");
+  if (cons && !star) { let bd = Infinity; sky.querySelectorAll(".cons > .hit").forEach(h => { const r = h.getBoundingClientRect(), d = Math.hypot(e.clientX - (r.left + r.width / 2), e.clientY - (r.top + r.height / 2)) / Math.max(1, r.width);
+    if (e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom && d < bd) { bd = d; cons = h.parentNode; } }); }
   if (star && e.pointerType !== "mouse" && (!lastNear || lastNear.s !== star.dataset.s || lastNear.tt < .85)) { e.preventDefault(); focusOn(star.dataset.s); return; }   // a finger on a far star: come closer first
   if (star && star.classList.contains("more") && lastNear && lastNear.s === star.dataset.s && lastNear.tt > .85) { const c = lastNear, D = c.dstack[c.dstack.length - 1];
     if (!D || D.n !== star.dataset.n) { e.preventDefault(); if (D && !D.set.has(star.dataset.n)) c.dstack = c.dstack.filter(x => x.n !== star.dataset.n && (x.set.has(star.dataset.n) || x === c.dstack[0] && false)); deepen(c, star.dataset.n); return; } }

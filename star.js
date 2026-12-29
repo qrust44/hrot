@@ -71,8 +71,8 @@
   b.appendChild(map);
   const fab = document.createElement("button"); fab.type = "button"; fab.className = "st-fab"; fab.innerHTML = `<svg viewBox="0 0 8 8" aria-hidden="true"><path d="${STAR}"/></svg>Map`; b.appendChild(fab);
   let back = null;
-  const openMap = () => { back = document.activeElement; map.hidden = false; requestAnimationFrame(() => map.classList.add("show")); map.querySelector(".st-close").focus(); };
-  const closeMap = () => { map.classList.remove("show"); setTimeout(() => { map.hidden = true; }, 300); if (back && back.focus) back.focus(); };
+  const openMap = () => { back = document.activeElement; document.documentElement.classList.add("st-lock"); map.hidden = false; requestAnimationFrame(() => map.classList.add("show")); map.querySelector(".st-close").focus(); };
+  const closeMap = () => { document.documentElement.classList.remove("st-lock"); map.classList.remove("show"); setTimeout(() => { map.hidden = true; }, 300); if (back && back.focus) back.focus(); };
   hdr.querySelector(".st-mapb").onclick = openMap; fab.onclick = openMap; map.querySelector(".st-close").onclick = closeMap;
   map.addEventListener("click", e => { if (e.target === map || e.target.closest("a")) closeMap(); });
   addEventListener("keydown", e => { if (e.key === "Escape" && !map.hidden) closeMap(); });
