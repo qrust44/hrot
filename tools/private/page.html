@@ -321,7 +321,12 @@
     .kx-mini:hover .row { color: var(--fg); }
 
     /* ===== the look: a travel notebook in ink on indigo — washi grain, brush, red seals; no glow, no cards ===== */
-    :root { --bg: #0f0d0c; --red: #d8343a; --c: 216,52,58; --shu: #d8343a; --ink: rgba(239,233,220,.14); --paper: rgba(239,233,220,.028); }
+    :root { --bg: #0f0d0c; --red: #d8343a; --c: 216,52,58; --shu: #d8343a; --ink: rgba(239,233,220,.14); --paper: #1b1816; --card: #1b1816; }
+    /* everything that carries content is solid: the sky shows only around it */
+    html body .tiles a:hover { background: linear-gradient(rgba(var(--k),.08), rgba(var(--k),.08)), var(--paper) !important; }
+    html body .ours, html body .kx-add, html body .who, html body .pn a, html body .cl-gone li, html body .kx-card { background: var(--paper); }
+    html body .cl-g { background: linear-gradient(rgba(var(--c),.05), rgba(var(--c),.05)), var(--paper); }
+    html body .tw:has(table:not(.kv)) { background: var(--paper); }
     html body::before { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .95 0 0 0 0 .85 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"), __STARS__, linear-gradient(180deg, #0f0d0c, #14110f 60%, #0f0d0c); background-size: 220px 220px, auto, auto; }
     html body .lock form, html body .next, html body .tw, html body .kx-log, html body .kx-p, html body .kx-cats li { background: var(--paper); }
     html body .lock .sun, html body .side .ttl i { border-radius: 0; box-shadow: none; }
