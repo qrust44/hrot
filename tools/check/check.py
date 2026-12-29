@@ -100,10 +100,11 @@ for p, old in before.items():
         open(p, "w", encoding="utf8").write(old)
 
 # the site map's stars (sky.html) know every page
-old = open("sky-data.js", encoding="utf8").read() if os.path.exists("sky-data.js") else ""
+olds = {f: (open(f, encoding="utf8").read() if os.path.exists(f) else "") for f in ("sky-data.js", "home-sky-data.js")}
 subprocess.run([sys.executable, "tools/sky/make.py"], capture_output=True)
-if open("sky-data.js", encoding="utf8").read() != old:
-    bad("sky-data.js is out of date: run python3 tools/sky/make.py"); open("sky-data.js", "w", encoding="utf8").write(old)
+for f, old in olds.items():
+    if open(f, encoding="utf8").read() != old:
+        bad(f"{f} is out of date: run python3 tools/sky/make.py"); open(f, "w", encoding="utf8").write(old)
 
 # SITE_VER = newest changelog date
 newest = max(re.findall(r'<time datetime="(\d{4}-\d\d-\d\d)', before["changelog.html"]))

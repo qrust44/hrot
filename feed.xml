@@ -5,9 +5,25 @@
   <id>https://hrot.org/</id>
   <link rel="alternate" type="text/html" href="https://hrot.org/changelog.html"/>
   <link rel="self" type="application/atom+xml" href="https://hrot.org/feed.xml"/>
-  <updated>2026-12-28T23:33:00+01:00</updated>
+  <updated>2026-12-29T01:11:00+01:00</updated>
   <author><name>Hrot</name><uri>https://hrot.org/</uri></author>
   <icon>https://hrot.org/assets/ui/hrot-star-192.png</icon>
+  <entry>
+    <title>Version 2.0.0: the site is a night sky. The home page opens with the Hrot star, and every section is a…</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-29T01:11/0</id>
+    <link href="https://hrot.org/index.html"/>
+    <updated>2026-12-29T01:11:00+01:00</updated>
+    <category term="new"/>
+    <content type="html">Version 2.0.0: the site is a night sky. The &lt;a href="https://hrot.org/index.html"&gt;home page&lt;/a&gt; opens with the Hrot star, and every section is a constellation around it: scroll or tap one to see its chapters and pages, and again to look inside a part.</content>
+  </entry>
+  <entry>
+    <title>Every other page has the same sky: a path of stars at the top shows where you are, the section sits on the…</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-29T01:11/1</id>
+    <link href="https://hrot.org/changelog.html"/>
+    <updated>2026-12-29T01:11:00+01:00</updated>
+    <category term="new"/>
+    <content type="html">Every other page has the same sky: a path of stars at the top shows where you are, the section sits on the side as a small constellation that lights up as you read, and each chapter is a star on a line down the text.</content>
+  </entry>
   <entry>
     <title>A site map as a night sky: every page is a star, every section a constellation, and the pages you have…</title>
     <id>tag:hrot.org,2026:changelog/2026-12-28T23:33/0</id>
@@ -471,21 +487,5 @@
     <updated>2026-12-24T15:30:00+01:00</updated>
     <category term="new"/>
     <content type="html">&lt;a href="https://panev.hrot.org/"&gt;Panev&lt;/a&gt; 1.17.0 offers quick categories as soon as you tap the search box (sweet or savoury, breakfast, lunch, dinner or other), groups the features in Settings into four clear sections, keeps the tap feedback on for everyone, and every one of the 827 recipes has been reread so the Czech steps are clear.</content>
-  </entry>
-  <entry>
-    <title>Panev 1.16.1 sets the letters of the logo in a lighter weight so they match the pan, tells neighbouring…</title>
-    <id>tag:hrot.org,2026:changelog/2026-12-24T14:40/0</id>
-    <link href="https://panev.hrot.org/"/>
-    <updated>2026-12-24T14:40:00+01:00</updated>
-    <category term="fix"/>
-    <content type="html">&lt;a href="https://panev.hrot.org/"&gt;Panev&lt;/a&gt; 1.16.1 sets the letters of the logo in a lighter weight so they match the pan, tells neighbouring surfaces apart even more, shows the full nutrition box only when you turn it on, and rewrites the imam bayıldı steps so they make sense.</content>
-  </entry>
-  <entry>
-    <title>Panev 1.16.0 is easier to read: in the dark look a recipe’s ingredients and steps sit on light cookbook…</title>
-    <id>tag:hrot.org,2026:changelog/2026-12-24T13:55/0</id>
-    <link href="https://panev.hrot.org/"/>
-    <updated>2026-12-24T13:55:00+01:00</updated>
-    <category term="new"/>
-    <content type="html">&lt;a href="https://panev.hrot.org/"&gt;Panev&lt;/a&gt; 1.16.0 is easier to read: in the dark look a recipe’s ingredients and steps sit on light cookbook pages, nutrition and rating on cast iron, and the tip in bright paprika, so the screen no longer melts into one colour. Each screen has one bright main button, section titles are underlined and the open tab is filled in. The pan in the logo is also a little bolder.</content>
   </entry>
 </feed>

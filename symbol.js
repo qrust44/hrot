@@ -82,12 +82,14 @@ if (!window.QR_CATS) document.documentElement.classList.add("no-cats");
 try { localStorage.removeItem("qr:theme"); localStorage.removeItem("qr:lang"); } catch (e) {}
 /* Version line in every footer: which version of hrot.org this is and where the code is. Just the version, no state (Hrot's wish).
    SITE_VER is the date of the latest change; bump it with every change (Hrot's rule, with the changelog and sw.js). */
-var SITE_VER = "2026.12.28";
+var SITE_VER = "2026.12.29";
+/* SITE_REL is the release: 2.0.0 is the night-sky site (Hrot's call). Bump it by hand for a new look or a big change. */
+var SITE_REL = "2.0.0";
 document.addEventListener("DOMContentLoaded", function () {
   document.querySelectorAll(".site-footer .colophon").forEach(function (c) {
     if (c.querySelector(".ver")) return;
     var s = document.createElement("span"); s.className = "ver";
-    s.innerHTML = 'Version ' + SITE_VER + ' · <a href="changelog.html">What\'s new</a> · <a href="feed.xml">RSS</a> · <a href="https://github.com/qrust44/hrot" rel="noopener">Code on GitHub</a>';
+    s.innerHTML = 'Version ' + SITE_REL + ' (' + SITE_VER + ') · <a href="changelog.html">What\'s new</a> · <a href="feed.xml">RSS</a> · <a href="https://github.com/qrust44/hrot" rel="noopener">Code on GitHub</a>';
     c.insertBefore(s, c.firstChild);
   });
 });

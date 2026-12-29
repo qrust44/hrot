@@ -23,114 +23,30 @@
   <meta property="og:image:alt" content="Hi, I'm Hrot. I don't trust. I verify.">
   <meta name="twitter:card" content="summary_large_image">
   <!-- /share preview -->
-  <meta name="theme-color" content="#0b0b0b">
-  <script src="symbol.js"></script>
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="refresh.css">
-  <link rel="stylesheet" href="bit.css">
-  <link rel="stylesheet" href="mono.css">
+  <meta name="theme-color" content="#070810">
+    <script src="symbol.js"></script>
+  <link rel="stylesheet" href="home-sky.css">
 </head>
-<body data-sec="home">
+<body class="intro" data-sec="home">
 
-
-<header class="site-header">
-  <div class="wrap">
-    <a class="brand" href="index.html" data-nick>Hrot</a>
-    <nav aria-label="Main">
-      <ul>
-        <li><a href="index.html" aria-current="page">Home</a></li>
-        <li><a href="digital-autonomy.html">Digital Autonomy</a></li>
-        <li><a href="web-development.html">Development</a></li>
-        <li><a href="bitcoin-monero.html">Bitcoin &amp; Monero</a></li>
-        <li><a href="research.html">Research &amp; Writing</a></li>
-        <li><a href="lab.html">Lab</a></li>
-        <li><a href="contact.html">Contact</a></li>
-      </ul>
-    </nav>
-  </div>
-</header>
-
-<main>
-  <div class="wrap page">
-    <div class="content" data-title="Hrot">
-      <figure class="sec-art hx-art">
-        <img src="assets/px/desk.png" width="1200" height="308" alt="A pixel drawing of my desk by the window at dusk, in silhouette against a big setting sun: an old computer typing away, a keyboard and a mouse, a phone, a steaming mug, a desk lamp and a cactus. On the walls, a clock, a shelf with a toy rocket and a shelf of games; a plant hangs in the corner of the window.">
-      </figure>
-      <h1><span data-nick>Hrot</span><span class="dot">.</span></h1>
-      <p class="lead">Hi, I'm Hrot. Here you'll find <b class="hl">the software I use, the tools I make and the things I write</b>, from Linux and privacy to Bitcoin, websites and political philosophy.</p>
-      <p class="intro-txt intro-one">I'm not an IT guy, but I've always been into <b class="hl">operating systems, apps, privacy, security and freedom</b>, and I like trying things until they work the way I want. A website exactly the way I imagined it was always my dream, and AI made it possible: it writes the code, I decide what goes here and how it works, and I test it until it's right. What I figure out ends up here, so you don't have to dig through it yourself.</p>
-      <p class="intro-go"><a href="stack.html">My stack</a><a href="save-media.html">Save video &amp; audio</a><a href="linux-quiz.html">Which Linux?</a></p>
-      <ul class="places" id="where">
-        <li class="sec-da" data-ico="cabin"><a href="digital-autonomy.html"><b>Digital Autonomy</b><span>My stack, how-tos and tools. Open source, privacy, and getting away from tracking.</span></a></li>
-        <li class="sec-web" data-ico="town"><a href="web-development.html"><b>Development</b><span>What I build and how: apps, games, browser extensions and website designs. I design and test, AI writes the code.</span></a></li>
-        <li class="sec-btc" data-ico="coin"><a href="bitcoin-monero.html"><b>Bitcoin &amp; Monero</b><span>Why both, how to keep your own coins, and the Czech tax rules.</span></a></li>
-        <li class="sec-res" data-ico="tree"><a href="research.html"><b>Research &amp; Writing</b><span>Practical guides, and my thesis on animal rights without a state.</span></a></li>
-        <li class="sec-lab" data-ico="dome"><a href="lab.html"><b>Lab</b><span>Makers, toys, free downloads and sites I use.</span></a></li>
-        <li class="sec-con" data-ico="lighthouse"><a href="contact.html"><b>Contact</b><span>Signal, email, profiles, my PGP key, and how to support the site.</span></a></li>
-      </ul>
-
-      <h2 id="me">Who I am</h2>
-      <div class="me-row">
-        <img class="me-av" src="assets/px/me-big.png" width="536" height="536" alt="My avatar: a pixel star-shaped cross with an eye">
-        <div>
-          <p>I care about freedom, and online that mostly means privacy and being in charge of my own data. I'd rather check things than take anyone's word for them, and I would like to help other people do the same. I use Linux and a Mac, keep my own keys and use open source where it works, because I don't like asking permission to use what's mine.</p>
-          <p>Everything on this site is free and it will stay that way, because I like free access to information. Copy it, share it, change it. If you like something I make and want to give something back, you can <a href="contact.html#support">support me</a>. And I play, watch and listen to way too much. Some of it is hidden here, so if you notice it, you're my kind of person.</p>
-        </div>
-      </div>
-
-
-      <h2 id="useful">Most useful</h2>
-      <p>The most useful tools and pages, in the order of the sections.</p>
-      <ul class="useful">
-        <li class="sec-da"><a href="exit-plan.html"><b>Exit plan</b><span>Off Windows or Google, step by step.</span><i aria-hidden="true">→</i></a></li>
-        <li class="sec-da"><a href="linux-quiz.html"><b>Which Linux?</b><span>A quiz that picks one for you.</span><i aria-hidden="true">→</i></a></li>
-        <li class="sec-da"><a href="accounts.html"><b>Account cleanup</b><span>Find old accounts and close them.</span><i aria-hidden="true">→</i></a></li>
-        <li class="sec-da"><a href="photo-check.html"><b>Photo check</b><span>What a photo says about you, like where you took it.</span><i aria-hidden="true">→</i></a></li>
-        <li class="sec-da"><a href="what-sites-see.html"><b>What sites see</b><span>What your browser gives away without asking.</span><i aria-hidden="true">→</i></a></li>
-        <li class="sec-da"><a href="secret-note.html"><b>Secret note</b><span>Lock a message or a file with a password.</span><i aria-hidden="true">→</i></a></li>
-        <li class="sec-da"><a href="takeout.html"><b>Google Photos, fixed</b><span>Your photos back with the right dates.</span><i aria-hidden="true">→</i></a></li>
-        <li class="sec-btc"><a href="planner.html"><b>Time-test planner</b><span>Which coins are tax-free in Czechia, and when.</span><i aria-hidden="true">→</i></a></li>
-        <li class="sec-btc"><a href="inheritance.html"><b>A letter for my heirs</b><span>So your coins don't die with you.</span><i aria-hidden="true">→</i></a></li>
-      </ul>
-
-      <h2 id="new">What's new</h2>
-      <p>The site keeps changing. These are the latest bits, straight from the changelog.</p>
-      <ul class="news" id="news"><li class="news-wait"><a href="changelog.html">See what changed lately</a></li></ul>
-      <p class="muted"><a href="changelog.html">The whole changelog</a></p>
-    </div>
-  </div>
-</main>
-
-<footer class="site-footer">
-  <div class="wrap">
-    <span class="foot-me"><img class="foot-av" src="assets/px/me.png" width="48" height="48" alt=""><span>Built by <span data-nick>Hrot</span> and Claude · No rights reserved</span></span>
-    <nav class="foot-nav" aria-label="This site"><a href="site.html">This site</a><a href="sky.html">Site map</a><a href="colophon.html">How it's made</a><a href="projects.html">Projects</a><a href="changelog.html">Changelog</a><a href="mirrors.html">Mirrors</a><a href="glossary.html">Glossary</a></nav>
-    <p class="colophon"><span class="kbd-hint">Press <kbd>?</kbd> for shortcuts.</span></p>
-  </div>
-</footer>
-
-<script src="i18n.js"></script>
-<script src="i18n-run.js"></script>
-<script src="script.js"></script>
-<script src="deco.js"></script>
-  <script src="yarn.js"></script>
-<script src="tree.js"></script>
-<script src="go.js"></script>
-<script src="side.js"></script>
-<script src="fx.js"></script>
-<script src="nav.js"></script>
-<script src="terminal.js"></script>
-<script src="eggs.js"></script>
-<script src="glossary.js"></script>
-<script src="download.js"></script>
-<script src="home.js"></script>
-<script src="news.js"></script>
-<script src="keys.js"></script>
-<script src="seasonal.js"></script>
+<div id="back"></div>
+<svg id="dust" aria-hidden="true"></svg>
+<div id="glow"></div>
+<svg id="sky" role="group" aria-label="The site as a night sky. Each constellation is a section: scroll or pinch over one to look closer."></svg>
+<div id="center">
+  <div class="brand"><svg id="logo" viewBox="0 0 130 130" shape-rendering="crispEdges" aria-hidden="true"><path fill="#ffc82e" d="M64 6h1v1h-1zM64 7h1v1h-1zM64 8h1v1h-1zM64 9h1v1h-1zM64 10h1v1h-1zM64 11h1v1h-1zM64 12h1v1h-1zM64 13h2v1h-2zM80 13h1v1h-1zM99 13h1v1h-1zM30 14h1v1h-1zM49 14h1v1h-1zM63 14h3v1h-3zM79 14h1v1h-1zM98 14h1v1h-1zM31 15h1v1h-1zM63 15h3v1h-3zM79 15h1v1h-1zM97 15h1v1h-1zM33 16h1v1h-1zM50 16h1v1h-1zM63 16h3v1h-3zM78 16h1v1h-1zM96 16h1v1h-1zM34 17h1v1h-1zM51 17h1v1h-1zM63 17h4v1h-4zM78 17h1v1h-1zM94 17h2v1h-2zM35 18h1v1h-1zM51 18h1v1h-1zM63 18h4v1h-4zM77 18h1v1h-1zM93 18h2v1h-2zM36 19h1v1h-1zM52 19h1v1h-1zM62 19h5v1h-5zM77 19h1v1h-1zM92 19h1v1h-1zM37 20h2v1h-2zM52 20h1v1h-1zM62 20h5v1h-5zM76 20h1v1h-1zM91 20h1v1h-1zM38 21h2v1h-2zM53 21h1v1h-1zM62 21h6v1h-6zM76 21h1v1h-1zM89 21h2v1h-2zM39 22h2v1h-2zM53 22h1v1h-1zM61 22h7v1h-7zM75 22h1v1h-1zM88 22h2v1h-2zM41 23h1v1h-1zM54 23h1v1h-1zM61 23h7v1h-7zM74 23h2v1h-2zM87 23h2v1h-2zM42 24h2v1h-2zM54 24h1v1h-1zM61 24h7v1h-7zM74 24h1v1h-1zM86 24h2v1h-2zM43 25h2v1h-2zM55 25h1v1h-1zM61 25h8v1h-8zM73 25h2v1h-2zM85 25h1v1h-1zM44 26h2v1h-2zM55 26h2v1h-2zM60 26h9v1h-9zM73 26h1v1h-1zM83 26h2v1h-2zM45 27h2v1h-2zM56 27h1v1h-1zM60 27h9v1h-9zM82 27h2v1h-2zM46 28h2v1h-2zM60 28h10v1h-10zM81 28h2v1h-2zM48 29h2v1h-2zM59 29h11v1h-11zM80 29h2v1h-2zM49 30h2v1h-2zM59 30h11v1h-11zM78 30h3v1h-3zM50 31h2v1h-2zM59 31h12v1h-12zM77 31h2v1h-2zM51 32h2v1h-2zM58 32h13v1h-13zM76 32h2v1h-2zM52 33h2v1h-2zM58 33h14v1h-14zM75 33h2v1h-2zM57 34h15v1h-15zM55 35h19v1h-19zM52 36h25v1h-25zM49 37h15v1h-15zM69 37h12v1h-12zM45 38h15v1h-15zM72 38h12v1h-12zM41 39h18v1h-18zM63 39h5v1h-5zM74 39h14v1h-14zM37 40h20v1h-20zM62 40h4v1h-4zM76 40h17v1h-17zM32 41h24v1h-24zM62 41h4v1h-4zM69 41h1v1h-1zM76 41h22v1h-22zM25 42h30v1h-30zM62 42h8v1h-8zM75 42h29v1h-29zM25 43h29v1h-29zM62 43h8v1h-8zM74 43h30v1h-30zM32 44h22v1h-22zM62 44h8v1h-8zM73 44h25v1h-25zM37 45h17v1h-17zM63 45h6v1h-6zM72 45h21v1h-21zM41 46h14v1h-14zM64 46h3v1h-3zM71 46h17v1h-17zM45 47h12v1h-12zM69 47h15v1h-15zM49 48h11v1h-11zM66 48h15v1h-15zM52 49h25v1h-25zM55 50h19v1h-19zM56 51h17v1h-17zM52 52h2v1h-2zM56 52h17v1h-17zM75 52h2v1h-2zM51 53h2v1h-2zM56 53h17v1h-17zM76 53h2v1h-2zM50 54h2v1h-2zM57 54h16v1h-16zM77 54h2v1h-2zM49 55h2v1h-2zM57 55h15v1h-15zM78 55h3v1h-3zM48 56h2v1h-2zM57 56h15v1h-15zM80 56h2v1h-2zM46 57h2v1h-2zM57 57h15v1h-15zM81 57h2v1h-2zM45 58h2v1h-2zM56 58h16v1h-16zM82 58h2v1h-2zM44 59h2v1h-2zM55 59h2v1h-2zM58 59h14v1h-14zM73 59h1v1h-1zM83 59h2v1h-2zM43 60h2v1h-2zM55 60h1v1h-1zM58 60h13v1h-13zM73 60h2v1h-2zM85 60h1v1h-1zM42 61h1v1h-1zM54 61h1v1h-1zM58 61h13v1h-13zM74 61h1v1h-1zM86 61h1v1h-1zM41 62h1v1h-1zM54 62h1v1h-1zM58 62h13v1h-13zM74 62h2v1h-2zM87 62h2v1h-2zM40 63h1v1h-1zM53 63h1v1h-1zM58 63h13v1h-13zM75 63h1v1h-1zM88 63h2v1h-2zM38 64h2v1h-2zM53 64h1v1h-1zM59 64h12v1h-12zM76 64h1v1h-1zM90 64h1v1h-1zM37 65h2v1h-2zM52 65h1v1h-1zM59 65h11v1h-11zM76 65h1v1h-1zM91 65h1v1h-1zM36 66h1v1h-1zM52 66h1v1h-1zM59 66h11v1h-11zM77 66h1v1h-1zM92 66h1v1h-1zM35 67h1v1h-1zM51 67h1v1h-1zM59 67h11v1h-11zM77 67h1v1h-1zM93 67h1v1h-1zM34 68h1v1h-1zM51 68h1v1h-1zM59 68h11v1h-11zM78 68h1v1h-1zM60 69h10v1h-10zM78 69h1v1h-1zM60 70h10v1h-10zM60 71h9v1h-9zM60 72h9v1h-9zM60 73h9v1h-9zM60 74h9v1h-9zM61 75h8v1h-8zM61 76h8v1h-8zM61 77h7v1h-7zM61 78h7v1h-7zM61 79h7v1h-7zM61 80h7v1h-7zM61 81h7v1h-7zM62 82h6v1h-6zM62 83h6v1h-6zM62 84h5v1h-5zM62 85h5v1h-5zM62 86h5v1h-5zM62 87h5v1h-5zM62 88h5v1h-5zM63 89h4v1h-4zM63 90h4v1h-4zM63 91h4v1h-4zM63 92h3v1h-3zM63 93h3v1h-3zM63 94h3v1h-3zM63 95h3v1h-3zM63 96h3v1h-3zM63 97h3v1h-3zM63 98h3v1h-3zM64 99h2v1h-2zM64 100h2v1h-2zM64 101h2v1h-2zM64 102h2v1h-2zM64 103h1v1h-1zM64 104h1v1h-1zM64 105h1v1h-1zM64 106h1v1h-1zM64 107h1v1h-1zM64 108h1v1h-1zM64 109h1v1h-1zM64 110h1v1h-1zM64 111h1v1h-1zM64 112h1v1h-1zM64 113h1v1h-1zM64 114h1v1h-1zM64 115h1v1h-1zM64 116h1v1h-1zM64 117h1v1h-1zM64 118h1v1h-1zM64 119h1v1h-1zM64 120h1v1h-1zM64 121h1v1h-1zM64 122h1v1h-1zM64 123h1v1h-1z"/></svg><h1 aria-label="Hrot."><span class="ch" aria-hidden="true">H</span><span class="ch" aria-hidden="true">r</span><span class="ch" aria-hidden="true">o</span><span class="ch" aria-hidden="true">t</span><span class="ch dot" aria-hidden="true">.</span><span class="cur" aria-hidden="true"></span></h1></div>
+  <p class="lead">Hi, I'm Hrot. Here you'll find <b>the software I use, the tools I make and the things I write</b>, from Linux and privacy to Bitcoin, websites and political philosophy.</p>
+  <ul class="go"><li><a class="main" href="web-development.html">See what I make</a></li><li><a href="contact.html">Get in touch</a></li></ul>
+</div>
+<p class="hint" id="hint">Every constellation is a part of the site. Scroll over one to look closer.</p>
+<svg id="fly" viewBox="0 0 130 130" shape-rendering="crispEdges" aria-hidden="true"><path fill="#ffc82e" d="M64 6h1v1h-1zM64 7h1v1h-1zM64 8h1v1h-1zM64 9h1v1h-1zM64 10h1v1h-1zM64 11h1v1h-1zM64 12h1v1h-1zM64 13h2v1h-2zM80 13h1v1h-1zM99 13h1v1h-1zM30 14h1v1h-1zM49 14h1v1h-1zM63 14h3v1h-3zM79 14h1v1h-1zM98 14h1v1h-1zM31 15h1v1h-1zM63 15h3v1h-3zM79 15h1v1h-1zM97 15h1v1h-1zM33 16h1v1h-1zM50 16h1v1h-1zM63 16h3v1h-3zM78 16h1v1h-1zM96 16h1v1h-1zM34 17h1v1h-1zM51 17h1v1h-1zM63 17h4v1h-4zM78 17h1v1h-1zM94 17h2v1h-2zM35 18h1v1h-1zM51 18h1v1h-1zM63 18h4v1h-4zM77 18h1v1h-1zM93 18h2v1h-2zM36 19h1v1h-1zM52 19h1v1h-1zM62 19h5v1h-5zM77 19h1v1h-1zM92 19h1v1h-1zM37 20h2v1h-2zM52 20h1v1h-1zM62 20h5v1h-5zM76 20h1v1h-1zM91 20h1v1h-1zM38 21h2v1h-2zM53 21h1v1h-1zM62 21h6v1h-6zM76 21h1v1h-1zM89 21h2v1h-2zM39 22h2v1h-2zM53 22h1v1h-1zM61 22h7v1h-7zM75 22h1v1h-1zM88 22h2v1h-2zM41 23h1v1h-1zM54 23h1v1h-1zM61 23h7v1h-7zM74 23h2v1h-2zM87 23h2v1h-2zM42 24h2v1h-2zM54 24h1v1h-1zM61 24h7v1h-7zM74 24h1v1h-1zM86 24h2v1h-2zM43 25h2v1h-2zM55 25h1v1h-1zM61 25h8v1h-8zM73 25h2v1h-2zM85 25h1v1h-1zM44 26h2v1h-2zM55 26h2v1h-2zM60 26h9v1h-9zM73 26h1v1h-1zM83 26h2v1h-2zM45 27h2v1h-2zM56 27h1v1h-1zM60 27h9v1h-9zM82 27h2v1h-2zM46 28h2v1h-2zM60 28h10v1h-10zM81 28h2v1h-2zM48 29h2v1h-2zM59 29h11v1h-11zM80 29h2v1h-2zM49 30h2v1h-2zM59 30h11v1h-11zM78 30h3v1h-3zM50 31h2v1h-2zM59 31h12v1h-12zM77 31h2v1h-2zM51 32h2v1h-2zM58 32h13v1h-13zM76 32h2v1h-2zM52 33h2v1h-2zM58 33h14v1h-14zM75 33h2v1h-2zM57 34h15v1h-15zM55 35h19v1h-19zM52 36h25v1h-25zM49 37h15v1h-15zM69 37h12v1h-12zM45 38h15v1h-15zM72 38h12v1h-12zM41 39h18v1h-18zM63 39h5v1h-5zM74 39h14v1h-14zM37 40h20v1h-20zM62 40h4v1h-4zM76 40h17v1h-17zM32 41h24v1h-24zM62 41h4v1h-4zM69 41h1v1h-1zM76 41h22v1h-22zM25 42h30v1h-30zM62 42h8v1h-8zM75 42h29v1h-29zM25 43h29v1h-29zM62 43h8v1h-8zM74 43h30v1h-30zM32 44h22v1h-22zM62 44h8v1h-8zM73 44h25v1h-25zM37 45h17v1h-17zM63 45h6v1h-6zM72 45h21v1h-21zM41 46h14v1h-14zM64 46h3v1h-3zM71 46h17v1h-17zM45 47h12v1h-12zM69 47h15v1h-15zM49 48h11v1h-11zM66 48h15v1h-15zM52 49h25v1h-25zM55 50h19v1h-19zM56 51h17v1h-17zM52 52h2v1h-2zM56 52h17v1h-17zM75 52h2v1h-2zM51 53h2v1h-2zM56 53h17v1h-17zM76 53h2v1h-2zM50 54h2v1h-2zM57 54h16v1h-16zM77 54h2v1h-2zM49 55h2v1h-2zM57 55h15v1h-15zM78 55h3v1h-3zM48 56h2v1h-2zM57 56h15v1h-15zM80 56h2v1h-2zM46 57h2v1h-2zM57 57h15v1h-15zM81 57h2v1h-2zM45 58h2v1h-2zM56 58h16v1h-16zM82 58h2v1h-2zM44 59h2v1h-2zM55 59h2v1h-2zM58 59h14v1h-14zM73 59h1v1h-1zM83 59h2v1h-2zM43 60h2v1h-2zM55 60h1v1h-1zM58 60h13v1h-13zM73 60h2v1h-2zM85 60h1v1h-1zM42 61h1v1h-1zM54 61h1v1h-1zM58 61h13v1h-13zM74 61h1v1h-1zM86 61h1v1h-1zM41 62h1v1h-1zM54 62h1v1h-1zM58 62h13v1h-13zM74 62h2v1h-2zM87 62h2v1h-2zM40 63h1v1h-1zM53 63h1v1h-1zM58 63h13v1h-13zM75 63h1v1h-1zM88 63h2v1h-2zM38 64h2v1h-2zM53 64h1v1h-1zM59 64h12v1h-12zM76 64h1v1h-1zM90 64h1v1h-1zM37 65h2v1h-2zM52 65h1v1h-1zM59 65h11v1h-11zM76 65h1v1h-1zM91 65h1v1h-1zM36 66h1v1h-1zM52 66h1v1h-1zM59 66h11v1h-11zM77 66h1v1h-1zM92 66h1v1h-1zM35 67h1v1h-1zM51 67h1v1h-1zM59 67h11v1h-11zM77 67h1v1h-1zM93 67h1v1h-1zM34 68h1v1h-1zM51 68h1v1h-1zM59 68h11v1h-11zM78 68h1v1h-1zM60 69h10v1h-10zM78 69h1v1h-1zM60 70h10v1h-10zM60 71h9v1h-9zM60 72h9v1h-9zM60 73h9v1h-9zM60 74h9v1h-9zM61 75h8v1h-8zM61 76h8v1h-8zM61 77h7v1h-7zM61 78h7v1h-7zM61 79h7v1h-7zM61 80h7v1h-7zM61 81h7v1h-7zM62 82h6v1h-6zM62 83h6v1h-6zM62 84h5v1h-5zM62 85h5v1h-5zM62 86h5v1h-5zM62 87h5v1h-5zM62 88h5v1h-5zM63 89h4v1h-4zM63 90h4v1h-4zM63 91h4v1h-4zM63 92h3v1h-3zM63 93h3v1h-3zM63 94h3v1h-3zM63 95h3v1h-3zM63 96h3v1h-3zM63 97h3v1h-3zM63 98h3v1h-3zM64 99h2v1h-2zM64 100h2v1h-2zM64 101h2v1h-2zM64 102h2v1h-2zM64 103h1v1h-1zM64 104h1v1h-1zM64 105h1v1h-1zM64 106h1v1h-1zM64 107h1v1h-1zM64 108h1v1h-1zM64 109h1v1h-1zM64 110h1v1h-1zM64 111h1v1h-1zM64 112h1v1h-1zM64 113h1v1h-1zM64 114h1v1h-1zM64 115h1v1h-1zM64 116h1v1h-1zM64 117h1v1h-1zM64 118h1v1h-1zM64 119h1v1h-1zM64 120h1v1h-1zM64 121h1v1h-1zM64 122h1v1h-1zM64 123h1v1h-1z"/></svg>
+<div id="tip" aria-hidden="true"></div>
+<div id="bar"><button type="button" id="whole">← The whole sky</button><a id="open" href="#">Open</a></div>
+<button type="button" id="skip">Skip</button>
+<footer class="home-foot"><span>Built by <a href="index.html">Hrot</a> and Claude</span><span id="hver">Version</span><a href="changelog.html">What's new</a><a href="sky.html">Site map</a><a href="site.html">This site</a><a href="https://github.com/qrust44/hrot" rel="noopener">Code on GitHub</a></footer>
+<script src="home-sky-data.js"></script>
+<script src="home-sky.js"></script>
+<script>document.getElementById("hver").textContent = "Version " + (window.SITE_REL || window.SITE_VER || "");</script>
 <script src="achievements.js"></script>
-<script src="prefs.js"></script>
-<script src="ends.js"></script>
-<script src="desk.js" defer></script>
-
-
-</body></html>
+</body>
+</html>

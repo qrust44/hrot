@@ -1,0 +1,132 @@
+/* star.js: the star look on every page but the home page (Hrot's site 2.0).
+   The page stays as it is written; this puts it under the night sky of the home page:
+   a path of stars at the top (Hrot → section → chapter → where you are), the section as a small constellation
+   on the side that lights up as you read, a line down the text with a star for each chapter,
+   and the rest of the sky at the end. Data from home-sky-data.js (tools/sky/make.py). */
+(() => {
+  const b = document.body;
+  if (!b || b.dataset.sec === "home" || b.classList.contains("star")) return;
+  const T = window.QR_HOME || {}, SPR = window.QR_SPR || {}, MAP = window.QR_MAP || {};
+  const RGB = { da: "79,220,123", web: "92,196,230", btc: "247,147,26", res: "237,162,98", lab: "230,122,169", con: "183,158,240", site: "169,187,160" };
+  const sec = T[b.dataset.sec] ? b.dataset.sec : "site", S = T[sec] || { t: "This site", h: "site", k: [] };
+  const page = (location.pathname.split("/").pop() || "index.html").replace(/\.html$/, "") || "index";
+  const hubPage = S.h.split("#")[0];
+  const href = h => h.includes("#") ? h.replace("#", ".html#") : h + ".html";
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const chId = c => c.h.split("#")[1] || c.h;
+  const pic = id => { const m = MAP[id] || ["star"], g = SPR[m[0]] || SPR.star || []; let r = ""; g.forEach((row, y) => [...row].forEach((c, x) => { if (c === "#") r += `M${x} ${y}h1v1h-1z`; })); return `<svg viewBox="-.5 -.5 9 9" shape-rendering="crispEdges" aria-hidden="true"><path d="${r}"/></svg>`; };
+  const STAR = "M3 0h2v3h3v2H5v3H3V5H0V3h3z";
+  let seen = []; try { seen = JSON.parse(localStorage.getItem("qr:pages") || "[]"); } catch (e) {}
+  const has = (n, p) => n.h.split("#")[0] === p || (n.k || []).some(k => has(k, p));
+  b.classList.add("star");
+  b.style.setProperty("--c", RGB[sec]);
+  const onHub = page === hubPage;
+  const myCh = onHub ? null : S.k.find(c => has(c, page));
+
+  /* dust: the far stars behind everything */
+  let q = 7; const rnd = () => (q = (Math.imul(q, 1103515245) + 12345) >>> 0) / 4294967296;
+  let dust = ""; for (let i = 0; i < 240; i++) { const z = rnd() < .1 ? 3 : 2; dust += `<rect x="${(rnd() * 1000) | 0}" y="${(rnd() * 1200) | 0}" width="${z}" height="${z}" opacity="${(.08 + rnd() * .35).toFixed(2)}"/>`; }
+  b.insertAdjacentHTML("afterbegin", `<svg class="st-dust" viewBox="0 0 1000 1200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${dust}</svg>`);
+
+  /* the path at the top */
+  const logo = document.querySelector(".site-header .brand");
+  const hdr = document.createElement("header"); hdr.className = "st-path";
+  hdr.innerHTML = `<a class="st-home" href="index.html" aria-label="Hrot, the whole sky"><svg viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path d="${STAR}"/></svg><span>Hrot</span></a>
+    <nav class="st-crumbs" aria-label="Where you are"><i></i><a href="${href(S.h)}">${esc(S.t)}</a>${myCh ? `<i></i><a class="st-ch" href="${href(myCh.h)}">${esc(myCh.t)}</a>` : ""}<i class="st-ni"></i><span class="st-now"></span></nav>
+    <span class="st-sp"></span>
+    <button class="st-btn st-mapb" type="button" aria-haspopup="dialog"><svg viewBox="0 0 8 8" aria-hidden="true"><path d="${STAR}"/></svg>Map</button>
+    ${page === "contact" ? "" : `<a class="st-btn st-gold" href="contact.html">Contact</a>`}`;
+  const old = document.querySelector(".site-header");
+  if (old) old.before(hdr); else b.prepend(hdr);
+  const go = old && old.querySelector(".go");
+  if (go) hdr.querySelector(".st-sp").replaceWith(go);
+  if (logo && logo.hasAttribute("data-nick")) hdr.querySelector(".st-home span").setAttribute("data-nick", "");
+
+  /* the section as a small constellation: chapters with their pictures, what is in each, where you are */
+  const mini = (all) => {
+    let h = `<a class="st-hub" href="${href(S.h)}"><b></b>${esc(S.t)}</a><ol>`;
+    S.k.forEach(c => {
+      const on = myCh === c ? " on" : "";
+      h += `<li class="st-li${on}" data-c="${esc(chId(c))}"><a class="st-cha" href="${href(c.h)}">${pic(chId(c))}<span>${esc(c.t)}</span></a>`;
+      if (c.k.length) {
+        h += `<div class="st-sub${all ? " all" : ""}"><div>`;
+        c.k.forEach(k => { const p = k.h.split("#")[0]; h += `<a href="${href(k.h)}" class="${seen.includes(p) ? "seen" : ""}${p === page && !k.h.includes("#") ? " here" : ""}"${p === page && !k.h.includes("#") ? ' aria-current="page"' : ""}>${esc(k.t)}</a>`; });
+        h += `</div></div>`;
+      }
+      h += `</li>`;
+    });
+    return h + "</ol>";
+  };
+  const pg = document.querySelector("main > .page") || document.querySelector("main > .wrap");
+  const content = (pg && pg.querySelector(":scope > .content")) || document.querySelector("main .content") || document.querySelector("main");
+  if (pg) {
+    const aside = document.createElement("aside"); aside.className = "st-mini"; aside.setAttribute("aria-label", S.t + " as a constellation");
+    aside.innerHTML = mini(false); pg.prepend(aside); pg.classList.add("st-page");
+  }
+  const map = document.createElement("div"); map.className = "st-map"; map.setAttribute("role", "dialog"); map.setAttribute("aria-label", "Map of " + S.t); map.hidden = true;
+  const others = Object.keys(T).filter(k => k !== sec);
+  map.innerHTML = `<button class="st-btn st-close" type="button">✕ Close</button><div class="st-mapin">${mini(true)}<p class="st-mapo">${others.map(k => `<a href="${href(T[k].h)}" style="--k:${RGB[k]}">${esc(T[k].t)}</a>`).join("")}</p></div>`;
+  b.appendChild(map);
+  const fab = document.createElement("button"); fab.type = "button"; fab.className = "st-fab"; fab.innerHTML = `<svg viewBox="0 0 8 8" aria-hidden="true"><path d="${STAR}"/></svg>Map`; b.appendChild(fab);
+  let back = null;
+  const openMap = () => { back = document.activeElement; map.hidden = false; requestAnimationFrame(() => map.classList.add("show")); map.querySelector(".st-close").focus(); };
+  const closeMap = () => { map.classList.remove("show"); setTimeout(() => { map.hidden = true; }, 300); if (back && back.focus) back.focus(); };
+  hdr.querySelector(".st-mapb").onclick = openMap; fab.onclick = openMap; map.querySelector(".st-close").onclick = closeMap;
+  map.addEventListener("click", e => { if (e.target === map || e.target.closest("a")) closeMap(); });
+  addEventListener("keydown", e => { if (e.key === "Escape" && !map.hidden) closeMap(); });
+
+  /* a small figure of the section beside the title, and its name above it */
+  const h1 = content && content.querySelector("h1");
+  if (h1) {
+    const kick = document.createElement("p"); kick.className = "st-kick";
+    kick.innerHTML = onHub ? `Constellation` : `<a href="${href(S.h)}">${esc(S.t)}</a>${myCh ? ` · <a href="${href(myCh.h)}">${esc(myCh.t)}</a>` : ""}`;
+    h1.before(kick);
+    q = [...page].reduce((a, c) => a * 31 + c.charCodeAt(0) >>> 0, 11);
+    const w = 210, hh = 150, n = 6, P = [...Array(n)].map(() => [20 + rnd() * (w - 40), 16 + rnd() * (hh - 32)]).sort((a, c) => a[0] - c[0]);
+    let f = `<svg class="st-fig" viewBox="0 0 ${w} ${hh}" aria-hidden="true" shape-rendering="crispEdges">`;
+    P.slice(1).forEach((p, i) => f += `<line x1="${P[i][0]}" y1="${P[i][1]}" x2="${p[0]}" y2="${p[1]}"/>`);
+    P.forEach((p, i) => { const z = i === 2 ? 4 : 2.4; f += `<rect class="${i === 2 ? "c" : ""}" x="${p[0] - z}" y="${p[1] - z}" width="${z * 2}" height="${z * 2}"/>`; });
+    for (let i = 0; i < 9; i++) f += `<rect class="d" x="${(rnd() * w) | 0}" y="${(rnd() * hh) | 0}" width="1.6" height="1.6"/>`;
+    content.insertAdjacentHTML("afterbegin", f + "</svg>");
+  }
+
+  /* chapters: a star on the line down the text for each, and "Chapter n of N" */
+  const hs = content ? [...content.querySelectorAll("h2")].filter(h => h.id && h.offsetParent !== null && !h.closest("dialog, details:not([open]), .st-mini, footer, aside")) : [];
+  const spine = document.createElement("div"); spine.className = "st-spine"; spine.setAttribute("aria-hidden", "true"); spine.innerHTML = "<i></i>";
+  if (content && hs.length) { content.classList.add("st-content"); content.prepend(spine); }
+  hs.forEach((h, i) => { h.classList.add("st-h"); if (hs.length > 1) h.dataset.stn = `Chapter ${i + 1} of ${hs.length}`; const n = document.createElement("b"); spine.appendChild(n); h._st = n; });
+  const now = hdr.querySelector(".st-now"), ni = hdr.querySelector(".st-ni");
+  const title = h1 ? h1.textContent.replace(/\.$/, "").trim() : document.title.replace(/\s*[—|-]\s*Hrot$/, "");
+  const place = () => {
+    if (!content) return;
+    const top = content.getBoundingClientRect().top;
+    hs.forEach(h => { h._st.style.top = (h.getBoundingClientRect().top - top + h.offsetHeight / 2 - 7) + "px"; });
+  };
+  let raf = 0;
+  const spy = () => {
+    raf = 0; const y = innerHeight * .35; let cur = null;
+    hs.forEach(h => { if (h.getBoundingClientRect().top < y) cur = h; });
+    hs.forEach(h => { h.classList.toggle("on", h === cur); h._st.classList.toggle("on", h === cur); });
+    if (onHub) document.querySelectorAll(".st-mini .st-li").forEach(li => li.classList.toggle("on", !!cur && li.dataset.c === cur.id));
+    const label = cur ? cur.textContent.trim() : (onHub ? "" : title);
+    if (now.dataset.t !== label) { now.dataset.t = label; now.textContent = label; ni.hidden = !label; }
+    if (content) { const r = content.getBoundingClientRect(); spine.firstChild.style.height = Math.max(0, Math.min(r.height, y - r.top)) + "px"; }
+  };
+  addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(spy); }, { passive: true });
+  addEventListener("resize", () => { place(); spy(); });
+  if (window.ResizeObserver && content) new ResizeObserver(() => { place(); spy(); }).observe(content);
+  place(); spy();
+
+  /* the rest of the sky, at the end of every page */
+  const foot = document.querySelector(".site-footer");
+  if (foot) {
+    const o = document.createElement("nav"); o.className = "st-others"; o.setAttribute("aria-label", "The rest of the sky");
+    o.innerHTML = `<p>The rest of the sky</p><div>${others.map(k => `<a href="${href(T[k].h)}" style="--k:${RGB[k]}"><i></i>${esc(T[k].t)}</a>`).join("")}</div>`;
+    foot.before(o);
+  }
+
+  /* coming in from the sky: the map's stars light up one after another */
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches && Element.prototype.animate) {
+    document.querySelectorAll(".st-mini .st-li").forEach((li, i) => li.animate([{ opacity: 0, transform: "translateX(-8px)" }, { opacity: 1, transform: "none" }], { duration: 600, delay: 120 + i * 110, easing: "cubic-bezier(.22,.61,.36,1)", fill: "backwards" }));
+  }
+})();

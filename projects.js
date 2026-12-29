@@ -20,7 +20,7 @@
   const site = box.querySelector('[data-p="site"]');
   if (site) {
     const sv = window.SITE_VER || "";
-    fill(site, sv, (window.SITE_STATE || "Live").toLowerCase() === "live" ? "live" : window.SITE_STATE, sv.replace(/\./g, "-"));
+    fill(site, window.SITE_REL || sv, (window.SITE_STATE || "Live").toLowerCase() === "live" ? "live" : window.SITE_STATE, sv.replace(/\./g, "-"));
   }
   const cards = [...box.querySelectorAll(".pj[data-src]")];
   cards.forEach(c => fill(c, c.dataset.v, c.dataset.state, c.dataset.upd));
