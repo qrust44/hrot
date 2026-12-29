@@ -111,9 +111,13 @@
     kids.forEach((k, i) => { const [x, y, a, r] = P[i], here = has(k, page);
       (k.k || []).slice(0, 14).forEach((gk, j, arr) => { const aa = a + (j - (arr.length - 1) / 2) * .16 + (rnd() - .5) * .1, rr = D * (.08 + rnd() * .22), gx = x + Math.cos(aa) * rr, gy = y + Math.sin(aa) * rr, gp = gk.h.split("#")[0], gh = gp === page;
         L += `<line class="g" x1="${x.toFixed(1)}" y1="${y.toFixed(1)}" x2="${gx.toFixed(1)}" y2="${gy.toFixed(1)}"/>`;
-        g += `<rect class="s${gh ? " here" : seen.includes(gp) ? " seen" : ""}" x="${(gx - 2.5).toFixed(1)}" y="${(gy - 2.5).toFixed(1)}" width="5" height="5"/>`; });
+        g += `<rect class="s${gh ? " here" : seen.includes(gp) ? " seen" : ""}" x="${(gx - 2.5).toFixed(1)}" y="${(gy - 2.5).toFixed(1)}" width="5" height="5"/>`;
+        // and one level further: what is inside each of those, as fine grey twigs
+        (gk.k || []).slice(0, 8).forEach((tk, t, tr) => { const ta = aa + (t - (tr.length - 1) / 2) * .3 + (rnd() - .5) * .2, rt = D * (.03 + rnd() * .07), tx = gx + Math.cos(ta) * rt, ty = gy + Math.sin(ta) * rt;
+          L += `<line class="t" x1="${gx.toFixed(1)}" y1="${gy.toFixed(1)}" x2="${tx.toFixed(1)}" y2="${ty.toFixed(1)}"/>`;
+          g += `<rect class="u" x="${(tx - 1.5).toFixed(1)}" y="${(ty - 1.5).toFixed(1)}" width="3" height="3"/>`; }); });
       g += `<rect class="k${here ? " here" : ""}" x="${(x - 5).toFixed(1)}" y="${(y - 5).toFixed(1)}" width="10" height="10"/>`; });
-    g += `<path class="hub" transform="translate(${cx - 16} ${cy - 16}) scale(4)" d="${STAR}"/>`;
+    g += `<path class="hub" transform="translate(${cx - 8} ${cy - 8}) scale(2)" d="${STAR}"/>`;
     big.classList.remove("in"); big.innerHTML = st + `<g class="ln">${L}</g>` + g; void big.getBoundingClientRect(); big.classList.add("in");
   };
   let bigW = innerWidth; addEventListener("resize", () => { if (Math.abs(innerWidth - bigW) > 40) { bigW = innerWidth; drawBig(big._ch === undefined ? myCh : big._ch); } });

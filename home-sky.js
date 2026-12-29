@@ -115,7 +115,7 @@ function render(now) {
   sky.style.setProperty("--l2", smooth(1.15, 1.45, k).toFixed(3));
   let busy = false;
   built.forEach(c => { if (c !== near) c.dstack = [];
-    const want = c === near ? smooth(1.04, Math.max(1.1, Math.min(c.fitK, 2.2) * .96), k) : 0, cur = c.tt ?? 0, nx = now || reduce || Math.abs(want - cur) < .004 ? want : cur + (want - cur) * .18;
+    const want = c === near ? smooth(1.04, Math.max(1.1, Math.min(c.fitK, 2.2) * .96), k) : 0, cur = c.tt ?? 0, nx = now || reduce || Math.abs(want - cur) < .004 ? want : cur + (want - cur) * (1 - Math.pow(1 - .2, dtK));
     if (nx !== want) busy = true; c.tt = nx;
     const Dn = c.dstack[c.dstack.length - 1] || null;   // a constellation that is at rest and not changing is left alone
     if (now || !c._rest || c._t !== nx || c._D !== Dn) { const mv = place(c, nx, now); if (mv) busy = true; c._rest = !mv; c._t = nx; c._D = Dn; } c.g.style.setProperty("--lo", smooth(.45, .9, nx).toFixed(3)); c.g.style.setProperty("--l2", c === near ? Math.max(nx, smooth(1.15, 1.45, k)).toFixed(3) : (smooth(1.15, 1.45, k) * (1 - smooth(1.3, 1.6, k))).toFixed(3));
@@ -134,10 +134,14 @@ function clampGoal() {
   goal.x = Math.min(full.x + full.w - goal.w + m, Math.max(full.x - m, goal.x)); goal.y = Math.min(full.y + full.h - goal.h + m, Math.max(full.y - m, goal.y));
 }
 let raf = 0;
-function tick() { raf = 0; const f = reduce ? 1 : .16; let moving = false;
-  for (const k of ["x", "y", "w", "h"]) { const d = goal[k] - cam[k]; if (Math.abs(d) > .05) { cam[k] += d * f; moving = true; } else cam[k] = goal[k]; }
+/* easing by time, not by frames: on a slow computer the sky still arrives on time, in fewer, bigger steps,
+   instead of crawling; and the last tiny bit of the way is skipped instead of drawn frame after frame */
+let lastT = 0, dtK = 1;
+function tick(t) { raf = 0; const now = t || performance.now(), dt = Math.min(64, lastT ? now - lastT : 16.7); lastT = now; dtK = dt / 16.7;
+  const f = reduce ? 1 : 1 - Math.pow(1 - .17, dtK); let moving = false; const eps = Math.max(.05, cam.w * .0006);
+  for (const k of ["x", "y", "w", "h"]) { const d = goal[k] - cam[k]; if (Math.abs(d) > eps) { cam[k] += d * f; moving = true; } else cam[k] = goal[k]; }
   render(); const on = moving || render.busy; if (sky._mv !== on) { sky._mv = on; sky.classList.toggle("moving", on); } if (on) raf = requestAnimationFrame(tick); }
-const go = () => { clampGoal(); if (!raf) raf = requestAnimationFrame(tick); };
+const go = () => { clampGoal(); if (!raf) { lastT = 0; raf = requestAnimationFrame(tick); } };
 function zoomAt(px, py, factor) {   // px, py: a point on the screen that stays where it is
   const r = sky.getBoundingClientRect(), fx = (px - r.left) / r.width, fy = (py - r.top) / r.height, X = goal.x + fx * goal.w, Y = goal.y + fy * goal.h;
   goal.w *= factor; goal.h = goal.w * full.h / full.w; goal.x = X - fx * goal.w; goal.y = Y - fy * goal.h;
@@ -222,7 +226,7 @@ function place(c, t, now) {   // where every star should be, and how bright; the
   c.stars.forEach(a => { const n = a.dataset.n, nd = N[n], b = c.base[n], o = c.open[n];
     let x = b[0] + (o[0] - b[0]) * t, y = b[1] + (o[1] - b[1]) * t, op = nd.deep ? 0 : nd.lv === 4 ? t : nd.lv === 3 ? .7 + .3 * t : 1;
     if (D) { if (D.set.has(n)) { [x, y] = D.P[n]; op = 1; } else if (n === D.n) { op = 1; if (D.at) [x, y] = D.at; } else op = D.up.has(n) ? .3 : (nd.deep ? 0 : .07); }
-    const cu = c.cur[n] || (c.cur[n] = [x, y, op]), f = now || reduce ? 1 : .22;
+    const cu = c.cur[n] || (c.cur[n] = [x, y, op]), f = now || reduce ? 1 : 1 - Math.pow(1 - .24, dtK);
     for (const [i, v] of [[0, x], [1, y], [2, op]]) { const d = v - cu[i]; if (Math.abs(d) > (i === 2 ? .004 : .02)) { cu[i] += d * f; moving = true; } else cu[i] = v; }
     const tr = `translate(${cu[0].toFixed(1)} ${cu[1].toFixed(1)})`, op3 = cu[2].toFixed(3); if (a._tr !== tr) { a.setAttribute("transform", tr); a._tr = tr; } if (a._op !== op3) { a.w.style.opacity = op3; a._op = op3; a.classList.toggle("gone", cu[2] < .05); }
     if (a.dsc) a.dsc.classList.toggle("show", !!(D && !D.ring && D.set.has(n))); });
