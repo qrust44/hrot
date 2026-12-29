@@ -3,19 +3,21 @@
 const fs = require("fs"), crypto = require("crypto");
 const [, , src, out, pass] = process.argv;
 if (!pass) { console.error("usage: node build.cjs plan.md out.html password"); process.exit(1); }
-const md = fs.readFileSync(src, "utf8").replace(/\r/g, "");
+let md = fs.readFileSync(src, "utf8").replace(/\r/g, "");
+// "%tasks N" on a line of its own: number the tasks from N, so ticks saved for an older plan don't land on new tasks
+let task0 = 0; md = md.replace(/^%tasks (\d+)\n/m, (m, n) => { task0 = +n; return ""; });
 
 const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const inline = s => {
   s = esc(s.replace(/\\~/g, "~"));
-  s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, t, u) => `<a href="${u}" rel="noopener noreferrer" target="_blank">${t}</a>`);
+  s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, t, u) => u[0] === "#" ? `<a href="${u}">${t}</a>` : `<a href="${u}" rel="noopener noreferrer" target="_blank">${t}</a>`);
   s = s.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
   s = s.replace(/(^|[\s(])([\w.+-]+@[\w-]+(?:\.[\w-]+)+)/g, '$1<a href="mailto:$2">$2</a>');
   return s;
 };
 const slug = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
-let task = 0;
+let task = task0;
 function block(lines) {   // markdown lines (no ## / ###) -> html
   let h = "", i = 0;
   while (i < lines.length) {

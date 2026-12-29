@@ -466,7 +466,7 @@
   </div>
   <div id="plan" hidden>
     <div class="app">
-      <aside class="side" aria-label="Kapitoly"><div class="ttl"><i class="seal" aria-hidden="true">旅</i><b>Japonsko 2028</b></div><nav class="nav" id="nav"></nav></aside>
+      <aside class="side" aria-label="Kapitoly"><div class="ttl"><i class="seal" aria-hidden="true">旅</i><b>Japonsko 2027</b></div><nav class="nav" id="nav"></nav></aside>
       <div id="doc"></div>
     </div>
     <div id="src" hidden></div>
@@ -574,6 +574,8 @@
     pack:  "M8.5 6V4h7v2M4.5 6h15v14h-15zM4.5 11.5h15M10.5 11.5v2h3v-2",
     warn:  "M12 3.5 21.5 20h-19zM12 10v4.6M12 17.4h.01",
     coin:  C(12, 12, 9) + C(12, 12, 2.6),
+    scale: "M12 3.5V20M7 20h10M4 7h16M6.5 7l-3 6.5a3 3 0 0 0 6 0zM17.5 7l-3 6.5a3 3 0 0 0 6 0z",
+    sun:   C(12, 12, 4) + "M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8",
     book:  "M12 6.5C10 5 7 4.5 3.5 5v14c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5zM12 6.5v14"
   };
   function icon(n) { return '<svg class="ln" viewBox="0 0 24 24" aria-hidden="true"><path d="' + (ICONS[n] || ICONS.check) + '"/></svg>'; }
@@ -582,16 +584,19 @@
     ["nastenka", "242,193,78", "一覧", "check", "Náš checklist"],
     ["kasa", "242,193,78", "貯金", "coin", "Kasička"],
     ["nez-zacneme", "244,114,182", "始", "check"],
-    ["vizum", "229,72,77", "査証", "pass"],
+    ["pravidla", "229,72,77", "規則", "scale"],
+    ["kdy-jet", "56,189,248", "季節", "sun"],
+    ["working-holiday", "229,72,77", "査証", "pass"],
     ["casovy", "129,140,248", "日程", "cal"],
     ["hostitele", "122,211,155", "宿", "house"],
-    ["ukazkova", "45,212,191", "旅程", "train"],
+    ["ukazkova", "122,170,255", "旅程", "train"],
     ["rozpocet", "250,204,21", "予算", "yen"],
     ["kdy-co", "177,140,255", "予約", "ticket"],
-    ["prakticky", "56,189,248", "生活", "pack"],
+    ["prakticky", "45,212,191", "生活", "pack"],
     ["rizika", "251,146,60", "対策", "warn"],
     ["zdroje", "170,170,190", "出典", "book"]
   ];
+  var HIDDEN = ["working-holiday"];   // chapters kept for later: open only from a link in the text
   function meta(id) { for (var i = 0; i < META.length; i++) if (id.indexOf(META[i][0]) === 0) return { k: META[i][1], kj: META[i][2], ic: META[i][3], t: META[i][4] }; return { k: "200,200,210", kj: "", ic: "check" }; }
 
 
@@ -677,7 +682,7 @@
         c.querySelector(".v").textContent = money(p.sum);
         c.querySelector(".mini span").style.width = Math.min(100, Math.max(0, p.sum / KB.hi * 100)) + "%";
         c.querySelector("small").textContent = "Na osobu počítáme s " + range(KB.lo, KB.hi) + ". " +
-          (need ? "Na doklad k vízu (" + money(KB.proof) + " na účtu " + KB.proofWhen + ") chybí " + money(need) + "." : "Na doklad k vízu (" + money(KB.proof) + ") už by to stačilo.");
+          (!KB.proof ? "" : need ? "Na doklad k vízu (" + money(KB.proof) + " na účtu " + KB.proofWhen + ") chybí " + money(need) + "." : "Na doklad k vízu (" + money(KB.proof) + ") už by to stačilo.");
         pp.appendChild(c); });
     }
     // the costs in order, filled by what we have, counted for both of us in the dearer variant
@@ -737,7 +742,7 @@
      our own are i:<id> = {ch, text, done}; ch is the chapter it belongs to and gives its colour ("board" = ours, gold) */
   var hideDone = ls.get("jp28:hd") === "1", pick = "board", fresh = null;
   function groups() { var g = [{ id: "board", t: "Naše vlastní", k: "242,193,78" }];
-    views.forEach(function (v) { var id = v.id.slice(2); if (id === "prehled" || id === "nastenka" || id === "kasa") return; g.push({ id: id, t: v.dataset.short, k: meta(id).k }); });
+    views.forEach(function (v) { var id = v.id.slice(2); if (id === "prehled" || id === "nastenka" || id === "kasa" || v.dataset.hidden) return; g.push({ id: id, t: v.dataset.short, k: meta(id).k }); });
     return g; }
   function checklist() {
     var box = el("div", "in cl");
@@ -871,7 +876,7 @@
     cur = id;
     views.forEach(function (v) { v.hidden = v.id !== "v-" + id; });
     Object.keys(navs).forEach(function (k) { navs[k].classList.toggle("on", k === id); if (k === id) navs[k].setAttribute("aria-current", "page"); else navs[k].removeAttribute("aria-current"); });
-    var v = $("v-" + id); document.title = (id === "prehled" ? "" : v.dataset.short + " · ") + "Japonsko 2028";
+    var v = $("v-" + id); document.title = (id === "prehled" ? "" : v.dataset.short + " · ") + "Japonsko 2027";
     scrollTo(0, 0); render();
   }
 
@@ -880,7 +885,9 @@
     $("lock").hidden = true; $("plan").hidden = false; $("out").hidden = false;
     var secs = [].slice.call(src.querySelectorAll("section.ch"));
     var list = [{ id: "prehled" }, { id: "nastenka" }, { id: "kasa" }].concat(secs.slice(1).map(function (s) { return { id: s.id, sec: s }; }));
-    list.forEach(function (it, i) {
+    var hidden = function (id) { return HIDDEN.some(function (h) { return id.indexOf(h) === 0; }); };
+    var seq = list.filter(function (it) { return !hidden(it.id); });
+    list.forEach(function (it) { var i = seq.indexOf(it), hid = i < 0;
       var m = meta(it.id), v = el("div", "view"); v.id = "v-" + it.id; v.style.setProperty("--k", m.k);
       var title = it.id === "prehled" ? "Přehled" : !it.sec ? m.t : it.sec.dataset.title;
       v.dataset.short = m.t || title.split(":")[0];
@@ -919,12 +926,14 @@
       }
       // previous / next
       var pn = el("nav", "pn"); pn.setAttribute("aria-label", "Další kapitola");
-      [[list[i - 1], "pv", "← Předchozí"], [list[i + 1], "nx", "Další →"]].forEach(function (x) { if (!x[0]) return;
+      (hid ? [[seq[seq.length - 1], "pv", "← Zpět"]] : [[seq[i - 1], "pv", "← Předchozí"], [seq[i + 1], "nx", "Další →"]]).forEach(function (x) { if (!x[0]) return;
         var mm = meta(x[0].id), a = el("a", x[1]); a.href = "#" + x[0].id; a.style.setProperty("--k", mm.k);
         a.appendChild(el("span", null, x[2])); a.appendChild(el("b", null, mm.t || x[0].sec.dataset.title.split(":")[0])); pn.appendChild(a); });
       v.appendChild(pn);
       if (it.id === "prehled") { var ft = el("div", "foot"); ft.innerHTML = '<span>Odškrtnuté úkoly, vlastní úkoly a poznámky se ukládají zašifrované a vidíme je oba.</span><span class="sp"></span><button type="button" id="exp">Stáhnout zálohu</button><button type="button" id="imp">Nahrát zálohu</button><input type="file" id="impf" accept=".json,application/json" hidden>'; v.appendChild(ft); }
+      if (hid) v.dataset.hidden = "1";
       doc.appendChild(v); views.push(v); order.push(it.id);
+      if (hid) return;
       // the sidebar and the tiles
       var short = v.dataset.short;
       var a = el("a"); a.href = "#" + it.id; a.style.setProperty("--k", m.k);
