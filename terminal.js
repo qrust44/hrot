@@ -58,7 +58,7 @@
         ["kujon", "https://kujon.hrot.org/", "Exam prep from your own notes: a plan up to the exam, flashcards, practice tests and the points you still need."]]],
       ["games", "web-development.html#games", "Games for the browser.", [
         ["tertius", "https://tertius.hrot.org/", "A short story game about an arbiter in a city without a state: 14 cases and verdicts nobody has to obey. For a computer, in English and Czech."],
-        ["unruled", "https://unruled.hrot.org/", "A pixel-art sandbox: a settlement where nobody rules and you are one of the people. In English and Czech, still in development."]]],
+        ["unruled", "https://unruled.hrot.org/", "A valley drawn in ink where nobody rules and you are one of the people. In English and Czech, still in development."]]],
       ["extensions", "web-development.html#extensions", "Browser extensions.", [
         ["hraz", "https://hraz.hrot.org/", "A dam against distraction: nudges, breathing, limits and blocks, plus a pixel dam that grows while you focus."]]],
       ["websites", "web-development.html#websites", "Website design: before / after redesigns.", [

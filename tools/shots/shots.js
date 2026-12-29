@@ -47,7 +47,7 @@ function webp(png, out, q) {
 }
 
 (async () => {
-  const browser = await chromium.launch(), tmp = fs.mkdtempSync(path.join(os.tmpdir(), "shots-")), done = [];
+  const browser = await chromium.launch({ args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"] }), tmp = fs.mkdtempSync(path.join(os.tmpdir(), "shots-")), done = [];
   let failed = 0;
   for (const name of PROJECTS) {
     const dir = checkout(name);
