@@ -18,13 +18,12 @@
     @font-face { font-family: "Plex"; font-weight: 600; font-display: swap; src: url("fonts/ibm-plex-sans-latin-600-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2190-21FF, U+2212; }
     @font-face { font-family: "Plex"; font-weight: 600; font-display: swap; src: url("fonts/ibm-plex-sans-latin-ext-600-normal.woff2") format("woff2"); unicode-range: U+0100-024F, U+1E00-1EFF, U+20A0-20AB, U+20AD-20CF; }
     @font-face { font-family: "Plex"; font-weight: 400; font-style: italic; font-display: swap; src: url("fonts/ibm-plex-sans-latin-400-italic.woff2") format("woff2"); }
-    @font-face { font-family: "Mincho"; font-weight: 400; font-display: swap; src: url("fonts/shippori-mincho-400.woff2") format("woff2"); }
-    @font-face { font-family: "Mincho"; font-weight: 600 700; font-display: swap; src: url("fonts/shippori-mincho-600.woff2") format("woff2"); }
+    @font-face { font-family: "Syuku"; font-display: swap; src: url("fonts/yuji-syuku-cs.woff2") format("woff2"); }
     @font-face { font-family: "Plex Mono"; font-weight: 400; font-display: swap; src: url("fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
     @font-face { font-family: "Plex Mono"; font-weight: 400; font-display: swap; src: url("fonts/ibm-plex-mono-latin-ext-400-normal.woff2") format("woff2"); unicode-range: U+0100-024F, U+1E00-1EFF; }
     :root { color-scheme: dark; --bg: #0b0a12; --fg: #ece8df; --dim: #a9a6b4; --line: rgba(255,255,255,.09); --red: #e5484d; --c: 229,72,77;
-      --card: rgba(20,18,30,.9); --dm: "Plex Mono", ui-monospace, monospace; --px: "Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif;
-      --jp: "Mincho", "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif; --gold: #f2c14e; --side: 300px; }
+      --card: rgba(20,18,30,.9); --dm: "Plex Mono", ui-monospace, monospace; --px: "Syuku", "Hiragino Mincho ProN", "Yu Mincho", serif;
+      --jp: "Syuku", "Hiragino Mincho ProN", "Yu Mincho", serif; --gold: #f2c14e; --side: 300px; }
     * { box-sizing: border-box; }
     [hidden] { display: none !important; }
     html { background: var(--bg); }
@@ -59,7 +58,7 @@
     .lock { min-height: 80vh; display: grid; place-items: center; padding: 20px 16px; }
     .lock form { width: min(380px, 100%); display: grid; gap: 12px; padding: 28px 22px; background: var(--card); border: 1px solid var(--line); position: relative; overflow: hidden; }
     .lock .sun { width: 54px; height: 54px; border-radius: 50%; background: var(--red); box-shadow: 0 0 40px rgba(var(--c),.5); }
-    .lock h1 { font: 600 32px/1.1 var(--px); margin: 2px 0 0; }
+    .lock h1 { font: 400 32px/1.1 var(--px); margin: 2px 0 0; }
     .lock label { color: var(--dim); font-size: 14px; }
     .lock input[type=password] { font: 16px "Plex", sans-serif; padding: 12px; background: rgba(0,0,0,.4); color: var(--fg); border: 1px solid rgba(255,255,255,.2); width: 100%; }
     .lock .rem { display: flex; gap: 8px; align-items: center; }
@@ -69,7 +68,7 @@
     .app { display: grid; grid-template-columns: var(--side) minmax(0, 1fr); max-width: 1320px; margin: 0 auto; }
     .side { position: sticky; top: 52px; align-self: start; height: calc(100vh - 52px); overflow: auto; padding: 22px 14px 30px 18px; border-right: 1px solid var(--line); scrollbar-width: thin; }
     .side .ttl { display: flex; align-items: center; gap: 10px; margin: 0 6px 14px; }
-    .side .ttl b { font: 600 19px/1.15 var(--px); }
+    .side .ttl b { font: 400 19px/1.15 var(--px); }
     .side .ttl i { width: 26px; height: 26px; border-radius: 50%; background: var(--red); flex: none; box-shadow: 0 0 18px rgba(var(--c),.45); }
     .nav { display: grid; gap: 2px; }
     .nav a { --k: 255,255,255; display: grid; grid-template-columns: 34px 1fr auto; gap: 10px; align-items: center; padding: 7px 8px; color: var(--fg); text-decoration: none; border-left: 3px solid transparent; font-size: 14.5px; line-height: 1.3; }
@@ -87,11 +86,11 @@
     .vhead .ic svg { width: 30px; height: 30px; }
     .vhead .t { min-width: 0; }
     .vhead .num { font-size: 13px; color: var(--dim); }
-    .vhead h1 { font: 600 clamp(24px, 4.4vw, 34px)/1.15 var(--px); margin: 2px 0 0; }
+    .vhead h1 { font: 400 clamp(24px, 4.4vw, 34px)/1.15 var(--px); margin: 2px 0 0; }
     .vhead .kj { margin-left: auto; font: 44px/1 var(--jp); color: rgba(var(--k),.35); flex: none; }
     .back { display: none; }
 
-    h1 { font: 700 clamp(32px, 6.4vw, 52px)/1.05 var(--px); margin: 6px 0 14px; letter-spacing: -.01em; }
+    h1 { font: 400 clamp(32px, 6.4vw, 52px)/1.05 var(--px); margin: 6px 0 14px; letter-spacing: -.01em; }
     h3, h2.h3 { font: 600 17px/1.3 "Plex", sans-serif; margin: 28px 0 10px; color: #fff; display: flex; align-items: center; gap: 10px; }
     h3::before, h2.h3::before { content: ""; width: 10px; height: 10px; background: rgb(var(--k, 229,72,77)); flex: none; }
     p { margin: 10px 0; }
@@ -161,6 +160,8 @@
     .who { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 14px; padding: 10px 12px; border: 1px solid rgba(242,193,78,.4); font-size: 14.5px; }
     .who input { width: 150px; }
     li.gone { display: none; }
+    .lock h1, .side .ttl b, .vhead h1, h1, .cl-h, .kx-sum b, .kx-p .v { letter-spacing: -.035em; }
+    .tiles a b { font: 400 19px/1.2 var(--px); letter-spacing: -.03em; }
     a.prog, a.mini { display: block; color: inherit; text-decoration: none; }
     a.prog .row { display: flex; justify-content: space-between; gap: 10px; }
     a.prog .go { color: var(--dim); font-size: 13px; transition: color .2s, transform .2s; }
@@ -210,7 +211,7 @@
     .cl-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: 18px 0 6px; font-size: 14px; color: var(--dim); }
     .cl-bar button { font: 13px "Plex", system-ui, sans-serif; background: transparent; color: var(--fg); border: 1px solid rgba(255,255,255,.2); padding: 5px 10px; cursor: pointer; }
     .cl-g { border-left: 3px solid rgb(var(--c)); background: rgba(var(--c),.045); padding: 10px 12px 6px 14px; margin: 0 0 12px; }
-    .cl-h { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin: 0 0 6px; font: 600 18px/1.3 var(--px); }
+    .cl-h { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin: 0 0 6px; font: 400 18px/1.3 var(--px); }
     .cl-h a, .cl-h > span:first-child { color: rgb(var(--c)); text-decoration: none; }
     .cl-h a:hover { text-decoration: underline; }
     .cl-h .cnt { font: 13px "Plex", system-ui, sans-serif; color: var(--dim); }
@@ -261,7 +262,7 @@
     .kx-card::after { content: "貯金"; position: absolute; right: 14px; top: 8px; font: 64px/1 var(--jp); color: rgba(var(--k),.1); pointer-events: none; }
     .kx-sum { position: relative; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; }
     .kx-sum .l { width: 100%; font-size: 14px; color: var(--dim); }
-    .kx-sum b { font: 600 clamp(32px, 7vw, 46px)/1.05 var(--px); color: rgb(var(--k)); letter-spacing: .01em; }
+    .kx-sum b { font: 400 clamp(32px, 7vw, 46px)/1.05 var(--px); color: rgb(var(--k)); letter-spacing: .01em; }
     .kx-sum span.of { font-size: 14.5px; color: var(--dim); }
     .kx-bar { position: relative; height: 22px; margin: 18px 0 4px; background: rgba(255,255,255,.06); border-radius: 4px; }
     .kx-bar .seg { position: absolute; top: 0; bottom: 0; transition: left .5s, width .5s; background: linear-gradient(90deg, rgba(var(--p),.7), rgb(var(--p))); box-shadow: inset -1px 0 0 rgba(0,0,0,.35); }
@@ -278,7 +279,7 @@
     .kx-p .n { display: flex; align-items: baseline; gap: 8px; font-weight: 600; }
     .kx-p .n i { width: 10px; height: 10px; background: rgb(var(--p)); flex: none; align-self: center; }
     .kx-p .n .sh { margin-left: auto; font-weight: 400; font-size: 13px; color: var(--dim); }
-    .kx-p .v { font: 600 26px/1.15 var(--px); color: rgb(var(--p)); margin: 4px 0 8px; }
+    .kx-p .v { font: 400 26px/1.15 var(--px); color: rgb(var(--p)); margin: 4px 0 8px; }
     .kx-p .mini { height: 8px; background: rgba(255,255,255,.07); position: relative; }
     .kx-p .mini span { position: absolute; inset: 0 auto 0 0; background: rgb(var(--p)); transition: width .5s; }
     .kx-p small { display: block; margin-top: 6px; font-size: 12.5px; color: var(--dim); line-height: 1.4; }
