@@ -3,8 +3,8 @@
   const $ = s => document.querySelector(s);
   const cv = $("#bn-cv"); if (!cv) return;
 
-  const SIZES = { x: [1500, 500], yt: [2560, 1440], phone: [1440, 3200], iphone: [1170, 2532], desk: [3840, 2160] };
-  const NAMES = { x: "banner-x-nostr-1500x500", yt: "banner-youtube-2560x1440", phone: "wallpaper-phone-1440x3200", iphone: "wallpaper-iphone-1170x2532", desk: "wallpaper-desktop-3840x2160" };
+  const SIZES = { x: [1500, 500], yt: [2560, 1440], phone: [1440, 3200], iphone: [1170, 2532], desk: [3840, 2160], av: [1440, 1440] };
+  const NAMES = { x: "banner-x-nostr-1500x500", yt: "banner-youtube-2560x1440", phone: "wallpaper-phone-1440x3200", iphone: "wallpaper-iphone-1170x2532", desk: "wallpaper-desktop-3840x2160", av: "avatar-1440x1440" };
   const WALL = cv.dataset.mode === "wallpaper", KEY = WALL ? "qr:wallpaper" : "qr:banner";
   const S = { fmt: WALL ? "phone" : "x", bg: "aurora", c1: "#5b1fa6", c2: "#0f6b5a", c3: "#0b0b10", layout: "trio", text: "Peace, love, anarchy.", tc: "#f1efe8",
     sym: { peace: true, heart: true, anarchy: true }, size: 100, box: false, safe: true, seed: 44, grain: 5, mark: "trio", own: false, tint: true };
@@ -29,7 +29,7 @@
     g.putImageData(id, 0, 0);
   }
   if (!Array.isArray(S.els)) S.els = [];
-  if (!SIZES[S.fmt] || (WALL !== ['phone', 'iphone', 'desk'].includes(S.fmt))) S.fmt = WALL ? "phone" : "x";
+  if (!SIZES[S.fmt] || (WALL !== ['phone', 'iphone', 'desk', 'av'].includes(S.fmt))) S.fmt = WALL ? "phone" : "x";
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ ...S, els: S.els.filter(e => e.t !== "img") })); } catch (e) {} };
   let bgImg = null, sel = -1;   // your own background picture lives only in memory, it is never stored
 
@@ -63,6 +63,10 @@
   function lock(g, fmt, W, H) {
     const cy = lockY(fmt, H), base = Math.min(W, H * .45);
     if (S.mark === "none") return;
+    // a profile picture: the star as big as on the avatars (10 px a cell), the symbols across most of the square
+    if (fmt === "av" && S.mark === "star") { mark(g, "star", W / 2 - 395, cy - 590, 10, S.tc); return; }
+    if (fmt === "av") { const u = 13, ox = Math.round(W / 2 - 46 * u), y = cy - Math.floor(27 * u / 2);
+      ["peace", "heart", "anarchy"].filter(k => S.sym[k]).forEach(k => mark(g, k, ox + MK[k][3] * u, y, u, S.own ? OWN[k] : S.tc)); return; }
     if (S.mark === "star") { const u = Math.max(1, Math.round(base * 7 / 1440)); mark(g, "star", W / 2 - Math.floor(79 * u / 2), cy - Math.floor(118 * u / 2), u, S.tc); return; }
     const u = Math.max(1, Math.round(base * 11 / 1440)), ox = Math.round(W / 2 - 46 * u), y = cy - Math.floor(27 * u / 2);
     ["peace", "heart", "anarchy"].filter(k => S.sym[k]).forEach(k => mark(g, k, ox + MK[k][3] * u, y, u, S.own ? OWN[k] : S.tc));

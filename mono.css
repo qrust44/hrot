@@ -1834,6 +1834,12 @@ html body .fv .fv-item .fv-n, html body .fv .fv-toc .fv-n { color: rgb(var(--c))
 /* Wallpaper: ready-made lock + home screen pairs */
 .wps { grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr)); }
 .wp-imgs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 10px; background: #0b0b0b; }
+/* the many wallpapers made from the avatars and logos: smaller, more to a row; a single phone picture as wide as half a pair */
+.wps.wps-sm { grid-template-columns: repeat(auto-fill, minmax(min(200px, 100%), 1fr)); }
+@media (max-width: 560px) { .wps.wps-sm { grid-template-columns: 1fr 1fr; gap: 8px; } .wps-sm .wp-imgs { padding: 6px; gap: 5px; } }
+.wps-sm figcaption { flex-wrap: wrap; gap: 4px 12px; } .wps-sm figcaption .bn-n { flex-basis: 100%; } .wps-sm figcaption a { white-space: nowrap; margin: 0 !important; }
+.wp-imgs.one { grid-template-columns: minmax(0, 50%); justify-content: center; }
+.wp figcaption .wp-av { opacity: .8; }
 .mk-sub { display: grid; gap: 8px; margin: 6px 0 4px; }
 /* Toys: Game of Life and Secret note */
 .lf { display: grid; gap: 10px; }

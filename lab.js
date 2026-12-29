@@ -8,7 +8,8 @@
     avatars: () => [...document.querySelectorAll(".av")].map(a => [a.getAttribute("href"), a.getAttribute("href").split("?")[0].replace("assets/lab/avatars/", "")]),
     logos: () => [...document.querySelectorAll(".lg figcaption a")].map(a => { const h = a.getAttribute("href"); return [h, h.split("/").pop()]; }),
     banners: () => [...document.querySelectorAll('.bn figcaption a[href*="/banners/"]')].map(a => { const u = a.getAttribute("href"), h = u.split("?")[0]; return [u, (/-x-/.test(h) ? "x-nostr/" : "youtube/") + h.split("/").pop()]; }),
-    wallpapers: () => [...document.querySelectorAll('.wp figcaption a[href*="/wallpapers/"]')].map(a => { const h = a.getAttribute("href"); return [h, h.split("/").pop()]; }),
+    // one folder per set, so the many wallpapers stay as easy to find as on the page
+    wallpapers: () => [...document.querySelectorAll('.wp figcaption a[href*="/wallpapers/"]')].map(a => { const h = a.getAttribute("href"), set = (a.closest(".col-p")?.dataset.col || "other").replace(/[^\w&,. -]+/g, "").trim(); return [h, set + "/" + h.split("/").pop()]; }),
   };
   document.querySelectorAll("[data-pack]").forEach(btn => btn.addEventListener("click", async e => {
     e.preventDefault(); if (btn.dataset.busy) return; btn.dataset.busy = "1";

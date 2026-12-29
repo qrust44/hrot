@@ -27,7 +27,33 @@ const DESKS = [
   { name: "blueprint-star", bg: "blueprint", c1: "#2a5ca8", c2: "#1c4a92", c3: "#123a7a", grain: 4, layout: "lock", mark: "star", tc: "#e8f0ff" },
   { name: "dusk", bg: "gradient", c1: "#3b1468", c2: "#120a24", c3: "#0b0b10", grain: 5, layout: "lock", mark: "star", tc: "#f0c848" },
 ];
+// every wallpaper also as a profile picture: the Hrot star (avatars) and peace, love, anarchy (logos), 1440 x 1440
+// node premade.js squares  -> ../../assets/lab/avatars/walls/<name>.png and ../../assets/lab/logos/walls/<name>.png
+const SQUARES = [
+  { name: "blueprint", bg: "blueprint", c1: "#2a5ca8", c2: "#1c4a92", c3: "#123a7a", grain: 4, tc: "#e8f0ff" },
+  { name: "pride", bg: "pride", tc: "#0c0b10" },
+  { name: "space", bg: "stars", c1: "#ffd23f", c2: "#1a2a66", c3: "#04050a", grain: 5, seed: 44, own: true, star: "#ffd23f" },
+  { name: "topo", bg: "topo", c1: "#3dff6e", c2: "#13552a", c3: "#03100a", grain: 5, seed: 44, tc: "#e8f5e9" },
+  { name: "sunset", bg: "sunset", c1: "#ffb347", c2: "#c2368f", c3: "#140a2a", grain: 5, seed: 44, tc: "#140a2a" },
+  { name: "waves", bg: "waves", c1: "#3cd7ff", c2: "#2a3f6b", c3: "#070b14", grain: 5, seed: 44, tc: "#f2f2f2" },
+  { name: "dusk", bg: "gradient", c1: "#3b1468", c2: "#120a24", c3: "#0b0b10", grain: 5, tc: "#f0c848" },
+  { name: "desert", bg: "desert", grain: 4, tc: "#ffd88a" },
+];
 (async () => {
+  if (process.argv[2] === "squares") {
+    const b = await chromium.launch(), p = await b.newPage(), root = path.join(__dirname, "../../assets/lab");
+    await p.goto("http://localhost:8044/wallpaper.html", { waitUntil: "networkidle" });
+    await p.waitForFunction(() => window.qrWall && qrWall.ready());
+    for (const d of ["avatars/walls", "logos/walls"]) fs.mkdirSync(`${root}/${d}`, { recursive: true });
+    for (const sq of SQUARES) for (const [dir, mark] of [["avatars/walls", "star"], ["logos/walls", "trio"]]) {
+      const o = Object.assign({ fmt: "av", layout: "lock", own: false, tint: false, tod: "night", els: [], sym: { peace: true, heart: true, anarchy: true } }, sq, { mark });
+      if (mark === "star") { o.own = false; if (sq.star) o.tc = sq.star; }
+      await p.evaluate(o => qrWall.set(o), o);
+      fs.writeFileSync(`${root}/${dir}/${sq.name}.png`, Buffer.from((await p.evaluate(() => qrWall.png("av"))).split(",")[1], "base64"));
+      console.log(dir, sq.name);
+    }
+    await b.close(); return;
+  }
   const tryDir = process.argv[2] === "try" ? process.argv[3] : null, out = tryDir || path.join(__dirname, "../../assets/lab/wallpapers");
   const b = await chromium.launch(), p = await b.newPage();
   await p.goto("http://localhost:8044/wallpaper.html", { waitUntil: "networkidle" });
