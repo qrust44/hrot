@@ -22,7 +22,7 @@
     @font-face { font-family: "Plex Mono"; font-weight: 400; font-display: swap; src: url("fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
     @font-face { font-family: "Plex Mono"; font-weight: 400; font-display: swap; src: url("fonts/ibm-plex-mono-latin-ext-400-normal.woff2") format("woff2"); unicode-range: U+0100-024F, U+1E00-1EFF; }
     :root { color-scheme: dark; --bg: #0b0a12; --fg: #ece8df; --dim: #a9a6b4; --line: rgba(255,255,255,.09); --red: #e5484d; --c: 229,72,77;
-      --card: rgba(20,18,30,.9); --dm: "Plex Mono", ui-monospace, monospace; --px: "Syuku", "Hiragino Mincho ProN", "Yu Mincho", serif;
+      --card: rgba(26,23,21,.92); --dm: "Plex Mono", ui-monospace, monospace; --px: "Syuku", "Hiragino Mincho ProN", "Yu Mincho", serif;
       --jp: "Syuku", "Hiragino Mincho ProN", "Yu Mincho", serif; --gold: #f2c14e; --side: 300px; }
     * { box-sizing: border-box; }
     [hidden] { display: none !important; }
@@ -34,8 +34,8 @@
     body::after { content: ""; position: fixed; left: 0; right: 0; bottom: 0; height: 120px; z-index: -1; pointer-events: none; opacity: .5;
       -webkit-mask: linear-gradient(transparent, #000); mask: linear-gradient(transparent, #000);
       background:
-        radial-gradient(circle at 50% 100%, transparent 37%, rgba(140,170,255,.13) 38% 41%, transparent 42% 55%, rgba(140,170,255,.13) 56% 59%, transparent 60% 72%, rgba(140,170,255,.13) 73% 76%, transparent 77%) 0 0 / 48px 24px,
-        radial-gradient(circle at 50% 100%, transparent 37%, rgba(140,170,255,.13) 38% 41%, transparent 42% 55%, rgba(140,170,255,.13) 56% 59%, transparent 60% 72%, rgba(140,170,255,.13) 73% 76%, transparent 77%) 24px 12px / 48px 24px; }
+        radial-gradient(circle at 50% 100%, transparent 37%, rgba(239,226,205,.07) 38% 41%, transparent 42% 55%, rgba(239,226,205,.07) 56% 59%, transparent 60% 72%, rgba(239,226,205,.07) 73% 76%, transparent 77%) 0 0 / 48px 24px,
+        radial-gradient(circle at 50% 100%, transparent 37%, rgba(239,226,205,.07) 38% 41%, transparent 42% 55%, rgba(239,226,205,.07) 56% 59%, transparent 60% 72%, rgba(239,226,205,.07) 73% 76%, transparent 77%) 24px 12px / 48px 24px; }
     a { color: #ffb4a8; text-underline-offset: 2px; text-decoration-thickness: 1px; } a:hover { color: #fff; }
     .k { font: 600 14px/1.4 "Plex", sans-serif; color: rgb(var(--c)); }
     svg.ln { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; flex: none; }
@@ -45,7 +45,7 @@
 
     /* top bar */
     header.top { position: sticky; top: 0; z-index: 20; height: 52px; display: flex; align-items: center; gap: 10px; padding: 0 max(14px, env(safe-area-inset-left));
-      background: rgba(11,10,18,.88); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); font: 13px var(--dm); }
+      background: rgba(15,13,12,.88); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); font: 13px var(--dm); }
     header.top .home { display: flex; align-items: center; gap: 8px; color: var(--fg); text-decoration: none; }
     header.top .home img { width: 22px; height: 22px; image-rendering: pixelated; }
     header.top .path { color: var(--dim); }
@@ -321,46 +321,41 @@
     .kx-mini:hover .row { color: var(--fg); }
 
     /* ===== the look: a travel notebook in ink on indigo — washi grain, brush, red seals; no glow, no cards ===== */
-    :root { --bg: #0e1020; --red: #d8343a; --c: 216,52,58; --shu: #d8343a; --ink: rgba(239,233,220,.14); --paper: rgba(239,233,220,.028); }
-    html body::before { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .95 0 0 0 0 .85 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"), __STARS__, linear-gradient(180deg, #0e1020, #12142a 60%, #0e1020); background-size: 220px 220px, auto, auto; }
+    :root { --bg: #0f0d0c; --red: #d8343a; --c: 216,52,58; --shu: #d8343a; --ink: rgba(239,233,220,.14); --paper: rgba(239,233,220,.028); }
+    html body::before { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .95 0 0 0 0 .85 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"), __STARS__, linear-gradient(180deg, #0f0d0c, #14110f 60%, #0f0d0c); background-size: 220px 220px, auto, auto; }
     html body .lock form, html body .next, html body .tw, html body .kx-log, html body .kx-p, html body .kx-cats li { background: var(--paper); }
     html body .lock .sun, html body .side .ttl i { border-radius: 0; box-shadow: none; }
     .seal { display: inline-grid; place-items: center; background: var(--shu); color: #fbefe6; font: 400 1em/1 var(--jp); border-radius: 3px; transform: rotate(-4deg);
       box-shadow: inset 0 0 0 2px rgba(255,255,255,.14), inset 0 0 0 4px var(--shu), inset 0 0 0 5px rgba(255,255,255,.35); }
     html body .side .ttl i { width: 30px; height: 30px; font-size: 18px; }
     html body .lock .sun { width: 64px; height: 64px; font-size: 38px; }
-    html body header.top { background: rgba(14,16,32,.86); }
+    html body header.top { background: rgba(15,13,12,.88); }
     /* overview: a flat rising sun, the title in brush, a double rule */
-    html body .hero { background: none; border: 0; border-bottom: 3px double var(--ink); padding: 18px 0 22px; overflow: visible; }
-    html body .hero::before { width: 128px; height: 128px; right: 4px; top: 6px; box-shadow: none; background: var(--shu); }
-    html body .hero h1 { max-width: calc(100% - 150px); font-size: clamp(34px, 6vw, 58px); line-height: 1.08; }
-    /* the chapters as a table of contents: kanji numbers, brush names, a red stroke on hover */
-    html body .tiles { grid-template-columns: 1fr 1fr; gap: 0 34px; margin: 26px 0 30px; position: relative; }
-    html body .tiles::before { content: "目次 · obsah"; grid-column: 1 / -1; font: 15px/1 var(--jp); color: var(--dim); letter-spacing: .08em; padding: 0 0 12px; border-bottom: 1px solid var(--ink); }
-    html body .tiles a { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto auto; align-items: center; gap: 4px 12px; min-height: 0; padding: 13px 4px 12px; background: none; border: 0; border-bottom: 1px solid var(--ink); overflow: visible; }
-    html body .tiles a::before { content: attr(data-no); font: 24px/1 var(--jp); color: rgb(var(--k)); text-align: center; }
-    html body .tiles a .ic { display: none; }
-    html body .tiles a b { font: 400 20px/1.25 var(--px); letter-spacing: -.02em; }
-    html body .tiles a .kj { position: static; font: 15px/1 var(--jp); color: rgba(var(--k),.75); writing-mode: vertical-rl; letter-spacing: .1em; }
-    html body .tiles a .cnt { margin: 0; font-size: 12.5px; min-width: 34px; text-align: right; }
-    html body .tiles a::after { content: ""; position: absolute; left: 52px; right: 40%; bottom: -1px; height: 7px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 14' preserveAspectRatio='none'%3E%3Cpath d='M2 8 C40 3 90 5 160 6 S320 9 420 6 560 4 598 7 L596 10 C520 11 430 12 330 11 S140 12 60 11 12 12 2 8Z' fill='%23d8343a'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat; transform: scaleX(0); transform-origin: left; transition: transform .35s cubic-bezier(.2,.8,.2,1); }
-    html body .tiles a:hover { background: none; box-shadow: none; transform: none; border-color: var(--ink); }
-    html body .bar { height: 5px; border-radius: 0; background: var(--ink); }
-    html body .bar span { border-radius: 0; background: var(--shu); }
-    html body .kx-mini .bar span { background: var(--gold); }
-    html body .tiles a:hover::after { transform: scaleX(1); }
-    html body .tiles a:hover b { color: #fff; }
+    html body .hero { background: var(--paper); border: 1px solid var(--ink); border-top: 3px solid var(--shu); padding: 24px 22px 22px; overflow: hidden; }
+    html body .hero::before { width: 104px; height: 104px; right: 24px; top: 22px; box-shadow: none; background: var(--shu); }
+    html body .hero h1 { max-width: calc(100% - 140px); font-size: clamp(34px, 6vw, 58px); line-height: 1.08; }
+    /* the chapters as tiles: icon for finding your way, name in brush, kanji quietly in the corner; flat, no glow */
+    html body .tiles a { background: var(--paper); border: 1px solid var(--ink); border-top: 3px solid rgb(var(--k)); }
+    html body .tiles a b { font: 400 19px/1.25 var(--px); letter-spacing: -.02em; }
+    html body .tiles a .ic svg { width: 28px; height: 28px; }
+    html body .tiles a .kj { color: rgba(var(--k),.22); }
+    html body .tiles a:hover { background: rgba(var(--k),.07); border-color: rgba(var(--k),.45); border-top-color: rgb(var(--k)); box-shadow: none; }
+    /* checklist and money on their own row above the chapters, bigger */
+    html body .tiles-top { grid-template-columns: 1fr 1fr; gap: 12px; margin: 22px 0 8px; }
+    html body .tiles-top a { min-height: 128px; padding: 16px 18px 14px; border-top-width: 4px; }
+    html body .tiles-top a b { font-size: 24px; }
+    html body .tiles-top a .kj { font-size: 40px; }
+    .tiles-h { font: 400 15px/1 var(--jp); color: var(--dim); letter-spacing: .06em; margin: 26px 0 -8px; display: flex; align-items: center; gap: 12px; }
+    .tiles-h::after { content: ""; flex: 1; height: 1px; background: var(--ink); }
     /* a chapter's head: number, brush title, the kanji standing upright, a brush stroke under it */
     html body .vhead { border-bottom: 0; padding-bottom: 20px; align-items: flex-end; }
     html body .vhead::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 9px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 14' preserveAspectRatio='none'%3E%3Cpath d='M2 8 C40 3 90 5 160 6 S320 9 420 6 560 4 598 7 L596 10 C520 11 430 12 330 11 S140 12 60 11 12 12 2 8Z' fill='%23d8343a'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat; opacity: .9; }
-    html body .vhead .ic { display: none; }
-    html body .vhead .num { font: 15px/1.4 var(--jp); color: rgb(var(--k)); letter-spacing: .06em; }
-    html body .vhead .num::before { content: attr(data-no); margin-right: 10px; }
+    html body .vhead .ic { background: rgba(var(--k),.13); }
+    html body .vhead .num { color: rgb(var(--k)); }
     html body .vhead h1 { font-size: clamp(30px, 5vw, 44px); }
     html body .vhead .kj { writing-mode: vertical-rl; font-size: 34px; letter-spacing: .12em; color: rgba(var(--k),.75); align-self: flex-end; margin-bottom: 4px; text-align: center; }
     h3::before, h2.h3::before { border-radius: 50%; width: 9px; height: 9px; }
     /* the side: no boxes around the icons, a red seal on the open chapter */
-    html body .nav a .ic { background: none; }
     html body .nav a.on { background: linear-gradient(90deg, rgba(var(--k),.12), transparent 80%); border-left-color: var(--shu); }
     /* done: a red 済 stamp, pressed in when ticked */
     ul.tasks li, .cl-ul li { position: relative; }
@@ -384,12 +379,13 @@
     html body .kx-add button, html body .cl-add button[type=submit] { background: var(--shu); border-color: var(--shu); color: #fff; }
     html body .ours { background: none; border: 1px solid var(--ink); border-left: 3px solid var(--gold); }
     @media (max-width: 900px) {
-      html body .tiles { grid-template-columns: 1fr; }
-      html body .tiles a { padding: 12px 2px; }
+      html body .tiles-top { grid-template-columns: 1fr 1fr; gap: 8px; }
+      html body .tiles-top a { min-height: 108px; padding: 12px 12px 10px; }
+      html body .tiles-top a b { font-size: 20px; }
       html body .hero::before { width: 84px; height: 84px; }
       html body .hero h1 { max-width: calc(100% - 96px); }
       html body .vhead .kj { font-size: 24px; }
-      .back { background: rgba(14,16,32,.94) !important; }
+      .back { background: rgba(15,13,12,.95) !important; }
     }
     @media (max-width: 640px) {
       .kx-add { grid-template-columns: 1fr; }
@@ -403,7 +399,7 @@
       .side { display: none; }
       .view { padding: 0 14px 50px; }
       .back { display: flex; position: sticky; top: 52px; z-index: 10; margin: 0 -14px 16px; padding: 8px 14px; align-items: center; gap: 10px;
-        background: rgba(11,10,18,.92); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+        background: rgba(15,13,12,.95); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
       .back button { padding: 7px 10px; }
       .back .bt { font-size: 14px; color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
       #v-prehled .back { display: none; }
@@ -807,7 +803,6 @@
     var t0 = performance.now(), d = 650;
     (function step(t) { var x = Math.min(1, (t - t0) / d), e = 1 - Math.pow(1 - x, 3); node.textContent = money(Math.round(from + (to - from) * e)); if (x < 1 && node.dataset.v == to) requestAnimationFrame(step); })(t0);
   }
-  function kan(n) { var d = "一二三四五六七八九"; return n < 10 ? d[n - 1] : n === 10 ? "十" : "十" + d[n - 11]; }
   function counts(v) { var cs = v.querySelectorAll("ul.tasks li:not(.gone) input[type=checkbox]"), n = 0; cs.forEach(function (c) { if (c.checked) n++; }); return [n, cs.length]; }
   function setCnt(node, c) { if (!node) return; node.textContent = c[1] ? c[0] + "/" + c[1] : ""; node.classList.toggle("all", c[1] > 0 && c[0] === c[1]); }
 
@@ -881,7 +876,6 @@
         var h = el("div", "vhead"); h.style.setProperty("--k", m.k);
         h.innerHTML = '<span class="ic">' + icon(m.ic) + '</span><div class="t"><div class="num"></div></div><span class="kj" aria-hidden="true"></span>';
         var cnt = el("span", "cnt"); h.querySelector(".num").appendChild(cnt); heads[it.id] = cnt;
-        if (it.sec) h.querySelector(".num").dataset.no = "第" + kan(i - 2) + "章";
         h.querySelector(".kj").textContent = m.kj;
         var h2 = el("h1"); if (it.sec) h2.innerHTML = it.sec.querySelector("h2").innerHTML; else h2.textContent = title; h.querySelector(".t").appendChild(h2);
         v.appendChild(h);
@@ -894,6 +888,8 @@
         hero.appendChild(prog);
         var km = el("a", "kx-mini"); km.href = "#kasa"; km.id = "kxm"; km.innerHTML = '<div class="row"><span>Kasička</span><span id="kxm-t"></span></div><div class="bar"><span id="kxm-b"></span></div>'; hero.appendChild(km);
         v.appendChild(hero);
+        var t0 = el("nav", "tiles tiles-top"); t0.setAttribute("aria-label", "Společné"); t0.id = "tiles0"; v.appendChild(t0);
+        v.appendChild(el("div", "tiles-h", "Kapitoly"));
         var tl = el("nav", "tiles"); tl.setAttribute("aria-label", "Kapitoly"); tl.id = "tiles"; v.appendChild(tl);
         var nxt = el("div", "next"); nxt.innerHTML = '<h2 class="h3" style="margin-top:0">Na řadě</h2><ul id="nx"></ul>'; v.appendChild(nxt);
         var sum = el("div", "in in-intro"); sum.appendChild(el("h2", "h3", "V kostce"));
@@ -925,8 +921,8 @@
         var tt = el("a"); tt.href = "#" + it.id; tt.style.setProperty("--k", m.k);
         tt.innerHTML = '<span class="ic">' + icon(m.ic) + '</span><b></b><span class="cnt"></span><span class="kj" aria-hidden="true"></span>';
         tt.querySelector("b").textContent = short; tt.querySelector(".kj").textContent = m.kj;
-        tt.dataset.no = it.id === "nastenka" ? "済" : it.id === "kasa" ? "金" : kan(i - 2);
-        tt.style.setProperty("--i", $("tiles").children.length); $("tiles").appendChild(tt); tiles[it.id] = tt;
+        var row = $(it.id === "nastenka" || it.id === "kasa" ? "tiles0" : "tiles");
+        tt.style.setProperty("--i", $("tiles0").children.length + $("tiles").children.length); row.appendChild(tt); tiles[it.id] = tt;
       }
     });
     src.remove();
