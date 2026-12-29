@@ -83,12 +83,6 @@ const c = crypto.createCipheriv("aes-256-gcm", key, iv);
 const ct = Buffer.concat([c.update(Buffer.from(body2, "utf8")), c.final(), c.getAuthTag()]);
 const box = { v: 1, kdf: "PBKDF2-SHA256", iter, salt: salt.toString("base64"), iv: iv.toString("base64"), ct: ct.toString("base64") };
 
-// a tile of small pixel stars for the background, always the same
-let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-let st = "";
-for (let i = 0; i < 46; i++) { const x = Math.floor(rnd() * 420), y = Math.floor(rnd() * 420), z = rnd() < .15 ? 2 : 1, o = (.25 + rnd() * .55).toFixed(2);
-  st += `<rect x='${x}' y='${y}' width='${z}' height='${z}' fill='%23fff' opacity='${o}'/>`; }
-const stars = `url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='420' height='420'>${st}</svg>")`;
 const tpl = fs.readFileSync(__dirname + "/page.html", "utf8");
-fs.writeFileSync(out, tpl.split("__STARS__").join(stars).replace("__BOX__", JSON.stringify(box)));
+fs.writeFileSync(out, tpl.replace("__BOX__", JSON.stringify(box)));
 console.log("tasks:", task, "chapters:", chapters.length, "bytes:", ct.length);

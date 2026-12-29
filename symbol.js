@@ -9,7 +9,7 @@ try { if (localStorage.getItem("qr:crt") === "1") document.documentElement.class
   wrap(Element.prototype, "scrollIntoView"); wrap(Element.prototype, "scrollTo"); wrap(Element.prototype, "scrollBy"); wrap(window, "scrollTo"); wrap(window, "scrollBy");
 })();
 /* Picks the logo mark for this page: one of three, at random, never the same as on the previous page.
-   The same mark is used for the header logo (CSS mask) and the browser-tab favicon (accent green).
+   The mark is used for the header logo (CSS mask); the browser tab always shows the Hrot star.
    Runs in <head> before first paint so there is no flash. "Previous" is remembered in localStorage,
    with window.name as a fallback for browsers that isolate localStorage per file (file:// in Firefox/Safari). */
 (function () {
@@ -26,7 +26,6 @@ try { if (localStorage.getItem("qr:crt") === "1") document.documentElement.class
   var ci; do { ci = Math.floor(Math.random() * COLS.length); } while (ci === lc);
   try { localStorage.setItem("logoCol", String(ci)); } catch (e) {}
   document.documentElement.style.setProperty("--logo-c", COLS[ci]);
-  var GREEN = COLS[ci]; /* favicon in the same colour */
   var KEY = "logoMark";
   var last = -1;
   try {
@@ -50,23 +49,11 @@ try { if (localStorage.getItem("qr:crt") === "1") document.documentElement.class
   root.setAttribute("data-sym", NAMES[pick]);
   root.style.setProperty("--logo", 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")');
 
-  /* favicon: same shape, accent green */
-  var fav = svg.replace("<path ", "<path fill='" + GREEN + "' ");
-  var link = document.createElement("link");
-  link.rel = "icon";
-  link.type = "image/svg+xml";
-  link.href = "data:image/svg+xml," + encodeURIComponent(fav);
-  /* since 2.0 the tab shows the yellow Hrot star, the same as in the top bar; the changing marks stay only in the look before 2.0 */
-  var old1 = false; try { old1 = sessionStorage.getItem("qr:v1") === "1"; } catch (e) {}
-  if (!old1) link.href = "favicon.svg";
-  document.head.appendChild(link);
-  /* the header paints the mark in the section's own colour: once the page is styled, the tab icon follows it */
-  function syncFav() { if (!old1) return;
-    const b = document.querySelector(".site-header .brand"); if (!b) return;
-    const c = getComputedStyle(b, "::before").backgroundColor; if (!c || c === "rgba(0, 0, 0, 0)") return;
-    link.href = "data:image/svg+xml," + encodeURIComponent(svg.replace("<path ", "<path fill='" + c + "' "));
+  /* the tab and the address bar always show the yellow Hrot star (the changing marks are only in the header of the look before 2.0);
+     "?v=2" makes browsers drop the old marks they kept for hrot.org in history */
+  if (!document.querySelector("link[rel=icon][type='image/svg+xml']")) {
+    var link = document.createElement("link"); link.rel = "icon"; link.type = "image/svg+xml"; link.href = "favicon.svg?v=2"; document.head.appendChild(link);
   }
-  if (document.readyState === "complete") syncFav(); else addEventListener("load", syncFav);
 
   /* lets the easter eggs borrow a mark for a moment */
   window.qrLogo = {
