@@ -340,6 +340,15 @@
     html body .tiles a .ic svg { width: 28px; height: 28px; }
     html body .tiles a .kj { color: rgba(var(--k),.22); }
     html body .tiles a:hover { background: rgba(var(--k),.07); border-color: rgba(var(--k),.45); border-top-color: rgb(var(--k)); box-shadow: none; }
+    /* the checklist and the money box open from their bars at the top */
+    html body .hero a.prog, html body .hero a.kx-mini { display: block; position: relative; max-width: calc(100% - 140px); margin: 10px -12px 0; padding: 10px 12px 12px; border: 1px solid transparent; color: var(--fg); text-decoration: none; transition: background-color .2s, border-color .2s; }
+    html body .hero a.prog:hover, html body .hero a.kx-mini:hover { background: rgba(255,255,255,.04); border-color: var(--ink); }
+    html body .hero .row { align-items: center; color: var(--dim); }
+    html body .hero .lb { display: inline-flex; align-items: center; gap: 9px; color: var(--fg); font-weight: 600; }
+    html body .hero .lb svg { color: var(--gold); width: 22px; height: 22px; }
+    html body .hero .go { font-style: normal; display: inline-block; margin-left: 10px; color: var(--dim); transition: transform .2s, color .2s; }
+    html body .hero a:hover .go { transform: translateX(4px); color: var(--fg); }
+    html body .hero .bar { margin-top: 9px; }
     /* checklist and money on their own row above the chapters, bigger */
     html body .tiles-top { grid-template-columns: 1fr 1fr; gap: 12px; margin: 22px 0 8px; }
     html body .tiles-top a { min-height: 128px; padding: 16px 18px 14px; border-top-width: 4px; }
@@ -379,6 +388,7 @@
     html body .kx-add button, html body .cl-add button[type=submit] { background: var(--shu); border-color: var(--shu); color: #fff; }
     html body .ours { background: none; border: 1px solid var(--ink); border-left: 3px solid var(--gold); }
     @media (max-width: 900px) {
+      html body .hero a.prog, html body .hero a.kx-mini { max-width: none; }
       html body .tiles-top { grid-template-columns: 1fr 1fr; gap: 8px; }
       html body .tiles-top a { min-height: 108px; padding: 12px 12px 10px; }
       html body .tiles-top a b { font-size: 20px; }
@@ -884,11 +894,10 @@
         var sec0 = secs[0], h1 = sec0.querySelector("h1"), hero = el("div", "hero");
         hero.appendChild(h1);
         var first = sec0.querySelector("p"); if (first) { first.style.cssText = "font-size:14px;color:var(--dim);position:relative"; hero.appendChild(first); }
-        var prog = el("a", "prog"); prog.href = "#nastenka"; prog.innerHTML = '<div class="row"><span>Checklist: hotovo <b id="pd">0</b> z <b id="pt">0</b></span><span class="go">Otevřít →</span></div><div class="bar"><span id="pb"></span></div>';
+        var prog = el("a", "prog"); prog.href = "#nastenka"; prog.innerHTML = '<div class="row"><span class="lb">' + icon("check") + 'Náš checklist</span><span>hotovo <b id="pd">0</b> z <b id="pt">0</b><i class="go" aria-hidden="true">→</i></span></div><div class="bar"><span id="pb"></span></div>';
         hero.appendChild(prog);
-        var km = el("a", "kx-mini"); km.href = "#kasa"; km.id = "kxm"; km.innerHTML = '<div class="row"><span>Kasička</span><span id="kxm-t"></span></div><div class="bar"><span id="kxm-b"></span></div>'; hero.appendChild(km);
+        var km = el("a", "kx-mini"); km.href = "#kasa"; km.id = "kxm"; km.innerHTML = '<div class="row"><span class="lb">' + icon("coin") + 'Kasička</span><span><span id="kxm-t"></span><i class="go" aria-hidden="true">→</i></span></div><div class="bar"><span id="kxm-b"></span></div>'; hero.appendChild(km);
         v.appendChild(hero);
-        var t0 = el("nav", "tiles tiles-top"); t0.setAttribute("aria-label", "Společné"); t0.id = "tiles0"; v.appendChild(t0);
         v.appendChild(el("div", "tiles-h", "Kapitoly"));
         var tl = el("nav", "tiles"); tl.setAttribute("aria-label", "Kapitoly"); tl.id = "tiles"; v.appendChild(tl);
         var nxt = el("div", "next"); nxt.innerHTML = '<h2 class="h3" style="margin-top:0">Na řadě</h2><ul id="nx"></ul>'; v.appendChild(nxt);
@@ -917,12 +926,11 @@
       a.innerHTML = '<span class="ic">' + icon(m.ic) + '</span><span></span><span class="cnt"></span>'; a.children[1].textContent = short;
       $("nav").appendChild(a); navs[it.id] = a;
       if (i === 2) $("nav").appendChild(el("div", "sep"));
-      if (it.id !== "prehled") {
+      if (it.id !== "prehled" && it.id !== "nastenka" && it.id !== "kasa") {   // these two open from the bars at the top
         var tt = el("a"); tt.href = "#" + it.id; tt.style.setProperty("--k", m.k);
         tt.innerHTML = '<span class="ic">' + icon(m.ic) + '</span><b></b><span class="cnt"></span><span class="kj" aria-hidden="true"></span>';
         tt.querySelector("b").textContent = short; tt.querySelector(".kj").textContent = m.kj;
-        var row = $(it.id === "nastenka" || it.id === "kasa" ? "tiles0" : "tiles");
-        tt.style.setProperty("--i", $("tiles0").children.length + $("tiles").children.length); row.appendChild(tt); tiles[it.id] = tt;
+        tt.style.setProperty("--i", $("tiles").children.length); $("tiles").appendChild(tt); tiles[it.id] = tt;
       }
     });
     src.remove();
