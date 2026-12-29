@@ -328,12 +328,12 @@ sky.addEventListener("pointermove", e => {
     return; }
   const dx = e.clientX - last[0], dy = e.clientY - last[1]; if (!dragged && Math.hypot(e.clientX - last[0], e.clientY - last[1]) < 5) return;
   if (!dragged) { dragged = true; pinned = lastNear && (lastNear.tt || 0) > .5 ? lastNear : null; sky.setPointerCapture(e.pointerId); sky.classList.add("drag"); }
-  if (goal.w < full.w - .5) { const s = goal.w / SW(); goal.x -= dx * s; goal.y -= dy * s; keepOn(); go(); } last = [e.clientX, e.clientY]; hideTip(); });
-/* moving around an open constellation (a finger reading down a long list) never slides off to the next one: the middle of the view stays over its stars */
-function keepOn() { const c = pinned; if (!c) return; let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
-  Object.values(c.cur).forEach(([x, y, o]) => { if (o < .3) return; x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); });
-  if (!isFinite(x0)) return; const mx = goal.x + goal.w / 2, my = goal.y + goal.h / 2, cx = Math.min(x1, Math.max(x0, mx)), cy = Math.min(y1, Math.max(y0, my));
-  goal.x += cx - mx; goal.y += cy - my; }
+  if (goal.w < full.w - .5) { const s = goal.w / SW(); if (!pinned) goal.x -= dx * s; goal.y -= dy * s; keepOn(); go(); } last = [e.clientX, e.clientY]; hideTip(); });   // an open constellation only scrolls up and down, like a page
+/* scrolling an open constellation (a finger reading down a long list) stays on it: from its first line at the middle of the screen down to its last */
+function keepOn() { const c = pinned; if (!c) return; let y0 = Infinity, y1 = -Infinity;
+  Object.values(c.cur).forEach(([x, y, o]) => { if (o < .3) return; y0 = Math.min(y0, y); y1 = Math.max(y1, y); });
+  if (!isFinite(y0)) return; const D = c.dstack[c.dstack.length - 1], f = D ? D.fit : c.fit, my = goal.y + goal.h / 2;
+  const lo = Math.min(f.my, y0), hi = Math.max(f.my, y1); goal.y += Math.min(hi, Math.max(lo, my)) - my; }
 const up = e => { ptr.delete(e.pointerId); if (ptr.size < 2) pinch = null; sky.classList.remove("drag"); };
 sky.addEventListener("pointerup", up); sky.addEventListener("pointercancel", up);
 sky.addEventListener("click", e => {
