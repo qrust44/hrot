@@ -50,7 +50,7 @@ function build() {
   L = innerWidth / innerHeight < .9 ? TALL : WIDE; const asp = innerWidth / innerHeight;
   full = asp > L.W / L.H ? { x: -(L.H * asp - L.W) / 2, y: 0, w: L.H * asp, h: L.H } : { x: 0, y: -(L.W / asp - L.H) / 2, w: L.W, h: L.W / asp };
   cam = { ...full }; goal = { ...full };
-  sky.innerHTML = ""; dust.innerHTML = ""; built = []; dustEls = []; N = {};
+  sky.innerHTML = ""; dust.innerHTML = ""; dust.dataset.vb = ""; built = []; dustEls = []; N = {};
   let q = 11; const rnd = () => (q = (Math.imul(q, 1103515245) + 12345) >>> 0) / 4294967296;
   for (let i = 0; i < 520; i++) { const x = full.x - full.w * .3 + rnd() * full.w * 1.6, y = full.y - full.h * .3 + rnd() * full.h * 1.6, sz = rnd() < .1 ? 3 : 2;
     dustEls.push([el("rect", { x: x | 0, y: y | 0, width: sz, height: sz }, dust), .1 + rnd() * .42, Math.hypot(x - L.W / 2, y - L.H / 2)]); }
@@ -99,7 +99,10 @@ function render(now) {
   const k = full.w / cam.w, u = UNIT();
   // dust drifts a little slower than the stars, so the sky has depth
   const pk = 1 + (k - 1) * .35, dw = full.w / pk, dh = full.h / pk, fx = (cam.x + cam.w / 2 - full.x - full.w / 2) * .35, fy = (cam.y + cam.h / 2 - full.y - full.h / 2) * .35;
-  dust.setAttribute("viewBox", `${full.x + full.w / 2 + fx - dw / 2} ${full.y + full.h / 2 + fy - dh / 2} ${dw} ${dh}`);
+  // moved as a picture (the graphics card does that for free) instead of being drawn again every frame
+  if (dust.dataset.vb !== "1") { dust.setAttribute("viewBox", `${full.x} ${full.y} ${full.w} ${full.h}`); dust.dataset.vb = "1"; }
+  const vx = full.x + full.w / 2 + fx - dw / 2, vy = full.y + full.h / 2 + fy - dh / 2, sx = SW() / full.w;
+  dust.style.transform = `translate(${(-pk * (vx - full.x) * sx).toFixed(1)}px, ${(-pk * (vy - full.y) * sx).toFixed(1)}px) scale(${pk.toFixed(4)})`;
   const ss = u * Math.pow(k, .45) * (innerWidth < 700 ? .72 : 1), settled = now || (Math.abs(goal.w - cam.w) < .06 && Math.abs(goal.x - cam.x) < .06);
   // the sizes of labels and stars change in small steps while moving (each change makes the browser re-lay every label), exactly at rest
   if (settled || Math.abs(u / lastU - 1) > .03) { sky.style.setProperty("--u", u); lastU = u; }
@@ -133,7 +136,7 @@ function clampGoal() {
 let raf = 0;
 function tick() { raf = 0; const f = reduce ? 1 : .16; let moving = false;
   for (const k of ["x", "y", "w", "h"]) { const d = goal[k] - cam[k]; if (Math.abs(d) > .05) { cam[k] += d * f; moving = true; } else cam[k] = goal[k]; }
-  render(); if (moving || render.busy) raf = requestAnimationFrame(tick); }
+  render(); const on = moving || render.busy; if (sky._mv !== on) { sky._mv = on; sky.classList.toggle("moving", on); } if (on) raf = requestAnimationFrame(tick); }
 const go = () => { clampGoal(); if (!raf) raf = requestAnimationFrame(tick); };
 function zoomAt(px, py, factor) {   // px, py: a point on the screen that stays where it is
   const r = sky.getBoundingClientRect(), fx = (px - r.left) / r.width, fy = (py - r.top) / r.height, X = goal.x + fx * goal.w, Y = goal.y + fy * goal.h;
