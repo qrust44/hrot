@@ -1,0 +1,72 @@
+// Builds the private Japan plan page: markdown -> HTML, then AES-256-GCM with a key from the password (PBKDF2-SHA256).
+// Only the ciphertext goes into the site. Usage: node build.cjs plan.md out.html "password"
+const fs = require("fs"), crypto = require("crypto");
+const [, , src, out, pass] = process.argv;
+if (!pass) { console.error("usage: node build.cjs plan.md out.html password"); process.exit(1); }
+const md = fs.readFileSync(src, "utf8").replace(/\r/g, "");
+
+const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const inline = s => {
+  s = esc(s.replace(/\\~/g, "~"));
+  s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, t, u) => `<a href="${u}" rel="noopener noreferrer" target="_blank">${t}</a>`);
+  s = s.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+  s = s.replace(/(^|[\s(])([\w.+-]+@[\w-]+(?:\.[\w-]+)+)/g, '$1<a href="mailto:$2">$2</a>');
+  return s;
+};
+const slug = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+let task = 0;
+function block(lines) {   // markdown lines (no ## / ###) -> html
+  let h = "", i = 0;
+  while (i < lines.length) {
+    const l = lines[i];
+    if (!l.trim()) { i++; continue; }
+    if (l.startsWith("#### ")) { h += `<h3>${inline(l.slice(5))}</h3>\n`; i++; continue; }
+    if (l.startsWith("|")) {
+      const rows = []; while (i < lines.length && lines[i].startsWith("|")) rows.push(lines[i++]);
+      const cells = r => r.replace(/^\||\|$/g, "").split("|").map(c => c.trim());
+      const head = cells(rows[0]), body = rows.slice(2).map(cells), blank = head.every(c => !c);
+      h += `<div class="tw"><table${blank ? ' class="kv"' : ""}>` + (blank ? "" : `<thead><tr>${head.map(c => `<th scope="col">${inline(c)}</th>`).join("")}</tr></thead>`) +
+        `<tbody>${body.map(r => `<tr>${r.map((c, j) => blank && j === 0 ? `<th scope="row">${inline(c)}</th>` : `<td${blank ? "" : ` data-l="${esc(head[j].replace(/\*\*/g, ""))}"`}>${inline(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>\n`;
+      continue;
+    }
+    if (/^- /.test(l)) {
+      const items = []; while (i < lines.length && /^- /.test(lines[i])) items.push(lines[i++].slice(2));
+      const tasks = items.every(t => t.startsWith("[ ] "));
+      h += tasks ? `<ul class="tasks">${items.map(t => { const n = task++; return `<li><label><input type="checkbox" data-t="${n}"><span>${inline(t.slice(4))}</span></label></li>`; }).join("")}</ul>\n`
+                 : `<ul>${items.map(t => `<li>${inline(t)}</li>`).join("")}</ul>\n`;
+      continue;
+    }
+    if (/^\d+\. /.test(l)) {
+      const items = []; while (i < lines.length && /^\d+\. /.test(lines[i])) items.push(lines[i++].replace(/^\d+\. /, ""));
+      h += `<ol>${items.map(t => `<li>${inline(t)}</li>`).join("")}</ol>\n`; continue;
+    }
+    const para = []; while (i < lines.length && lines[i].trim() && !/^(\||- |\d+\. |#)/.test(lines[i])) para.push(lines[i++]);
+    h += `<p>${inline(para.join(" "))}</p>\n`;
+  }
+  return h;
+}
+
+const all = md.split("\n");
+const title = all[0].replace(/^## /, "");
+const parts = []; let cur = { t: null, lines: [] };
+all.slice(1).forEach(l => { if (l.startsWith("### ")) { parts.push(cur); cur = { t: l.slice(4), lines: [] }; } else cur.lines.push(l); });
+parts.push(cur);
+const intro = parts.shift();
+const chapters = parts.map(p => ({ t: p.t, id: slug(p.t), html: block(p.lines) }));
+const body =
+  `<h1>${inline(title)}</h1>\n${block(intro.lines)}` +
+  `<nav class="toc" aria-label="Kapitoly">${chapters.map(c => `<a href="#${c.id}">${inline(c.t)}</a>`).join("")}</nav>\n` +
+  `<p class="tools"><button type="button" data-all="1">Rozbalit vše</button> <button type="button" data-all="0">Sbalit vše</button></p>\n` +
+  chapters.map(c => `<details class="ch" id="${c.id}"><summary><h2>${inline(c.t)}</h2></summary><div class="in">\n${c.html}</div></details>`).join("\n");
+
+// encrypt
+const salt = crypto.randomBytes(16), iv = crypto.randomBytes(12), iter = 600000;
+const key = crypto.pbkdf2Sync(Buffer.from(pass.normalize("NFC")), salt, iter, 32, "sha256");
+const c = crypto.createCipheriv("aes-256-gcm", key, iv);
+const ct = Buffer.concat([c.update(Buffer.from(body, "utf8")), c.final(), c.getAuthTag()]);
+const box = { v: 1, kdf: "PBKDF2-SHA256", iter, salt: salt.toString("base64"), iv: iv.toString("base64"), ct: ct.toString("base64") };
+
+const tpl = fs.readFileSync(__dirname + "/page.html", "utf8");
+fs.writeFileSync(out, tpl.replace("__BOX__", JSON.stringify(box)));
+console.log("tasks:", task, "chapters:", chapters.length, "bytes:", ct.length);

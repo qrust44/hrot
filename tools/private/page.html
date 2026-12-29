@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Soukromé</title>
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#070810">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <!-- A private page. What is below is encrypted (AES-256-GCM, key from the password via PBKDF2-SHA256):
+       without the password nobody can read it, not even in the source. Not linked from anywhere. -->
+  <style>
+    :root { color-scheme: dark; --bg: #070810; --fg: #e6e4dc; --dim: #9a9cab; --line: rgba(255,255,255,.1); --acc: #ec685a; --card: #0e1018; }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html { background: var(--bg); }
+    body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-text-size-adjust: 100%; }
+    main { max-width: 860px; margin: 0 auto; padding: 24px 16px 80px; }
+    a { color: #ffb0a6; } a:hover { color: #fff; }
+    h1 { font-size: clamp(24px, 6vw, 34px); line-height: 1.2; margin: 8px 0 12px; }
+    h2 { font-size: 19px; margin: 0; display: inline; }
+    h3 { font-size: 16.5px; margin: 26px 0 8px; color: #fff; }
+    p { margin: 10px 0; }
+    .lock { min-height: 80vh; display: grid; place-items: center; }
+    .lock form { width: min(360px, 100%); display: grid; gap: 12px; }
+    .lock label { color: var(--dim); font-size: 14px; }
+    .lock input[type=password] { font: inherit; padding: 12px; background: var(--card); color: var(--fg); border: 1px solid var(--line); border-radius: 6px; width: 100%; }
+    .lock .rem { display: flex; gap: 8px; align-items: center; }
+    button { font: inherit; font-size: 14px; padding: 9px 14px; background: var(--card); color: var(--fg); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+    button.go { background: var(--acc); border-color: var(--acc); color: #1a0806; font-weight: 600; }
+    .err { color: #ff9b8f; min-height: 1.4em; font-size: 14px; margin: 0; }
+    .toc { position: sticky; top: 0; z-index: 2; display: flex; gap: 6px; overflow-x: auto; padding: 10px 0; margin: 18px 0 6px; background: var(--bg); border-bottom: 1px solid var(--line); scrollbar-width: none; }
+    .toc::-webkit-scrollbar { display: none; }
+    .toc a { flex: none; font-size: 13.5px; text-decoration: none; color: var(--fg); padding: 6px 11px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); white-space: nowrap; }
+    .toc a.on { border-color: var(--acc); color: #fff; }
+    .tools { display: flex; gap: 8px; justify-content: flex-end; margin: 6px 0 10px; }
+    .tools button { font-size: 13px; padding: 6px 10px; }
+    details.ch { border: 1px solid var(--line); border-radius: 8px; background: var(--card); margin: 10px 0; scroll-margin-top: 64px; }
+    details.ch > summary { cursor: pointer; padding: 14px 16px; list-style: none; display: flex; justify-content: space-between; gap: 12px; align-items: center; }
+    details.ch > summary::-webkit-details-marker { display: none; }
+    details.ch > summary::after { content: "+"; font-size: 22px; line-height: 1; color: var(--acc); flex: none; }
+    details.ch[open] > summary::after { content: "−"; }
+    details.ch .in { padding: 0 16px 16px; border-top: 1px solid var(--line); }
+    .tw { overflow-x: auto; margin: 12px 0; -webkit-overflow-scrolling: touch; }
+    table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+    th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+    thead th { color: var(--dim); font-weight: 600; font-size: 13px; white-space: nowrap; }
+    table.kv th { width: 32%; color: var(--dim); font-weight: 600; }
+    td { min-width: 110px; }
+    table.kv td { min-width: 0; }
+    ul, ol { padding-left: 22px; } li { margin: 5px 0; }
+    ul.tasks { list-style: none; padding: 0; }
+    ul.tasks label { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; padding: 6px 0; }
+    ul.tasks input { width: 20px; height: 20px; flex: none; margin: 2px 0 0; accent-color: var(--acc); }
+    ul.tasks input:checked + span { color: var(--dim); text-decoration: line-through; text-decoration-color: rgba(255,255,255,.3); }
+    .bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; color: var(--dim); font-size: 13px; }
+    @media (max-width: 600px) { body { font-size: 15.5px; } table { font-size: 14px; } table.kv th { width: 38%; }
+      /* on a phone, every row of a wide table becomes a small card with its labels */
+      table:not(.kv) thead { display: none; }
+      table:not(.kv), table:not(.kv) tbody, table:not(.kv) tr { display: block; width: 100%; }
+      table:not(.kv) tr { border: 1px solid var(--line); border-radius: 6px; margin: 0 0 10px; padding: 4px 0; }
+      table:not(.kv) td { display: grid; grid-template-columns: 38% 1fr; gap: 10px; min-width: 0; border: 0; padding: 5px 10px; }
+      table:not(.kv) td::before { content: attr(data-l); color: var(--dim); font-size: 12.5px; }
+      table:not(.kv) td:first-child { font-weight: 600; }
+      table:not(.kv) td:empty { display: none; } }
+  </style>
+</head>
+<body>
+<main id="main">
+  <div class="lock" id="lock">
+    <form id="f" autocomplete="off">
+      <h1 style="font-size:20px;margin:0">Soukromá stránka</h1>
+      <label for="pw">Tahle stránka je zamčená. Heslo:</label>
+      <input type="password" id="pw" autocomplete="current-password" required>
+      <label class="rem"><input type="checkbox" id="rem"> Zapamatovat na tomhle zařízení</label>
+      <button class="go" type="submit">Otevřít</button>
+      <p class="err" id="err" role="alert"></p>
+    </form>
+  </div>
+  <div id="plan" hidden>
+    <div class="bar"><span>Odškrtnuté úkoly se ukládají jen v tomhle prohlížeči.</span><button type="button" id="out">Zamknout</button></div>
+    <div id="doc"></div>
+  </div>
+</main>
+<script type="application/json" id="box">__BOX__</script>
+<script>
+(function () {
+  var box = JSON.parse(document.getElementById("box").textContent), K = "jp28:key", T = "jp28:tasks";
+  var b64 = function (s) { return Uint8Array.from(atob(s), function (c) { return c.charCodeAt(0); }); };
+  var toB64 = function (u) { return btoa(String.fromCharCode.apply(null, new Uint8Array(u))); };
+  var $ = function (id) { return document.getElementById(id); };
+  function derive(pw) {
+    return crypto.subtle.importKey("raw", new TextEncoder().encode(pw.normalize("NFC")), "PBKDF2", false, ["deriveBits"])
+      .then(function (k) { return crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt: b64(box.salt), iterations: box.iter }, k, 256); });
+  }
+  function open(raw) {
+    return crypto.subtle.importKey("raw", raw, "AES-GCM", false, ["decrypt"])
+      .then(function (k) { return crypto.subtle.decrypt({ name: "AES-GCM", iv: b64(box.iv) }, k, b64(box.ct)); })
+      .then(function (pt) { show(new TextDecoder().decode(pt)); return raw; });
+  }
+  function show(html) {
+    var doc = $("doc"); doc.innerHTML = html; $("lock").hidden = true; $("plan").hidden = false; document.title = "Japonsko 2028";
+    var done = {}; try { done = JSON.parse(localStorage.getItem(T) || "{}"); } catch (e) {}
+    doc.querySelectorAll("input[data-t]").forEach(function (c) { c.checked = !!done[c.dataset.t];
+      c.addEventListener("change", function () { done[c.dataset.t] = c.checked; try { localStorage.setItem(T, JSON.stringify(done)); } catch (e) {} }); });
+    var chs = [].slice.call(doc.querySelectorAll("details.ch")), toc = [].slice.call(doc.querySelectorAll(".toc a"));
+    function go(id, scroll) { var d = document.getElementById(id); if (!d) return; d.open = true; if (scroll) d.scrollIntoView({ block: "start" });
+      toc.forEach(function (a) { a.classList.toggle("on", a.getAttribute("href") === "#" + id); }); }
+    toc.forEach(function (a) { a.addEventListener("click", function (e) { e.preventDefault(); var id = a.getAttribute("href").slice(1); go(id, true); history.replaceState(null, "", "#" + id); }); });
+    doc.querySelectorAll("[data-all]").forEach(function (bt) { bt.addEventListener("click", function () { chs.forEach(function (d) { d.open = bt.dataset.all === "1"; }); }); });
+    if (location.hash) go(location.hash.slice(1), true); else if (chs[0]) chs[0].open = true;
+  }
+  var saved = null; try { saved = localStorage.getItem(K); } catch (e) {}
+  if (saved) open(b64(saved).buffer).catch(function () { try { localStorage.removeItem(K); } catch (e) {} });
+  $("f").addEventListener("submit", function (e) {
+    e.preventDefault(); $("err").textContent = "Otevírám…";
+    derive($("pw").value).then(open).then(function (raw) { $("pw").value = ""; $("err").textContent = "";
+      if ($("rem").checked) try { localStorage.setItem(K, toB64(raw)); } catch (x) {} })
+      .catch(function () { $("err").textContent = "Špatné heslo."; });
+  });
+  $("out").addEventListener("click", function () { try { localStorage.removeItem(K); } catch (e) {} location.replace(location.pathname); });
+})();
+</script>
+</body>
+</html>
