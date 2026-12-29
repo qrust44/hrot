@@ -90,7 +90,9 @@ function build() {
 function measure() { const u = full.w / sky.clientWidth; built.forEach(c => { c.tw = c.title.querySelector("text").getComputedTextLength() / u; }); }   // the name's width in screen pixels, once
 
 /* ---------- the camera: everything eases towards where it should be ---------- */
-const UNIT = () => cam.w / sky.clientWidth; let lastNear = null;
+/* the sky's width on screen, read once and on resize: reading it every frame made the browser lay the page out again each time */
+let skyW = 0; const SW = () => skyW || (skyW = sky.clientWidth || innerWidth); addEventListener("resize", () => { skyW = 0; });
+const UNIT = () => cam.w / SW(); let lastNear = null, lastU = 0, lastSS = 0;
 function render(now) {
   if (now) cam = { ...goal };
   sky.setAttribute("viewBox", `${cam.x} ${cam.y} ${cam.w} ${cam.h}`);
@@ -98,7 +100,10 @@ function render(now) {
   // dust drifts a little slower than the stars, so the sky has depth
   const pk = 1 + (k - 1) * .35, dw = full.w / pk, dh = full.h / pk, fx = (cam.x + cam.w / 2 - full.x - full.w / 2) * .35, fy = (cam.y + cam.h / 2 - full.y - full.h / 2) * .35;
   dust.setAttribute("viewBox", `${full.x + full.w / 2 + fx - dw / 2} ${full.y + full.h / 2 + fy - dh / 2} ${dw} ${dh}`);
-  sky.style.setProperty("--u", u); sky.style.setProperty("--ss", (u * Math.pow(k, .45) * (innerWidth < 700 ? .72 : 1)).toFixed(4)); sky.style.setProperty("--lo", smooth(1.3, 1.7, k).toFixed(3));
+  const ss = u * Math.pow(k, .45) * (innerWidth < 700 ? .72 : 1), settled = now || (Math.abs(goal.w - cam.w) < .06 && Math.abs(goal.x - cam.x) < .06);
+  // the sizes of labels and stars change in small steps while moving (each change makes the browser re-lay every label), exactly at rest
+  if (settled || Math.abs(u / lastU - 1) > .03) { sky.style.setProperty("--u", u); lastU = u; }
+  if (settled || Math.abs(ss / lastSS - 1) > .02) { sky.style.setProperty("--ss", ss.toFixed(4)); lastSS = ss; } sky.style.setProperty("--lo", smooth(1.3, 1.7, k).toFixed(3));
   const co = (1 - smooth(1.04, 1.22, k)) * (1 - Math.min(1, Math.max(0, ...built.map(c => c.tt || 0)) * 2)); center.style.setProperty("--co", co.toFixed(3)); center.style.setProperty("--cs", (1 + (k - 1) * .25).toFixed(3)); center.classList.toggle("off", co < .5);
   // close up: which constellation is in the middle
   let near = built.find(c => c.dstack.length) || null; if (!near && k > 1.07) { const mx = cam.x + cam.w / 2, my = cam.y + cam.h / 2; const dd = c => Math.hypot(c.fit.mx - mx, c.fit.my - my); near = built.reduce((a, b) => dd(b) < dd(a) ? b : a); }
@@ -108,7 +113,9 @@ function render(now) {
   let busy = false;
   built.forEach(c => { if (c !== near) c.dstack = [];
     const want = c === near ? smooth(1.04, Math.max(1.1, Math.min(c.fitK, 2.2) * .96), k) : 0, cur = c.tt ?? 0, nx = now || reduce || Math.abs(want - cur) < .004 ? want : cur + (want - cur) * .18;
-    if (nx !== want) busy = true; c.tt = nx; if (place(c, nx, now)) busy = true; c.g.style.setProperty("--lo", smooth(.45, .9, nx).toFixed(3)); c.g.style.setProperty("--l2", c === near ? Math.max(nx, smooth(1.15, 1.45, k)).toFixed(3) : (smooth(1.15, 1.45, k) * (1 - smooth(1.3, 1.6, k))).toFixed(3));
+    if (nx !== want) busy = true; c.tt = nx;
+    const Dn = c.dstack[c.dstack.length - 1] || null;   // a constellation that is at rest and not changing is left alone
+    if (now || !c._rest || c._t !== nx || c._D !== Dn) { const mv = place(c, nx, now); if (mv) busy = true; c._rest = !mv; c._t = nx; c._D = Dn; } c.g.style.setProperty("--lo", smooth(.45, .9, nx).toFixed(3)); c.g.style.setProperty("--l2", c === near ? Math.max(nx, smooth(1.15, 1.45, k)).toFixed(3) : (smooth(1.15, 1.45, k) * (1 - smooth(1.3, 1.6, k))).toFixed(3));
     const w = c.tw * u, gap = 8 * u, rl = (innerWidth < 700 ? 12 : 24) * u;
     c.rules[0].setAttribute("x1", c.cx - w / 2 - gap - rl); c.rules[0].setAttribute("x2", c.cx - w / 2 - gap); c.rules[1].setAttribute("x1", c.cx + w / 2 + gap); c.rules[1].setAttribute("x2", c.cx + w / 2 + gap + rl);
     c.rules.forEach(r => { r.setAttribute("y1", (c.tyNow ?? c.ty) - 4 * u); r.setAttribute("y2", (c.tyNow ?? c.ty) - 4 * u); }); });
@@ -214,7 +221,7 @@ function place(c, t, now) {   // where every star should be, and how bright; the
     if (D) { if (D.set.has(n)) { [x, y] = D.P[n]; op = 1; } else if (n === D.n) { op = 1; if (D.at) [x, y] = D.at; } else op = D.up.has(n) ? .3 : (nd.deep ? 0 : .07); }
     const cu = c.cur[n] || (c.cur[n] = [x, y, op]), f = now || reduce ? 1 : .22;
     for (const [i, v] of [[0, x], [1, y], [2, op]]) { const d = v - cu[i]; if (Math.abs(d) > (i === 2 ? .004 : .02)) { cu[i] += d * f; moving = true; } else cu[i] = v; }
-    a.setAttribute("transform", `translate(${cu[0].toFixed(1)} ${cu[1].toFixed(1)})`); a.w.style.opacity = cu[2].toFixed(3); a.classList.toggle("gone", cu[2] < .05);
+    const tr = `translate(${cu[0].toFixed(1)} ${cu[1].toFixed(1)})`, op3 = cu[2].toFixed(3); if (a._tr !== tr) { a.setAttribute("transform", tr); a._tr = tr; } if (a._op !== op3) { a.w.style.opacity = op3; a._op = op3; a.classList.toggle("gone", cu[2] < .05); }
     if (a.dsc) a.dsc.classList.toggle("show", !!(D && !D.ring && D.set.has(n))); });
   c.tlines.forEach(([ln, a, b]) => { const p = c.cur[a], q = c.cur[b]; ln.setAttribute("x1", p[0]); ln.setAttribute("y1", p[1]); ln.setAttribute("x2", q[0]); ln.setAttribute("y2", q[1]); ln.style.opacity = (Math.min(p[2], q[2]) * smooth(.3, 1, t)).toFixed(3); });
   const fo = (1 - smooth(0, .5, t)).toFixed(3); c.lines.forEach(([ln]) => ln.style.opacity = fo); c.title.style.opacity = fo;
@@ -257,7 +264,7 @@ sky.addEventListener("pointermove", e => {
   if (ptr.size === 2 && pinch) { const [a, b] = [...ptr.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); zoomAt((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, pinch.d / d); pinch.d = d; dragged = true; return; }
   const dx = e.clientX - last[0], dy = e.clientY - last[1]; if (!dragged && Math.hypot(e.clientX - last[0], e.clientY - last[1]) < 5) return;
   if (!dragged) { dragged = true; sky.setPointerCapture(e.pointerId); sky.classList.add("drag"); }
-  if (goal.w < full.w - .5) { const s = goal.w / sky.clientWidth; goal.x -= dx * s; goal.y -= dy * s; go(); } last = [e.clientX, e.clientY]; hideTip(); });
+  if (goal.w < full.w - .5) { const s = goal.w / SW(); goal.x -= dx * s; goal.y -= dy * s; go(); } last = [e.clientX, e.clientY]; hideTip(); });
 const up = e => { ptr.delete(e.pointerId); if (ptr.size < 2) pinch = null; sky.classList.remove("drag"); };
 sky.addEventListener("pointerup", up); sky.addEventListener("pointercancel", up);
 sky.addEventListener("click", e => {

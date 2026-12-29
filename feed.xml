@@ -5,9 +5,25 @@
   <id>https://hrot.org/</id>
   <link rel="alternate" type="text/html" href="https://hrot.org/changelog.html"/>
   <link rel="self" type="application/atom+xml" href="https://hrot.org/feed.xml"/>
-  <updated>2026-12-29T01:31:00+01:00</updated>
+  <updated>2026-12-29T01:45:00+01:00</updated>
   <author><name>Hrot</name><uri>https://hrot.org/</uri></author>
   <icon>https://hrot.org/assets/ui/hrot-star-192.png</icon>
+  <entry>
+    <title>The sky on the home page moves much more smoothly when you open a constellation or scroll back out: it no…</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-29T01:45/0</id>
+    <link href="https://hrot.org/changelog.html"/>
+    <updated>2026-12-29T01:45:00+01:00</updated>
+    <category term="fix"/>
+    <content type="html">The sky on the home page moves much more smoothly when you open a constellation or scroll back out: it no longer makes the browser measure the whole page on every frame.</content>
+  </entry>
+  <entry>
+    <title>The Hrot star in the top bar is bigger and sits right by the name, and the sky behind every page is now an…</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-29T01:45/1</id>
+    <link href="https://hrot.org/changelog.html"/>
+    <updated>2026-12-29T01:45:00+01:00</updated>
+    <category term="fix"/>
+    <content type="html">The Hrot star in the top bar is bigger and sits right by the name, and the sky behind every page is now an abstract figure without words, softer and spread wider.</content>
+  </entry>
   <entry>
     <title>Coming back to the home page from another page goes straight to the sky, without the opening again. On the…</title>
     <id>tag:hrot.org,2026:changelog/2026-12-29T01:31/0</id>
@@ -471,21 +487,5 @@
     <updated>2026-12-25T01:53:00+01:00</updated>
     <category term="fix"/>
     <content type="html">&lt;a href="https://hrot.org/projects.html"&gt;Projects&lt;/a&gt; shows Unruled 1.5.1.</content>
-  </entry>
-  <entry>
-    <title>Development catches up with Unruled 1.5: stories between people over several days, settlements around the…</title>
-    <id>tag:hrot.org,2026:changelog/2026-12-25T01:49/0</id>
-    <link href="https://hrot.org/web-development.html#unruled"/>
-    <updated>2026-12-25T01:49:00+01:00</updated>
-    <category term="fix"/>
-    <content type="html">&lt;a href="https://hrot.org/web-development.html#unruled"&gt;Development&lt;/a&gt; catches up with Unruled 1.5: stories between people over several days, settlements around the map and journeys to them, and people who talk, keep secrets and make promises.</content>
-  </entry>
-  <entry>
-    <title>Development catches up with Panev 1.20: photos of the dishes, recipes and photos from other people with…</title>
-    <id>tag:hrot.org,2026:changelog/2026-12-25T00:58/0</id>
-    <link href="https://hrot.org/web-development.html#panev"/>
-    <updated>2026-12-25T00:58:00+01:00</updated>
-    <category term="fix"/>
-    <content type="html">&lt;a href="https://hrot.org/web-development.html#panev"&gt;Development&lt;/a&gt; catches up with Panev 1.20: photos of the dishes, recipes and photos from other people with voting, quick picks in search, plan reminders and choosing what to buy. Projects shows Sousto 1.25.2, Panev 1.20.1 and Kujon 1.1.2.</content>
   </entry>
 </feed>

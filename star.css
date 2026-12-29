@@ -31,7 +31,8 @@ body.star .sec-intro { margin-left: 0 !important; width: auto !important; displa
 /* the path at the top: where you are, star by star */
 .st-path { position: sticky; top: 0; z-index: 30; height: 56px; display: flex; align-items: center; gap: 14px; padding: 0 22px; background: rgba(7,8,16,.82); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid rgba(255,255,255,.06); font: 14px var(--st-dm); color: var(--st-text); }
 .st-home { display: flex; align-items: center; gap: 9px; text-decoration: none !important; color: var(--st-text) !important; font: 22px "Redaction 50", Georgia, serif; flex: none; }
-.st-home img { width: 28px; height: 28px; display: block; filter: drop-shadow(0 0 6px rgba(255,200,46,.45)); }
+.st-home { gap: 6px !important; }
+.st-home img { width: 38px; height: 38px; display: block; margin: -4px 0; filter: drop-shadow(0 0 6px rgba(255,200,46,.45)); }
 .st-crumbs { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 0 1 auto; overflow: hidden; }
 .st-crumbs i { width: 5px; height: 5px; background: rgba(var(--c), .9); flex: none; box-shadow: 0 0 6px rgba(var(--c), .8); }
 .st-crumbs i[hidden] { display: none; }
@@ -159,9 +160,9 @@ body.star .egg-toast a { background: rgb(var(--c)) !important; color: #000 !impo
 .st-li.shut::before { background: rgba(var(--c), .45); box-shadow: none; }
 .st-li.shut .st-sub { grid-template-rows: 0fr !important; }
 /* the open part of the sky, big behind the page */
-.st-big { position: fixed; right: 0; top: 56px; width: min(70vw, 1100px); height: calc(100vh - 56px); z-index: 0; pointer-events: none; opacity: 0; transition: opacity .8s ease;
-  -webkit-mask: radial-gradient(70% 75% at 82% 26%, #000 30%, transparent 75%); mask: radial-gradient(70% 75% at 82% 26%, #000 30%, transparent 75%); }
-.st-big.in { opacity: .42; }
+.st-big { position: fixed; right: 0; top: 56px; width: min(88vw, 1500px); height: calc(100vh - 56px); z-index: 0; pointer-events: none; opacity: 0; transition: opacity .8s ease;
+  -webkit-mask: radial-gradient(80% 90% at 72% 40%, #000 30%, transparent 80%); mask: radial-gradient(80% 90% at 72% 40%, #000 30%, transparent 80%); }
+.st-big.in { opacity: .3; }
 .st-fig { display: none !important; }
 .st-big .d { fill: #cfd6ee; }
 .st-big line.m { stroke: rgba(var(--c), .45); stroke-width: 1.6; } .st-big line.c { stroke: rgba(var(--c), .22); stroke-width: 1.2; stroke-dasharray: 3 5; } .st-big line.g { stroke: rgba(var(--c), .22); stroke-width: 1; }
@@ -174,6 +175,6 @@ body.star .egg-toast a { background: rgb(var(--c)) !important; color: #000 !impo
 .st-big text.t1 { fill: rgb(var(--c)); font-size: 15px; letter-spacing: .16em; text-transform: uppercase; }
 .st-big text.t2 { fill: rgba(var(--c), .85); font-family: var(--st-serif); font-size: 20px; letter-spacing: 0; }
 .st-big text.t3 { font-size: 11px; fill: rgba(236,234,226,.4); } .st-big text.here { fill: #fff; }
-@media (max-width: 1020px) { .st-big { width: 100vw; height: 60vh; } .st-big.in { opacity: .3; } }
+@media (max-width: 1020px) { .st-big { width: 100vw; height: 80vh; } .st-big.in { opacity: .2; } }
 @media (prefers-reduced-motion: reduce) { .st-big.in .ln { animation: none; } .st-big { transition: none; } }
 @media print { .st-big { display: none !important; } }
