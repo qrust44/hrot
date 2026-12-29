@@ -12,7 +12,8 @@ const href = h => h.includes("#") ? h.replace("#", ".html#") : h + ".html";
 const pageOf = h => h.split("#")[0];
 /* people look left first (top, then bottom), then the middle, then top right, and least of all bottom right */
 const WIDE = { W: 1600, H: 980, at: { da: [255, 280, 125], btc: [255, 770, 118], web: [800, 150, 80], res: [800, 860, 72], lab: [1345, 280, 118], con: [1455, 540, 58], site: [1345, 800, 72] } };
-const TALL = { W: 900, H: 2000, at: { da: [235, 330, 130], lab: [665, 330, 125], web: [450, 655, 78], btc: [245, 1480, 120], res: [665, 1470, 85], con: [245, 1810, 62], site: [665, 1810, 72] } };
+const TALL = { W: 900, H: 2000, at: {} };
+const TALL0 = { W: 900, H: 2000, at: { da: [235, 330, 130], lab: [665, 330, 125], web: [450, 655, 78], btc: [245, 1480, 120], res: [665, 1470, 85], con: [245, 1810, 62], site: [665, 1810, 72] } };
 const LV = { 1: { z: 3.6, md: 0, ch: 9, fs: 13 }, 2: { z: 2.7, md: 30, ch: 10.6, fs: 12.5 }, 3: { z: 2.1, md: 20, ch: 8.4, fs: 13 }, 4: { z: 1.6, md: 15, ch: 7.4, fs: 11.5 } };
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 let seen = []; try { seen = JSON.parse(localStorage.getItem("qr:pages") || "[]"); } catch (e) {}
@@ -46,9 +47,29 @@ function layoutTree(s) {
   list.forEach(m => { if (N[m].lv === 3 && !N[m].deep) fig.push([N[m].p, m]); });
   return { list, P, hub, fig };
 }
+// on a phone the words and buttons in the middle take a different share of the height on every screen,
+// so the constellations above and below are moved to clear them (and the line of help at the bottom)
+function fitTall() {
+  const c = document.getElementById("center"), h = document.getElementById("hint"); if (!c) return true;
+  const k = full.h / innerHeight, u = py => full.y + py * k, half = c.offsetHeight / 2;
+  const top = u(innerHeight / 2 - half), bot = u(innerHeight / 2 + half), floor = u(h && h.offsetHeight ? innerHeight - 14 - h.offsetHeight : innerHeight) - 20;
+  const at = L.at = JSON.parse(JSON.stringify(TALL0.at)), lab = 70;   // lab: room for a name above a constellation
+  at.web[1] = Math.min(at.web[1], top - at.web[2] - 40);
+  const row2 = Math.max(at.btc[1], bot + lab + at.btc[2]), row3 = Math.max(at.con[1], row2 + at.btc[2] + lab + at.con[2] + 20);
+  at.btc[1] = row2; at.res[1] = row2 + (TALL0.at.res[1] - TALL0.at.btc[1]);
+  at.con[1] = at.site[1] = Math.min(row3, floor - at.site[2]);
+  // fits when Development stays below the top row and the bottom row stays below Bitcoin and above the help line
+  return at.web[1] - at.web[2] - lab >= at.da[1] + at.da[2] * .75 && at.con[1] - at.con[2] - lab >= row2 + at.btc[2] * .8 && at.con[1] + at.con[2] <= floor + 1;
+}
 function build() {
   L = innerWidth / innerHeight < .9 ? TALL : WIDE; const asp = innerWidth / innerHeight;
-  full = asp > L.W / L.H ? { x: -(L.H * asp - L.W) / 2, y: 0, w: L.H * asp, h: L.H } : { x: 0, y: -(L.W / asp - L.H) / 2, w: L.W, h: L.W / asp };
+  // on a small phone everything is drawn a little smaller until the constellations clear the words in the middle
+  for (const z of L === TALL ? [1, 1.12, 1.25, 1.4, 1.55] : [1]) {
+    const W = L.W * z, H = L.H * z, ox = (L.W - W) / 2, oy = (L.H - H) / 2;
+    full = asp > W / H ? { x: ox - (H * asp - W) / 2, y: oy, w: H * asp, h: H } : { x: ox, y: oy - (W / asp - H) / 2, w: W, h: W / asp };
+    if (L !== TALL || fitTall()) break;
+    if (z === 1.55) { full = asp > L.W / L.H ? { x: -(L.H * asp - L.W) / 2, y: 0, w: L.H * asp, h: L.H } : { x: 0, y: -(L.W / asp - L.H) / 2, w: L.W, h: L.W / asp }; fitTall(); }   // nothing fits: the usual size
+  }
   cam = { ...full }; goal = { ...full };
   sky.innerHTML = ""; dust.innerHTML = ""; dust.dataset.vb = ""; built = []; dustEls = []; N = {};
   let q = 11; const rnd = () => (q = (Math.imul(q, 1103515245) + 12345) >>> 0) / 4294967296;
@@ -121,7 +142,9 @@ function render(now) {
     if (nx !== want) busy = true; c.tt = nx;
     const Dn = c.dstack[c.dstack.length - 1] || null;   // a constellation that is at rest and not changing is left alone
     if (now || !c._rest || c._t !== nx || c._D !== Dn) { const mv = place(c, nx, now); if (mv) busy = true; c._rest = !mv; c._t = nx; c._D = Dn; } SV(c.g, "--lo", smooth(.45, .9, nx).toFixed(2)); SV(c.g, "--l2", c === near ? Math.max(nx, smooth(1.15, 1.45, k)).toFixed(2) : (smooth(1.15, 1.45, k) * (1 - smooth(1.3, 1.6, k))).toFixed(2));
-    const w = c.tw * u, gap = 8 * u, rl = (innerWidth < 700 ? 12 : 24) * u;
+    // the name's real width, read from the drawing whenever the sky is at rest (its letter size follows the zoom)
+    if (settled || c._bw == null) { let bw = 0; try { bw = c.title.querySelector("text").getBBox().width; } catch (x) {} c._bw = bw > 0 ? bw : c.tw * u; }
+    const w = settled ? c._bw : c.tw * u, gap = 8 * u, rl = (innerWidth < 700 ? 12 : 24) * u;
     const rk = [c.cx - w / 2 - gap - rl, c.cx - w / 2 - gap, c.cx + w / 2 + gap, c.cx + w / 2 + gap + rl, (c.tyNow ?? c.ty) - 4 * u].map(v => v.toFixed(1)).join();
     if (c._rk !== rk) { c._rk = rk; const [a1, a2, b1, b2, ry] = rk.split(","); c.rules[0].setAttribute("x1", a1); c.rules[0].setAttribute("x2", a2); c.rules[1].setAttribute("x1", b1); c.rules[1].setAttribute("x2", b2);
       c.rules.forEach(r => { r.setAttribute("y1", ry); r.setAttribute("y2", ry); }); } });
@@ -300,9 +323,13 @@ sky.addEventListener("click", e => {
   let cons = e.target.closest(".cons");
   if (cons && !star) { let bd = Infinity; sky.querySelectorAll(".cons > .hit").forEach(h => { const r = h.getBoundingClientRect(), d = Math.hypot(e.clientX - (r.left + r.width / 2), e.clientY - (r.top + r.height / 2)) / Math.max(1, r.width);
     if (e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom && d < bd) { bd = d; cons = h.parentNode; } }); }
+  // the whole sky on a touch screen: a tap on a star only brings its constellation closer, it never opens a page yet
+  if (star && goal.w >= full.w - .5 && (e.pointerType !== "mouse" || matchMedia("(pointer: coarse)").matches)) { e.preventDefault(); focusOn(star.dataset.s); return; }
   if (star && e.pointerType !== "mouse" && (!lastNear || lastNear.s !== star.dataset.s || lastNear.tt < .85)) { e.preventDefault(); focusOn(star.dataset.s); return; }   // a finger on a far star: come closer first
   if (star && star.classList.contains("more") && lastNear && lastNear.s === star.dataset.s && lastNear.tt > .85) { const c = lastNear, D = c.dstack[c.dstack.length - 1];
     if (!D || D.n !== star.dataset.n) { e.preventDefault(); if (D && !D.set.has(star.dataset.n)) c.dstack = c.dstack.filter(x => x.n !== star.dataset.n && (x.set.has(star.dataset.n) || x === c.dstack[0] && false)); deepen(c, star.dataset.n); return; } }
+  // looking closer and a tap on empty sky (not on a star or its name): one step back, like "← The whole sky"
+  if (!star && goal.w < full.w - .5) { if (cons && lastNear && cons.dataset.s !== lastNear.s && lastNear.tt > .85) focusOn(cons.dataset.s); else back(); return; }
   if (!star && cons) focusOn(cons.dataset.s);
 });
 sky.addEventListener("dblclick", e => { e.preventDefault(); zoomAt(e.clientX, e.clientY, .5); });
@@ -381,7 +408,10 @@ if (matchMedia("(pointer: coarse)").matches) $("hint").textContent = "Every cons
 let rw; addEventListener("resize", () => { clearTimeout(rw); rw = setTimeout(() => { const i = B.classList.contains("intro"); if (i) finish(); build(); built.forEach(c => { c.stars.forEach(a => a.style.opacity = 1); c.lines.forEach(([ln]) => { ln.style.strokeDashoffset = 0; ln.style.strokeDasharray = "none"; }); }); dustEls.forEach(([r, o]) => r.style.opacity = o); }, 200); });
 /* the opening plays once per visit: coming back from a page goes straight to the sky */
 let played = false; try { played = sessionStorage.getItem("qr:sky-intro") === "1"; sessionStorage.setItem("qr:sky-intro", "1"); } catch (e) {}
-(document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { build(); intro(); if (played) finish(); });
+// the names are measured once to place the short lines beside them, so wait until their pixel font is really here
+// (fonts.ready alone does not wait for a font nothing has asked for yet); if it comes later anyway, measure again
+(document.fonts ? Promise.all([document.fonts.load('16px "Departure Mono"').catch(() => {}), document.fonts.ready]) : Promise.resolve()).then(() => { build(); intro(); if (played) finish(); });
+if (document.fonts) document.fonts.addEventListener("loadingdone", () => { if (built.length) { measure(); go(); } });
 // (only for people Hrot shows it to) seven quick taps on the star in the middle open the site as it looked before 2.0
 { let taps = []; const lg = $("logo"); if (lg) lg.addEventListener("pointerdown", () => { const t = performance.now(); taps = taps.filter(x => t - x < 3500); taps.push(t);
   if (taps.length >= 7) { try { sessionStorage.setItem("qr:v1", "1"); } catch (e) {} location.href = "v1-8c3e.html"; } }); }

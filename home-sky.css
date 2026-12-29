@@ -99,3 +99,9 @@ h1 { position: relative; } h1 .dot { color: var(--gold); } .ch { display: inline
 .dsc.show { animation: dsc-in .5s ease; } @keyframes dsc-in { from { opacity: 0; } }
 #sky.moving .gl { animation-play-state: paused !important; }
 #sky.moving { text-rendering: optimizeSpeed; shape-rendering: optimizeSpeed; }
+/* a short phone screen: the words in the middle get smaller so the constellations above and below keep their room */
+@media (max-aspect-ratio: 9/10) and (max-height: 640px) {
+  h1 { font-size: 44px; } #logo { width: 46px; }
+  .lead { font-size: 13.5px; margin-top: .4rem; } .go { margin-top: .7rem; } .go a { font-size: 13.5px; padding: 6px 11px; }
+  .hint { display: none; }
+}

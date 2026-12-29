@@ -49,11 +49,11 @@ body.star .sec-intro { margin-left: 0 !important; width: auto !important; displa
 .st-btn svg { width: 11px; height: 11px; fill: currentColor; vertical-align: -1px; margin-right: 6px; }
 
 /* the page: a small map of the constellation beside the text */
-body.star main > .st-page { display: grid !important; grid-template-columns: clamp(250px, 19vw, 340px) minmax(0, 1040px) !important; gap: 0 clamp(56px, 5vw, 100px); justify-content: center; max-width: 1580px; margin: 0 auto; padding: 44px clamp(28px, 5vw, 100px) 40px !important; }
+body.star main > .st-page { display: grid !important; grid-template-columns: clamp(260px, 21vw, 390px) minmax(0, 1180px) !important; gap: 0 clamp(48px, 4.5vw, 96px); justify-content: center; max-width: 1840px; margin: 0 auto; padding: 44px clamp(24px, 3.5vw, 72px) 40px !important; }
 body.star main > .st-page > .content { padding: 0 !important; margin: 0 !important; max-width: none !important; border: 0 !important; background: none !important; box-shadow: none !important; }
-.st-mini { position: sticky; top: 84px; align-self: start; max-height: calc(100vh - 100px); overflow: auto; scrollbar-width: none; font: 14px var(--st-dm); }
+.st-mini { position: sticky; top: 84px; align-self: start; max-height: calc(100vh - 100px); overflow: auto; scrollbar-width: none; font: 15px var(--st-dm); }
 .st-mini::-webkit-scrollbar { display: none; }
-.st-hub { display: flex; align-items: center; gap: 10px; color: rgb(var(--c)) !important; letter-spacing: .14em; text-transform: uppercase; font-size: 12px; margin-bottom: 16px; text-decoration: none !important; }
+.st-hub { display: flex; align-items: center; gap: 10px; color: rgb(var(--c)) !important; letter-spacing: .14em; text-transform: uppercase; font-size: 13.5px; margin-bottom: 18px; text-decoration: none !important; }
 .st-hub b { width: 11px; height: 11px; position: relative; flex: none; }
 .st-hub b::before, .st-hub b::after { content: ""; position: absolute; background: rgb(var(--c)); }
 .st-hub b::before { left: 4px; top: -2px; width: 3px; height: 15px; } .st-hub b::after { top: 4px; left: -2px; height: 3px; width: 15px; }
@@ -61,14 +61,14 @@ body.star main > .st-page > .content { padding: 0 !important; margin: 0 !importa
 .st-li { position: relative; padding: 0 0 0 18px; margin: 0 0 14px; list-style: none; }
 .st-li::before { content: ""; position: absolute; left: -6px; top: 8px; width: 10px; height: 10px; background: rgba(var(--c), .45); transition: background .3s, box-shadow .3s; }
 .st-li.on::before { background: rgb(var(--c)); box-shadow: 0 0 10px rgba(var(--c), .9); }
-.st-cha { display: flex; align-items: center; gap: 8px; text-decoration: none !important; font: 19px/1.3 var(--st-serif); color: rgba(var(--c), .78) !important; transition: color .3s; }
-.st-cha svg { width: 15px; height: 15px; fill: currentColor; flex: none; }
+.st-cha { display: flex; align-items: center; gap: 8px; text-decoration: none !important; font: 21px/1.3 var(--st-serif); color: rgba(var(--c), .78) !important; transition: color .3s; }
+.st-cha svg { width: 17px; height: 17px; fill: currentColor; flex: none; }
 .st-li.on .st-cha, .st-cha:hover { color: rgb(var(--c)) !important; }
 .st-li .st-sub { list-style: none; margin: 6px 0 0; padding: 0; display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s ease; }
 .st-li .st-sub > div { overflow: hidden; min-height: 0; }
 .st-li.on:not(.shut) .st-sub, .st-li.open .st-sub, .st-li .st-sub.all { grid-template-rows: 1fr; }
-.st-li .st-sub a { display: flex; align-items: center; gap: 8px; padding: 2px 0; color: #c9c8c0 !important; text-decoration: none !important; font-size: 12.5px; line-height: 1.35; }
-.st-li .st-sub a::before { content: ""; width: 3px; height: 3px; background: #9aa0b6; flex: none; }
+.st-li .st-sub a { display: flex; align-items: center; gap: 8px; padding: 2px 0; color: #d2d1ca !important; text-decoration: none !important; font-size: 15px; line-height: 1.4; }
+.st-li .st-sub a::before { content: ""; width: 4px; height: 4px; background: #9aa0b6; flex: none; }
 .st-li .st-sub a.seen::before { background: #fff6df; box-shadow: 0 0 6px #fff6df; }
 .st-li .st-sub a.here { color: #fff !important; }
 .st-li .st-sub a.here::before { width: 7px; height: 7px; margin-left: -2px; background: rgb(var(--c)); box-shadow: 0 0 8px rgb(var(--c)); }
@@ -105,14 +105,14 @@ body.star .content a:not([class]) { color: rgb(var(--c)); text-decoration-color:
 body.star .content a:not([class]):hover { color: #fff; }
 
 /* the rest of the sky */
-.st-others { max-width: 1580px; margin: 50px auto 0; padding: 26px clamp(28px, 5vw, 100px) 0; border-top: 1px solid rgba(255,255,255,.07); }
+.st-others { max-width: 1840px; margin: 50px auto 0; padding: 26px clamp(24px, 3.5vw, 72px) 0; border-top: 1px solid rgba(255,255,255,.07); }
 .st-others p { font: 12.5px var(--st-dm); letter-spacing: .14em; text-transform: uppercase; color: var(--st-mute); margin: 0 0 14px; }
 .st-others div { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
 .st-others a { display: flex; align-items: center; gap: 12px; padding: 12px; border: 1px solid rgba(255,255,255,.07); text-decoration: none !important; font: 12.5px var(--st-dm); letter-spacing: .08em; text-transform: uppercase; color: rgb(var(--k)) !important; transition: border-color .25s, background .25s; }
 .st-others a:hover { border-color: rgba(var(--k), .7); background: rgba(var(--k), .05); }
 .st-others a i { width: 8px; height: 8px; background: rgb(var(--k)); box-shadow: 0 0 8px rgba(var(--k), .8); flex: none; }
 body.star .site-footer { background: none !important; border-top: 1px solid rgba(255,255,255,.07) !important; margin-top: 30px !important; color: var(--st-mute) !important; font-family: var(--st-dm) !important; }
-body.star .site-footer .wrap { max-width: 1580px !important; padding-left: clamp(28px, 5vw, 100px) !important; padding-right: clamp(28px, 5vw, 100px) !important; }
+body.star .site-footer .wrap { max-width: 1840px !important; padding-left: clamp(24px, 3.5vw, 72px) !important; padding-right: clamp(24px, 3.5vw, 72px) !important; }
 body.star .site-footer a { color: var(--st-mute) !important; } body.star .site-footer a:hover { color: #fff !important; }
 body.star .foot-av { display: none; }
 

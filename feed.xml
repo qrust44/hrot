@@ -5,9 +5,41 @@
   <id>https://hrot.org/</id>
   <link rel="alternate" type="text/html" href="https://hrot.org/changelog.html"/>
   <link rel="self" type="application/atom+xml" href="https://hrot.org/feed.xml"/>
-  <updated>2026-12-29T13:48:00+01:00</updated>
+  <updated>2026-12-29T14:08:00+01:00</updated>
   <author><name>Hrot</name><uri>https://hrot.org/</uri></author>
   <icon>https://hrot.org/assets/ui/hrot-star-192.png</icon>
+  <entry>
+    <title>On phones the constellations on the home page no longer run into the name and the words in the middle, or…</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-29T14:08/0</id>
+    <link href="https://hrot.org/changelog.html"/>
+    <updated>2026-12-29T14:08:00+01:00</updated>
+    <category term="fix"/>
+    <content type="html">On phones the constellations on the home page no longer run into the name and the words in the middle, or into the line of help at the bottom; on short screens the middle gets smaller instead.</content>
+  </entry>
+  <entry>
+    <title>The short lines beside the names of the constellations sat across longer names like Digital Autonomy; they…</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-29T14:08/1</id>
+    <link href="https://hrot.org/changelog.html"/>
+    <updated>2026-12-29T14:08:00+01:00</updated>
+    <category term="fix"/>
+    <content type="html">The short lines beside the names of the constellations sat across longer names like Digital Autonomy; they are measured from the real name now.</content>
+  </entry>
+  <entry>
+    <title>Looking closer at a constellation, a tap on empty sky takes you one step back, and on a phone a tap on a…</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-29T14:08/2</id>
+    <link href="https://hrot.org/changelog.html"/>
+    <updated>2026-12-29T14:08:00+01:00</updated>
+    <category term="new"/>
+    <content type="html">Looking closer at a constellation, a tap on empty sky takes you one step back, and on a phone a tap on a star of the whole sky only brings its constellation closer instead of opening a page.</content>
+  </entry>
+  <entry>
+    <title>Section pages reach closer to the edges of big screens, and the map on the left is easier to read: bigger…</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-29T14:08/3</id>
+    <link href="https://hrot.org/changelog.html"/>
+    <updated>2026-12-29T14:08:00+01:00</updated>
+    <category term="fix"/>
+    <content type="html">Section pages reach closer to the edges of big screens, and the map on the left is easier to read: bigger chapter names and sub-chapters.</content>
+  </entry>
   <entry>
     <title>Unruled 2.0 is a completely new game: a colourful valley drawn in ink instead of pixels, seen from the…</title>
     <id>tag:hrot.org,2026:changelog/2026-12-29T13:48/0</id>
@@ -455,37 +487,5 @@
     <updated>2026-12-27T12:35:00+01:00</updated>
     <category term="new"/>
     <content type="html">&lt;a href="https://tertius.hrot.org/"&gt;Tertius&lt;/a&gt; 1.1: the story is told anew, in 15 days with one case a day. Something is wrong with the street from the start, and the last case is about it. There is a film before every day, the evening paper fills the whole screen, everybody has a voice of their own and each place its own sounds. The verdict form only asks what makes sense.</content>
-  </entry>
-  <entry>
-    <title>Tertius 1.0.3: the billboards in the street are worn paper under lamps now, not bright white screens.</title>
-    <id>tag:hrot.org,2026:changelog/2026-12-27T11:05/0</id>
-    <link href="https://tertius.hrot.org/"/>
-    <updated>2026-12-27T11:05:00+01:00</updated>
-    <category term="fix"/>
-    <content type="html">&lt;a href="https://tertius.hrot.org/"&gt;Tertius&lt;/a&gt; 1.0.3: the billboards in the street are worn paper under lamps now, not bright white screens.</content>
-  </entry>
-  <entry>
-    <title>Panev 2.2: a note under a recipe has its own Save button, and recipes with a note have their own list in…</title>
-    <id>tag:hrot.org,2026:changelog/2026-12-27T11:03/0</id>
-    <link href="https://panev.hrot.org/"/>
-    <updated>2026-12-27T11:03:00+01:00</updated>
-    <category term="new"/>
-    <content type="html">&lt;a href="https://panev.hrot.org/"&gt;Panev&lt;/a&gt; 2.2: a note under a recipe has its own Save button, and recipes with a note have their own list in Mine. Messages above the bottom bar are readable again in the light look.</content>
-  </entry>
-  <entry>
-    <title>Sousto 2.1.1 is charcoal grey instead of dark green, and green is only for what matters: the ring, today…</title>
-    <id>tag:hrot.org,2026:changelog/2026-12-27T11:01/0</id>
-    <link href="https://hrot.org/projects.html"/>
-    <updated>2026-12-27T11:01:00+01:00</updated>
-    <category term="fix"/>
-    <content type="html">&lt;a href="https://hrot.org/projects.html"&gt;Sousto&lt;/a&gt; 2.1.1 is charcoal grey instead of dark green, and green is only for what matters: the ring, today and whatever you pick. &lt;a href="https://hrot.org/web-development.html#sousto"&gt;New screenshots&lt;/a&gt; too.</content>
-  </entry>
-  <entry>
-    <title>Tertius 1.0.2: a notebook for your own notes, a neighbour who comes with something that isn't a case, and…</title>
-    <id>tag:hrot.org,2026:changelog/2026-12-27T10:29/0</id>
-    <link href="https://tertius.hrot.org/"/>
-    <updated>2026-12-27T10:29:00+01:00</updated>
-    <category term="new"/>
-    <content type="html">&lt;a href="https://tertius.hrot.org/"&gt;Tertius&lt;/a&gt; 1.0.2: a notebook for your own notes, a neighbour who comes with something that isn't a case, and somebody who comes back with new evidence against your old verdict. Several details of the story now fit together better, and looking back at a case you turned down no longer breaks the game.</content>
   </entry>
 </feed>
