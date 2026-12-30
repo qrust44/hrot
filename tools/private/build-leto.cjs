@@ -15,6 +15,9 @@ const inline = s => {
   s = esc(s.replace(/\\~/g, "~"));
   s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, t, u) => u[0] === "#" ? `<a href="${u}">${t}</a>` : `<a href="${u}" rel="noopener noreferrer" target="_blank">${t}</a>`);
   s = s.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+  // {{wa}} → a source label (who says it); the names and colours are in cfg.sources
+  s = s.replace(/\{\{([a-z]+)\}\}/g, (m, k) => { const S = (cfg.sources || {})[k]; if (!S) throw new Error("unknown source " + k);
+    return `<span class="src" style="--s:${S.c}" title="Zdroj: ${esc(S.t || S.n)}">${esc(S.n)}</span>`; });
   s = s.replace(/(^|[\s(])\*([^*\s][^*]*?)\*(?=[\s).,;:!?]|$)/g, "$1<em>$2</em>");
   return s;
 };
@@ -32,7 +35,7 @@ function block(lines) {
       const cells = r => r.replace(/^\||\|$/g, "").split("|").map(c => c.trim());
       const head = cells(rows[0]), body = rows.slice(2).map(cells), blank = head.every(c => !c);
       h += `<div class="tw"><table${blank ? ' class="kv"' : ""}>` + (blank ? "" : `<thead><tr>${head.map(c => `<th scope="col">${inline(c)}</th>`).join("")}</tr></thead>`) +
-        `<tbody>${body.map(r => `<tr>${r.map((c, j) => blank && j === 0 ? `<th scope="row">${inline(c)}</th>` : `<td${blank ? "" : ` data-l="${esc(head[j].replace(/\*\*/g, ""))}"`}>${inline(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>\n`;
+        `<tbody>${body.map(r => `<tr>${r.map((c, j) => blank && j === 0 ? `<th scope="row">${inline(c)}</th>` : `<td${blank ? "" : ` data-l="${esc(head[j].replace(/\*\*/g, ""))}"`}>${blank ? inline(c) : `<span class="cv">${inline(c)}</span>`}</td>`).join("")}</tr>`).join("")}</tbody></table></div>\n`;
       continue;
     }
     if (/^- /.test(l)) {
