@@ -5,9 +5,17 @@
   <id>https://hrot.org/</id>
   <link rel="alternate" type="text/html" href="https://hrot.org/changelog.html"/>
   <link rel="self" type="application/atom+xml" href="https://hrot.org/feed.xml"/>
-  <updated>2026-12-30T19:56:00+01:00</updated>
+  <updated>2026-12-30T20:14:00+01:00</updated>
   <author><name>Hrot</name><uri>https://hrot.org/</uri></author>
   <icon>https://hrot.org/assets/ui/hrot-star-192.png</icon>
+  <entry>
+    <title>Development has the numbers from Unruled as they are now: 28 gear.</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-30T20:14/0</id>
+    <link href="https://hrot.org/web-development.html"/>
+    <updated>2026-12-30T20:14:00+01:00</updated>
+    <category term="fix"/>
+    <content type="html">&lt;a href="https://hrot.org/web-development.html"&gt;Development&lt;/a&gt; has the numbers from Unruled as they are now: 28 gear.</content>
+  </entry>
   <entry>
     <title>Unruled 0.6.3: new cave and mine entrances, a new geyser and volcano, and tents that look lived in.</title>
     <id>tag:hrot.org,2026:changelog/2026-12-30T19:56/0</id>
@@ -480,13 +488,5 @@
     <updated>2026-12-28T23:33:00+01:00</updated>
     <category term="new"/>
     <content type="html">&lt;a href="https://kujon.hrot.org/"&gt;Kujon&lt;/a&gt; 2.4: a streak of study days with stickers at 3 to 100 days, and “I only have 5 minutes” for a short round of the most urgent cards.</content>
-  </entry>
-  <entry>
-    <title>Hraz 1.0.14 is on its way to the stores: the dam changes with the seasons, there are three new mini games,…</title>
-    <id>tag:hrot.org,2026:changelog/2026-12-28T23:33/5</id>
-    <link href="https://hraz.hrot.org/"/>
-    <updated>2026-12-28T23:33:00+01:00</updated>
-    <category term="new"/>
-    <content type="html">&lt;a href="https://hraz.hrot.org/"&gt;Hraz&lt;/a&gt; 1.0.14 is on its way to the stores: the dam changes with the seasons, there are three new mini games, and it starts in Czech if your browser is in Czech.</content>
   </entry>
 </feed>
