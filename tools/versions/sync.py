@@ -17,7 +17,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 PAGE = ROOT / "projects.html"
-STATES = {"live", "in-store", "store-pending", "prep", "in-development"}
+STATES = {"live", "in-store", "store-pending", "prep", "in-development", "pre-alpha"}
 VER = re.compile(r"^\d+(\.\d+){1,3}$")
 DAY = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 FACT_PAGES = ["web-development.html"]   # projects.html is always done

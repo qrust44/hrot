@@ -1,4 +1,4 @@
-// Unruled 2.1: the start, your character, the paper world getting its colours, a talk with a neighbour and the map.
+// Unruled 0.3: the start, your character, the settlement in the late afternoon, a talk with a neighbour and the map.
 // The world has a fixed seed, so it's the same valley each time. On this computer the game offers window.__u to set things up.
 module.exports = {
   phone: false, tries: 3, viewport: { width: 1280, height: 800 }, scheme: "light", quality: 82,
@@ -10,9 +10,9 @@ module.exports = {
     await page.click(".nab .hl"); await page.waitForSelector(".tvor"); await page.fill(".tvor input[type=text]", "Robin"); await wait(700);
     await shot("2-character");
     await page.click(".spod .hl"); await page.waitForSelector(".kraje"); await page.click(".spod .hl"); await page.waitForFunction(() => __u.rezim === "hra"); await wait(500);
-    await page.evaluate(() => { const S = __u.S, s = S.novy(7, { jm: "Robin", look: { ...S.ja(__u.s).look } }); for (let i = 0; i < 1440 * 3 + 120; i++) { S.krok(s); const j = S.ja(s); j.hlad = 15; j.sila = 90; j.ma.jidlo = 4; j.ma.drevo = 9; }
-      s.pocasi = "jasno"; s.pocDo = s.t + 2000; s.hlas = []; for (const d of [...s.domy, ...s.stavby]) d.hot = 1; s.poc.uslo = 9; S.ja(s).x = S.ja(s).px = s.ohen.x + 4; S.ja(s).z = S.ja(s).pz = s.ohen.z + 7; __u.spust(s); __u.rych = 0; __u.cam.zoom = 44; });
-    await wait(9000);
+    await page.evaluate(() => { const S = __u.S, s = S.novy(7, { jm: "Robin", look: { ...S.ja(__u.s).look } }); for (let i = 0; i < 1440 * 3 + 540; i++) { S.krok(s); const j = S.ja(s); j.hlad = 15; j.sila = 90; j.ma.jidlo = 4; j.ma.drevo = 9; }
+      s.pocasi = "jasno"; s.pocDo = s.t + 2000; s.hlas = []; for (const d of [...s.domy, ...s.stavby]) d.hot = 1; s.poc.uslo = 9; S.ja(s).x = S.ja(s).px = s.ohen.x + 1; S.ja(s).z = S.ja(s).pz = s.ohen.z + 8; __u.spust(s); __u.rych = 0; __u.K.vse(1); __u.cam.yaw = -.5; __u.cam.sklon = .2; __u.cam.zoom = 14; });
+    await wait(14000);
     await shot("3-valley");
     await page.evaluate(() => { const s = __u.s, j = __u.S.ja(s), k = s.lide.find((x) => x.id !== s.hrac && !x.pryc); k.uvnitr = false; j.uvnitr = false; j.x = j.px = s.ohen.x + 1; j.z = j.pz = s.ohen.z + 5; k.x = k.px = j.x + 2; k.z = k.pz = j.z + .6; __u.hovor(k.id); }); await wait(3500);
     await page.click("#hovor .vol button >> nth=0"); await wait(700);

@@ -5,9 +5,17 @@
   <id>https://hrot.org/</id>
   <link rel="alternate" type="text/html" href="https://hrot.org/changelog.html"/>
   <link rel="self" type="application/atom+xml" href="https://hrot.org/feed.xml"/>
-  <updated>2026-12-29T21:29:00+01:00</updated>
+  <updated>2026-12-30T02:09:00+01:00</updated>
   <author><name>Hrot</name><uri>https://hrot.org/</uri></author>
   <icon>https://hrot.org/assets/ui/hrot-star-192.png</icon>
+  <entry>
+    <title>Unruled 0.3 has a completely new look: fog and silhouettes instead of paper, everything in real 3D, a new…</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-30T02:09/0</id>
+    <link href="https://unruled.hrot.org/"/>
+    <updated>2026-12-30T02:09:00+01:00</updated>
+    <category term="new"/>
+    <content type="html">&lt;a href="https://unruled.hrot.org/"&gt;Unruled&lt;/a&gt; 0.3 has a completely new look: fog and silhouettes instead of paper, everything in real 3D, a new logo and coloured bars. The worlds are much bigger, you choose how hard life is, tools matter, caves have more in them and a scanner reads the ground ahead. The numbering starts again, because the game is a pre-alpha. &lt;a href="https://hrot.org/web-development.html#unruled"&gt;Screenshots and more&lt;/a&gt;.</content>
+  </entry>
   <entry>
     <title>The sky on the home page goes where you point: zooming with the wheel or two fingers opens the…</title>
     <id>tag:hrot.org,2026:changelog/2026-12-29T21:29/0</id>
@@ -480,13 +488,5 @@
     <updated>2026-12-28T20:21:00+01:00</updated>
     <category term="new"/>
     <content type="html">&lt;a href="https://tertius.hrot.org/"&gt;Tertius&lt;/a&gt; 1.9: the evenings in the office are yours now. Before you go to sleep you can look at the house opposite through a telescope, make one move a day in a game of chess by post, light lamps on the machine down in the bar, listen to an old tape or try to open the locked drawer. None of it changes a verdict and you can always go straight to bed. The money you have just earned no longer covers the contradiction you found.</content>
-  </entry>
-  <entry>
-    <title>Projects shows Hraz 1.0.13.</title>
-    <id>tag:hrot.org,2026:changelog/2026-12-28T20:13/0</id>
-    <link href="https://hrot.org/projects.html"/>
-    <updated>2026-12-28T20:13:00+01:00</updated>
-    <category term="fix"/>
-    <content type="html">&lt;a href="https://hrot.org/projects.html"&gt;Projects&lt;/a&gt; shows Hraz 1.0.13.</content>
   </entry>
 </feed>
