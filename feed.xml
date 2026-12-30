@@ -5,9 +5,17 @@
   <id>https://hrot.org/</id>
   <link rel="alternate" type="text/html" href="https://hrot.org/changelog.html"/>
   <link rel="self" type="application/atom+xml" href="https://hrot.org/feed.xml"/>
-  <updated>2026-12-30T11:18:00+01:00</updated>
+  <updated>2026-12-30T17:05:00+01:00</updated>
   <author><name>Hrot</name><uri>https://hrot.org/</uri></author>
   <icon>https://hrot.org/assets/ui/hrot-star-192.png</icon>
+  <entry>
+    <title>Projects shows Unruled 0.5.1.</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-30T17:05/0</id>
+    <link href="https://hrot.org/projects.html"/>
+    <updated>2026-12-30T17:05:00+01:00</updated>
+    <category term="fix"/>
+    <content type="html">&lt;a href="https://hrot.org/projects.html"&gt;Projects&lt;/a&gt; shows Unruled 0.5.1.</content>
+  </entry>
   <entry>
     <title>Unruled 0.5 has new houses, places, things, nature and people, put together from free models by other…</title>
     <id>tag:hrot.org,2026:changelog/2026-12-30T11:18/0</id>
@@ -480,13 +488,5 @@
     <updated>2026-12-28T21:01:00+01:00</updated>
     <category term="new"/>
     <content type="html">&lt;a href="https://tertius.hrot.org/"&gt;Tertius&lt;/a&gt; the café break-in is filmed again: he looks in through the window, lets himself in, pulls the plug and struggles with the weight. And a room no longer gets darker when somebody walks into it</content>
-  </entry>
-  <entry>
-    <title>Unruled 1.6.2: you can save a whole world to a file in Settings and load it again, in another browser too.…</title>
-    <id>tag:hrot.org,2026:changelog/2026-12-28T20:36/0</id>
-    <link href="https://unruled.hrot.org/"/>
-    <updated>2026-12-28T20:36:00+01:00</updated>
-    <category term="new"/>
-    <content type="html">&lt;a href="https://unruled.hrot.org/"&gt;Unruled&lt;/a&gt; 1.6.2: you can save a whole world to a file in Settings and load it again, in another browser too. The title screen can open one straight away.</content>
   </entry>
 </feed>
