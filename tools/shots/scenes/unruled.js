@@ -1,4 +1,4 @@
-// Unruled 0.3: the start, your character, the settlement in the late afternoon, a talk with a neighbour and the map.
+// Unruled 0.3: the start, your character, the settlement in the late afternoon, a talk with a neighbour, the map and a boat at sea.
 // The world has a fixed seed, so it's the same valley each time. On this computer the game offers window.__u to set things up.
 module.exports = {
   phone: false, tries: 3, viewport: { width: 1280, height: 800 }, scheme: "light", quality: 82,
@@ -19,5 +19,8 @@ module.exports = {
     await shot("4-talk");
     await page.keyboard.press("Escape"); await page.keyboard.press("Escape"); await page.evaluate(() => { const s = __u.s, S = __u.S, w = S.W(s), j = S.ja(s); __u.zavri(); for (const [a, b, c] of [[-34, -10, 30], [10, -40, 28], [44, 26, 24], [-10, 34, 26]]) S.odkryj(s, s.ohen.x + a, s.ohen.z + b, c); for (const m of w.mista) if (S.odkryto(s, m.x, m.z)) s.nalez[m.k] = { t: s.t, h: 0 }; __u.otevri("mapa"); }); await wait(2500);
     await shot("5-map");
+    await page.evaluate(() => { const s = __u.s, S = __u.S; __u.zavri(); s.stavby.push({ k: "lod", id: 99100, hot: 1, ry: 0, x: s.n / 2, z: s.n - 8, kdo: s.hrac }); s.zm++; __u.J.naLod(s, 99100); __u.otevri("more"); }); await wait(900);
+    await page.click("#okno .vol button >> nth=0"); await wait(700); await page.evaluate(() => { const G = __u.okno.G; for (let i = 0; i < 170; i++) G.krok(.05); }); await wait(2600);
+    await shot("6-sea");
   },
 };
