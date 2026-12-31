@@ -96,7 +96,7 @@ if (QR_V1) (function () {
   addEventListener("pagereveal", function (e) { if (!e.viewTransition) return;
     try { var d = sessionStorage.getItem("qr:vt"); sessionStorage.removeItem("qr:vt"); if (d) e.viewTransition.types.add(d); } catch (x) {} });
 })();
-var SITE_VER = "2026.12.30";
+var SITE_VER = "2026.12.31";
 /* SITE_REL is the release: 2.0.0 is the night-sky site (Hrot's call). Bump it by hand for a new look or a big change. */
 var SITE_REL = QR_V1 ? "1 (before 2.0)" : "2.0.0";
 document.addEventListener("DOMContentLoaded", function () {
