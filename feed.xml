@@ -5,9 +5,17 @@
   <id>https://hrot.org/</id>
   <link rel="alternate" type="text/html" href="https://hrot.org/changelog.html"/>
   <link rel="self" type="application/atom+xml" href="https://hrot.org/feed.xml"/>
-  <updated>2026-12-31T02:23:00+01:00</updated>
+  <updated>2026-12-31T08:48:00+01:00</updated>
   <author><name>Hrot</name><uri>https://hrot.org/</uri></author>
   <icon>https://hrot.org/assets/ui/hrot-star-192.png</icon>
+  <entry>
+    <title>Unruled 0.10: wear the mask or necklace you made, hang pictures and flags at home, and hear what the…</title>
+    <id>tag:hrot.org,2026:changelog/2026-12-31T08:48/0</id>
+    <link href="https://unruled.hrot.org/"/>
+    <updated>2026-12-31T08:48:00+01:00</updated>
+    <category term="new"/>
+    <content type="html">&lt;a href="https://unruled.hrot.org/"&gt;Unruled&lt;/a&gt; 0.10: wear the mask or necklace you made, hang pictures and flags at home, and hear what the neighbours think. Settlements grow customs of their own from whatever people keep repeating. You can tell from afar who is sad or in love, end a fight without a blow, and see paths where people really walk. &lt;a href="https://hrot.org/web-development.html#unruled"&gt;Screenshots and more&lt;/a&gt;.</content>
+  </entry>
   <entry>
     <title>Projects shows Unruled 0.9.0.</title>
     <id>tag:hrot.org,2026:changelog/2026-12-31T02:23/0</id>
@@ -480,13 +488,5 @@
     <updated>2026-12-29T00:09:00+01:00</updated>
     <category term="fix"/>
     <content type="html">On a phone, an open constellation on the home page stays open while you swipe through its list; taps on empty sky do nothing, and the buttons at the bottom go back or open it. The name that pops up over a picked star opens it too. The Map on every other page shows what is in another section when you tap its name, instead of jumping there; its name at the top then opens it.</content>
-  </entry>
-  <entry>
-    <title>A site map as a night sky: every page is a star, every section a constellation, and the pages you have…</title>
-    <id>tag:hrot.org,2026:changelog/2026-12-28T23:33/0</id>
-    <link href="https://hrot.org/sky.html"/>
-    <updated>2026-12-28T23:33:00+01:00</updated>
-    <category term="new"/>
-    <content type="html">A &lt;a href="https://hrot.org/sky.html"&gt;site map as a night sky&lt;/a&gt;: every page is a star, every section a constellation, and the pages you have opened light up. It is in the footer of every page.</content>
   </entry>
 </feed>
